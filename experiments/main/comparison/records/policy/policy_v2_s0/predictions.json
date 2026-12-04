@@ -1,0 +1,3529 @@
+{
+  "rows": [
+    {
+      "id": "q000",
+      "query": "learnedRelation(c002,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 0.0002663549967110157,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q001",
+      "query": "learnedRelation(c002,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 9.244901593774557e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q002",
+      "query": "learnedRelation(c002,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(c002,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(c002)",
+              "fact": "publicClass(c002)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(e035,c002)",
+              "fact": "edgeFrom(e035,c002)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(e035,c016)",
+              "fact": "edgeTo(e035,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(e035)",
+              "fact": "notExempt(e035)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0002951049245893955,
+      "search_stats": {
+        "goal_calls": 8,
+        "edb_candidate_count": 7,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q003",
+      "query": "learnedRelation(c007,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.269003592431545e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q004",
+      "query": "learnedRelation(c007,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.076002657413483e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q005",
+      "query": "learnedRelation(c007,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(c007,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(c007)",
+              "fact": "publicClass(c007)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(e038,c007)",
+              "fact": "edgeFrom(e038,c007)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(e038,c016)",
+              "fact": "edgeTo(e038,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(e038)",
+              "fact": "notExempt(e038)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0002280520275235176,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q006",
+      "query": "learnedRelation(c009,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.758599869906902e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q007",
+      "query": "learnedRelation(c009,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.90150773152709e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q008",
+      "query": "learnedRelation(c009,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(c009,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(c009)",
+              "fact": "publicClass(c009)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(e040,c009)",
+              "fact": "edgeFrom(e040,c009)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(e040,c016)",
+              "fact": "edgeTo(e040,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(e040)",
+              "fact": "notExempt(e040)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0002186829224228859,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q009",
+      "query": "learnedRelation(c012,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.138490375131369e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q010",
+      "query": "learnedRelation(c012,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.762193515896797e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q011",
+      "query": "learnedRelation(c012,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(c012,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(c012)",
+              "fact": "publicClass(c012)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(e042,c012)",
+              "fact": "edgeFrom(e042,c012)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(e042,c016)",
+              "fact": "edgeTo(e042,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(e042)",
+              "fact": "notExempt(e042)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.00020892696920782328,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q012",
+      "query": "learnedRelation(c014,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.964798714965582e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q013",
+      "query": "learnedRelation(c014,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.746803410351276e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q014",
+      "query": "learnedRelation(c014,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(c014,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(c014)",
+              "fact": "publicClass(c014)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(e045,c014)",
+              "fact": "edgeFrom(e045,c014)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(e045,c016)",
+              "fact": "edgeTo(e045,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(e045)",
+              "fact": "notExempt(e045)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0002104450250044465,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q015",
+      "query": "learnedRelation(n0018,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.548497524112463e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q016",
+      "query": "learnedRelation(n0018,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.683706305921078e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q017",
+      "query": "learnedRelation(n0018,c016)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.374006625264883e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q018",
+      "query": "learnedRelation(n0020,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.545998621731997e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q019",
+      "query": "learnedRelation(n0020,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.593007128685713e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q020",
+      "query": "learnedRelation(n0020,c016)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.564601790159941e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q021",
+      "query": "learnedRelation(n0022,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.558792665600777e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q022",
+      "query": "learnedRelation(n0022,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.044004112482071e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q023",
+      "query": "learnedRelation(n0022,c005)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.561796180903912e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q024",
+      "query": "learnedRelation(n0022,c006)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.030406802892685e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q025",
+      "query": "learnedRelation(n0022,c007)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.190198473632336e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q026",
+      "query": "learnedRelation(n0022,c009)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 5.987100303173065e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q027",
+      "query": "learnedRelation(n0022,c013)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.0218037106096745e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q028",
+      "query": "learnedRelation(n0022,c014)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.308301817625761e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q029",
+      "query": "learnedRelation(n0022,c015)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.433692760765553e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q030",
+      "query": "learnedRelation(n0022,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0022,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0022)",
+              "fact": "publicClass(n0022)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00077,n0022)",
+              "fact": "edgeFrom(r00077,n0022)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00077,c016)",
+              "fact": "edgeTo(r00077,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00077)",
+              "fact": "notExempt(r00077)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0010324009926989675,
+      "search_stats": {
+        "goal_calls": 32,
+        "edb_candidate_count": 57,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q031",
+      "query": "learnedRelation(n0022,n0023)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.076697122305632e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q032",
+      "query": "learnedRelation(n0022,n0024)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.823602598160505e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q033",
+      "query": "learnedRelation(n0022,n0025)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.554706487804651e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q034",
+      "query": "learnedRelation(n0022,n0026)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.113104220479727e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q035",
+      "query": "learnedRelation(n0022,n0027)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.346299778670073e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q036",
+      "query": "learnedRelation(n0022,n0028)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.160000339150429e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q037",
+      "query": "learnedRelation(n0022,n0029)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.388698238879442e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q038",
+      "query": "learnedRelation(n0022,n0030)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.018904969096184e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q039",
+      "query": "learnedRelation(n0022,n0031)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.085808854550123e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q040",
+      "query": "learnedRelation(n0022,n0032)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.324402056634426e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q041",
+      "query": "learnedRelation(n0022,n0033)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.649107672274113e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q042",
+      "query": "learnedRelation(n0022,n0034)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 5.905004218220711e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q043",
+      "query": "learnedRelation(n0022,n0035)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.222596857696772e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q044",
+      "query": "learnedRelation(n0022,n0036)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 5.8533973060548306e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q045",
+      "query": "learnedRelation(n0022,n0037)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 5.918706301599741e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q046",
+      "query": "learnedRelation(n0022,n0038)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.078905425965786e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q047",
+      "query": "learnedRelation(n0022,n0039)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.178603507578373e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q048",
+      "query": "learnedRelation(n0022,n0040)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 5.869893357157707e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q049",
+      "query": "learnedRelation(n0022,n0041)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 5.8985897339880466e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q050",
+      "query": "learnedRelation(n0029,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.580608896911144e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q051",
+      "query": "learnedRelation(n0029,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.213400047272444e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q052",
+      "query": "learnedRelation(n0029,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0029,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0029)",
+              "fact": "publicClass(n0029)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00099,n0029)",
+              "fact": "edgeFrom(r00099,n0029)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00099,c016)",
+              "fact": "edgeTo(r00099,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00099)",
+              "fact": "notExempt(r00099)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0003510899841785431,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 13,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q053",
+      "query": "learnedRelation(n0029,n0033)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.734401151537895e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q054",
+      "query": "learnedRelation(n0029,n0034)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.66310079395771e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q055",
+      "query": "learnedRelation(n0029,n0053)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.357405800372362e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q056",
+      "query": "learnedRelation(n0029,n0054)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.788491737097502e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q057",
+      "query": "learnedRelation(n0047,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.975303404033184e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q058",
+      "query": "learnedRelation(n0047,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.31560105830431e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q059",
+      "query": "learnedRelation(n0047,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0047,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0047)",
+              "fact": "publicClass(n0047)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00088,n0047)",
+              "fact": "edgeFrom(r00088,n0047)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00088,c016)",
+              "fact": "edgeTo(r00088,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00088)",
+              "fact": "notExempt(r00088)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0003151100827381015,
+      "search_stats": {
+        "goal_calls": 9,
+        "edb_candidate_count": 11,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q060",
+      "query": "learnedRelation(n0047,n0033)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.426501881331205e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q061",
+      "query": "learnedRelation(n0047,n0034)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.916106212884188e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q062",
+      "query": "learnedRelation(n0047,n0046)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.780598778277636e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q063",
+      "query": "learnedRelation(n0051,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.548897363245487e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q064",
+      "query": "learnedRelation(n0051,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.428803317248821e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q065",
+      "query": "learnedRelation(n0051,c016)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.171106360852718e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q066",
+      "query": "learnedRelation(n0051,n0052)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.408605258911848e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q067",
+      "query": "learnedRelation(n0061,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.31819711998105e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q068",
+      "query": "learnedRelation(n0061,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.117601878941059e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q069",
+      "query": "learnedRelation(n0061,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.167602259665728e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q070",
+      "query": "learnedRelation(n0061,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0061,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0061)",
+              "fact": "publicClass(n0061)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00118,n0061)",
+              "fact": "edgeFrom(r00118,n0061)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00118,c016)",
+              "fact": "edgeTo(r00118,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00118)",
+              "fact": "notExempt(r00118)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0004240300040692091,
+      "search_stats": {
+        "goal_calls": 12,
+        "edb_candidate_count": 17,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q071",
+      "query": "learnedRelation(n0061,n0030)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 9.064993355423212e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q072",
+      "query": "learnedRelation(n0061,n0031)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.605300586670637e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q073",
+      "query": "learnedRelation(n0061,n0049)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.487802602350712e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q074",
+      "query": "learnedRelation(n0061,n0062)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.565498188138008e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q075",
+      "query": "learnedRelation(n0066,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.628804840147495e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q076",
+      "query": "learnedRelation(n0066,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.359198596328497e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q077",
+      "query": "learnedRelation(n0066,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.344805635511875e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q078",
+      "query": "learnedRelation(n0066,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0066,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0066)",
+              "fact": "publicClass(n0066)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00129,n0066)",
+              "fact": "edgeFrom(r00129,n0066)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00129,c016)",
+              "fact": "edgeTo(r00129,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00129)",
+              "fact": "notExempt(r00129)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0003166220849379897,
+      "search_stats": {
+        "goal_calls": 9,
+        "edb_candidate_count": 11,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q079",
+      "query": "learnedRelation(n0066,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.770804222673178e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q080",
+      "query": "learnedRelation(n0069,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.118796929717064e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q081",
+      "query": "learnedRelation(n0069,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.424798630177975e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q082",
+      "query": "learnedRelation(n0069,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.569002289324999e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q083",
+      "query": "learnedRelation(n0069,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0069,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0069)",
+              "fact": "publicClass(n0069)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00139,n0069)",
+              "fact": "edgeFrom(r00139,n0069)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00139,c016)",
+              "fact": "edgeTo(r00139,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00139)",
+              "fact": "notExempt(r00139)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0029246340272948146,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 13,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q084",
+      "query": "learnedRelation(n0069,n0049)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 9.448605123907328e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q085",
+      "query": "learnedRelation(n0069,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.335201371461153e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q086",
+      "query": "learnedRelation(n0073,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.692809984087944e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q087",
+      "query": "learnedRelation(n0073,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.412994116544724e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q088",
+      "query": "learnedRelation(n0073,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.356695666909218e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q089",
+      "query": "learnedRelation(n0073,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0073,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0073)",
+              "fact": "publicClass(n0073)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00152,n0073)",
+              "fact": "edgeFrom(r00152,n0073)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00152,c016)",
+              "fact": "edgeTo(r00152,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00152)",
+              "fact": "notExempt(r00152)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0003509919624775648,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 13,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q090",
+      "query": "learnedRelation(n0073,n0049)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.905391976237297e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q091",
+      "query": "learnedRelation(n0073,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.896303966641426e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q092",
+      "query": "learnedRelation(n0075,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.439897697418928e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q093",
+      "query": "learnedRelation(n0075,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.508093792945147e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q094",
+      "query": "learnedRelation(n0075,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.894906982779503e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q095",
+      "query": "learnedRelation(n0075,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0075,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0075)",
+              "fact": "publicClass(n0075)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00164,n0075)",
+              "fact": "edgeFrom(r00164,n0075)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00164,c016)",
+              "fact": "edgeTo(r00164,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00164)",
+              "fact": "notExempt(r00164)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0004146540304645896,
+      "search_stats": {
+        "goal_calls": 12,
+        "edb_candidate_count": 17,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q096",
+      "query": "learnedRelation(n0075,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.71939118951559e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q097",
+      "query": "learnedRelation(n0075,n0076)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.885896436870098e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q098",
+      "query": "learnedRelation(n0075,n0077)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.144291885197163e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q099",
+      "query": "learnedRelation(n0075,n0078)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.859598215669394e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q100",
+      "query": "learnedRelation(n0080,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.648595444858074e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q101",
+      "query": "learnedRelation(n0080,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.132398266345263e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q102",
+      "query": "learnedRelation(n0080,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.150593981146812e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q103",
+      "query": "learnedRelation(n0080,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0080,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0080)",
+              "fact": "publicClass(n0080)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00176,n0080)",
+              "fact": "edgeFrom(r00176,n0080)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00176,c016)",
+              "fact": "edgeTo(r00176,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00176)",
+              "fact": "notExempt(r00176)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0003717090003192425,
+      "search_stats": {
+        "goal_calls": 11,
+        "edb_candidate_count": 15,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q104",
+      "query": "learnedRelation(n0080,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.252705447375774e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q105",
+      "query": "learnedRelation(n0080,n0081)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.748700980097055e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q106",
+      "query": "learnedRelation(n0080,n0082)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.618001498281956e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q107",
+      "query": "learnedRelation(n0085,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.483204197138548e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q108",
+      "query": "learnedRelation(n0085,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.300490349531174e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q109",
+      "query": "learnedRelation(n0085,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.4115971326828e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q110",
+      "query": "learnedRelation(n0085,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0085,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0085)",
+              "fact": "publicClass(n0085)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00186,n0085)",
+              "fact": "edgeFrom(r00186,n0085)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00186,c016)",
+              "fact": "edgeTo(r00186,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00186)",
+              "fact": "notExempt(r00186)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.0003467099741101265,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 13,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q111",
+      "query": "learnedRelation(n0085,n0049)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.460697088390589e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q112",
+      "query": "learnedRelation(n0085,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.474100518971682e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q113",
+      "query": "learnedRelation(n0089,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.782601121813059e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q114",
+      "query": "learnedRelation(n0089,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.129697430878878e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q115",
+      "query": "learnedRelation(n0089,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.292806938290596e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q116",
+      "query": "learnedRelation(n0089,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0089,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0089)",
+              "fact": "publicClass(n0089)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00199,n0089)",
+              "fact": "edgeFrom(r00199,n0089)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00199,c016)",
+              "fact": "edgeTo(r00199,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00199)",
+              "fact": "notExempt(r00199)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.00033181195612996817,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 13,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q117",
+      "query": "learnedRelation(n0089,n0062)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.726205512881279e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q118",
+      "query": "learnedRelation(n0089,n0090)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.632693111896515e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q119",
+      "query": "learnedRelation(n0093,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.501399911940098e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q120",
+      "query": "learnedRelation(n0093,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.358092650771141e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q121",
+      "query": "learnedRelation(n0093,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.822706200182438e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q122",
+      "query": "learnedRelation(n0093,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0093,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0093)",
+              "fact": "publicClass(n0093)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00208,n0093)",
+              "fact": "edgeFrom(r00208,n0093)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00208,c016)",
+              "fact": "edgeTo(r00208,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00208)",
+              "fact": "notExempt(r00208)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.000373434042558074,
+      "search_stats": {
+        "goal_calls": 11,
+        "edb_candidate_count": 15,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q123",
+      "query": "learnedRelation(n0093,n0049)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 8.208805229514837e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q124",
+      "query": "learnedRelation(n0093,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.074291352182627e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q125",
+      "query": "learnedRelation(n0093,n0078)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.601889617741108e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q126",
+      "query": "learnedRelation(n0095,c000)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.199798710644245e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q127",
+      "query": "learnedRelation(n0095,c001)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.145494990050793e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q128",
+      "query": "learnedRelation(n0095,c011)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.0281017795205116e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q129",
+      "query": "learnedRelation(n0095,c016)",
+      "decision": "SUPPORTED",
+      "proofs": [
+        {
+          "kind": "derived_rule",
+          "goal": "learnedRelation(n0095,c016)",
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/ILPandLLM/PARF_SUPPLEMENTARY_COMPARISON/candidate_completion/results/full_three_source_v1/runs/policy_v2_s0/sources/typed_heuristic/learn/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "internalUtilityClass(c016)",
+              "fact": "internalUtilityClass(c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "publicClass(n0095)",
+              "fact": "publicClass(n0095)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeFrom(r00218,n0095)",
+              "fact": "edgeFrom(r00218,n0095)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "edgeTo(r00218,c016)",
+              "fact": "edgeTo(r00218,c016)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "notExempt(r00218)",
+              "fact": "notExempt(r00218)",
+              "score": 1.0
+            }
+          ]
+        }
+      ],
+      "proof_checks": [
+        {
+          "valid": true,
+          "checked_facts": 5,
+          "distinct_checked_facts": 5
+        }
+      ],
+      "search_seconds": 0.00034440308809280396,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 13,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "id": "q130",
+      "query": "learnedRelation(n0095,n0049)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 7.558101788163185e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "id": "q131",
+      "query": "learnedRelation(n0095,n0064)",
+      "decision": "INCONCLUSIVE",
+      "proofs": [],
+      "proof_checks": [],
+      "search_seconds": 6.526301149278879e-05,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    }
+  ],
+  "labels_loaded": false,
+  "engine_build_seconds": 0.0025171609595417976,
+  "search_seconds": 0.016989143448881805
+}

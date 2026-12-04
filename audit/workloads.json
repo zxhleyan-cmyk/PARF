@@ -1,0 +1,156 @@
+{
+  "environment": {
+    "python": "3.10.12"
+  },
+  "data_checks": {
+    "rq1_queries": 4779,
+    "java_runs": 72,
+    "java_completed": 70,
+    "cross_language_queries": 117,
+    "packaging_workloads": 9,
+    "packaging_omissions": 59
+  },
+  "workloads": [
+    {
+      "file": "app/pkg/py_para/wl/eval_rule/app/app.py",
+      "type": "python",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK evaluate_rule 1.0\n"
+    },
+    {
+      "file": "app/pkg/py_para/wl/graphrag/app/app.py",
+      "type": "python",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK graph_rag_generator 3 7\n"
+    },
+    {
+      "file": "app/pkg/py_para/wl/prolog/app/app.py",
+      "type": "python",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK prolog_parse a b\n"
+    },
+    {
+      "file": "app/pkg/py_para/wl/ps_agent/app/app.py",
+      "type": "python",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK proof_strategy_agent canCallClass_cold_proof_strategy\n"
+    },
+    {
+      "file": "app/pkg/py_para/omit/eval_rule/omit_para_evaluate/app/app.py",
+      "type": "python_omission",
+      "passed": true,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<artifact>/app/pkg/py_para/omit/eval_rule/omit_para_evaluate/app/app.py\", line 2, in <module>\n    from para.evaluate import evaluate_rule\n  File \"<artifact>/app/pkg/py_para/omit/eval_rule/omit_para_evaluate/package/para/__init__.py\", line 5, in <module>\n    from .pipeline import NSHRLPipeline, PARAPipeline\n  File \"<artifact>/app/pkg/py_para/omit/eval_rule/omit_para_evaluate/package/para/pipeline.py\", line 14, in <module>\n    from .evaluate import choose_best_rule, evaluate_rule, weighted_rule\nModuleNotFoundError: No module named 'para.evaluate'\n"
+    },
+    {
+      "file": "app/pkg/py_para/omit/eval_rule/omit_para_models/app/app.py",
+      "type": "python_omission",
+      "passed": true,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<artifact>/app/pkg/py_para/omit/eval_rule/omit_para_models/app/app.py\", line 2, in <module>\n    from para.evaluate import evaluate_rule\n  File \"<artifact>/app/pkg/py_para/omit/eval_rule/omit_para_models/package/para/__init__.py\", line 4, in <module>\n    from .models import Example, Guidance, Literal, PredicateSpec, Rule\nModuleNotFoundError: No module named 'para.models'\n"
+    },
+    {
+      "file": "app/pkg/py_para/omit/graphrag/omit_para_graph_rag/app/app.py",
+      "type": "python_omission",
+      "passed": true,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<artifact>/app/pkg/py_para/omit/graphrag/omit_para_graph_rag/app/app.py\", line 2, in <module>\n    from para.graph_rag import GraphRAGCandidateGenerator\nModuleNotFoundError: No module named 'para.graph_rag'\n"
+    },
+    {
+      "file": "app/pkg/py_para/omit/graphrag/omit_para_models/app/app.py",
+      "type": "python_omission",
+      "passed": true,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<artifact>/app/pkg/py_para/omit/graphrag/omit_para_models/app/app.py\", line 2, in <module>\n    from para.graph_rag import GraphRAGCandidateGenerator\n  File \"<artifact>/app/pkg/py_para/omit/graphrag/omit_para_models/package/para/__init__.py\", line 4, in <module>\n    from .models import Example, Guidance, Literal, PredicateSpec, Rule\nModuleNotFoundError: No module named 'para.models'\n"
+    },
+    {
+      "file": "app/pkg/py_para/omit/prolog/omit_para_prolog/app/app.py",
+      "type": "python_omission",
+      "passed": true,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<artifact>/app/pkg/py_para/omit/prolog/omit_para_prolog/app/app.py\", line 2, in <module>\n    from para.prolog import parse_literal, parse_rule\n  File \"<artifact>/app/pkg/py_para/omit/prolog/omit_para_prolog/package/para/__init__.py\", line 5, in <module>\n    from .pipeline import NSHRLPipeline, PARAPipeline\n  File \"<artifact>/app/pkg/py_para/omit/prolog/omit_para_prolog/package/para/pipeline.py\", line 12, in <module>\n    from .bias import write_pruned_task\n  File \"<artifact>/app/pkg/py_para/omit/prolog/omit_para_prolog/package/para/bias.py\", line 10, in <module>\n    from .prolog import literal_to_text\nModuleNotFoundError: No module named 'para.prolog'\n"
+    },
+    {
+      "file": "app/pkg/py_para/omit/ps_agent/omit_para_proof_strategy_agent/app/app.py",
+      "type": "python_omission",
+      "passed": true,
+      "returncode": 1,
+      "output": "Traceback (most recent call last):\n  File \"<artifact>/app/pkg/py_para/omit/ps_agent/omit_para_proof_strategy_agent/app/app.py\", line 2, in <module>\n    from para.proof_strategy_agent import AgentMemory, ProofStrategyAgent\nModuleNotFoundError: No module named 'para.proof_strategy_agent'\n"
+    },
+    {
+      "file": "app/pkg/cli/wl/def_parser/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK default_parser para\n"
+    },
+    {
+      "file": "app/pkg/cli/wl/opt_group/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "Note: <artifact>/app/pkg/cli/wl/opt_group/src/App.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\nOK option_group verbose\n"
+    },
+    {
+      "file": "app/pkg/java/fj2/wl/fj_filter_ser/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK fastjson_filter_serialize {\"x_name\":\"para\"}\n"
+    },
+    {
+      "file": "app/pkg/java/fj2/wl/fj_parse_obj/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK fastjson_parse_object para\n"
+    },
+    {
+      "file": "app/pkg/java/guava/wl/g_base_str/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK guava_base_strings a|b|c\n"
+    },
+    {
+      "file": "app/pkg/java/guava/wl/g_collect_imm/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK guava_collect_immutable c\n"
+    },
+    {
+      "file": "app/pkg/java/guava/wl/guava_hashing/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK guava_hashing a1453f38\n"
+    },
+    {
+      "file": "app/pkg/lang/wl/fraction/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK math_fraction 1/2\n"
+    },
+    {
+      "file": "app/pkg/lang/wl/str_core/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK string_core Proof slice\n"
+    },
+    {
+      "file": "app/pkg/lang/wl/tuple/src/App.java",
+      "type": "java_app_compile_run",
+      "passed": true,
+      "returncode": 0,
+      "output": "OK tuple_pair left7\n"
+    }
+  ],
+  "passed": true
+}

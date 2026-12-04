@@ -1,0 +1,39 @@
+{
+  "id": "policy_exemptions_s1",
+  "target": "learnedRelation",
+  "target_types": [
+    "class",
+    "class"
+  ],
+  "schema": {
+    "apiClass": [
+      "class"
+    ],
+    "edgeFrom": [
+      "edge",
+      "class"
+    ],
+    "edgeTo": [
+      "edge",
+      "class"
+    ],
+    "internalUtilityClass": [
+      "class"
+    ],
+    "notExempt": [
+      "edge"
+    ]
+  },
+  "policy": "Infer learnedRelation from the labeled training examples using the declared typed predicates. The intended conjunction and intermediate joins are not supplied. A positive label means the target relation is present.",
+  "threshold": 1.0,
+  "max_body": 5,
+  "candidate_limit": 8,
+  "scope": "Static relation discovery from examples; no runtime-semantic or new-policy claim.",
+  "predicate_descriptions": {
+    "apiClass": "apiClass(class): extracted relation with arguments in the declared order.",
+    "edgeFrom": "edgeFrom(edge,class): extracted relation with arguments in the declared order.",
+    "edgeTo": "edgeTo(edge,class): extracted relation with arguments in the declared order.",
+    "internalUtilityClass": "internalUtilityClass(class): extracted relation with arguments in the declared order.",
+    "notExempt": "notExempt(edge): extracted relation with arguments in the declared order."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "target": "isAllowedToUse",
+  "scope": "mid",
+  "split": "leave_source_out_1",
+  "admitted": true,
+  "rules": [
+    "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2) [0.944]."
+  ],
+  "test_positive": 1,
+  "test_negative": 1,
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "tn": 1,
+  "supported_recall": 1.0,
+  "negative_non_support": 1.0,
+  "accuracy": 1.0,
+  "source_overlap": 0,
+  "rows": [
+    {
+      "query": "isAllowedToUse(teammates_logic_backdoor,teammates_logic_api)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "isAllowedToUse(teammates_logic_backdoor,teammates_logic_core)",
+      "gold": false,
+      "supported": false
+    }
+  ]
+}

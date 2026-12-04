@@ -1,0 +1,78 @@
+{
+  "canCallClass": {
+    "rounds": [
+      {
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 5887,
+          "total_tokens": 9983,
+          "completion_tokens": 4096,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 17889
+      },
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 5887,
+          "total_tokens": 9216,
+          "completion_tokens": 3329,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 11837
+      }
+    ],
+    "candidates": {
+      "compiler_rejected": 1,
+      "duplicate": 0,
+      "f1_zero": 2,
+      "below_threshold": 1,
+      "admitted": 1,
+      "scoring_timeout": 0
+    },
+    "selected_rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2)."
+  },
+  "packageCallDependency": {
+    "rounds": [
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4788,
+          "total_tokens": 8757,
+          "completion_tokens": 3969,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 15334
+      },
+      {
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 5293,
+          "total_tokens": 9389,
+          "completion_tokens": 4096,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 17211
+      },
+      {
+        "finish_reason": "length",
+        "usage": {
+          "prompt_tokens": 4788,
+          "total_tokens": 8884,
+          "completion_tokens": 4096,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 17785
+      }
+    ],
+    "candidates": {
+      "compiler_rejected": 5,
+      "duplicate": 0,
+      "f1_zero": 0,
+      "below_threshold": 0,
+      "admitted": 0,
+      "scoring_timeout": 0
+    },
+    "selected_rule": null
+  }
+}

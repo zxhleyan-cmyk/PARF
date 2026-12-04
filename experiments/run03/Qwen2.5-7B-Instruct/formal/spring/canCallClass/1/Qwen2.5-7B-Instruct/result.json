@@ -1,0 +1,1230 @@
+{
+  "source": "agent",
+  "initial_candidate_rules": [],
+  "mocked": false,
+  "rounds": [
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"canCallClass\", \"types\": [\"class\", \"class\"]}, \"training\": [{\"pair\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_multipart_support_DefaultMultipartHttpServletRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_type_classreading_ClassFileMetadataReaderFactory\", \"org_springframework_context_annotation_ImportRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_RequestParamNamedValueInfo\", \"org_springframework_transaction_event_TransactionPhase\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CachePutOperation\", \"org_springframework_web_reactive_function_server_HandlerStrategies\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_xml_StaxEventXMLReader\", \"org_springframework_util_xml_ListBasedXMLEventReader\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_client_Gone\", \"org_springframework_http_codec_multipart_BodyState\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_function_client_support_WebClientHttpServiceGroupAdapter\", \"org_springframework_cglib_core_internal_CustomizerRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_annotation_AnnotationUtils\", \"org_springframework_core_annotation_MergedAnnotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_cache_interceptor_ReactiveCachingHandler\", \"org_springframework_core_KotlinDetector\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_service_invoker_Metadata\", \"org_springframework_cache_aspectj_AspectJCachingConfiguration\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_StreamConverter\", \"org_springframework_beans_testfixture_beans_HasMap\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_filter_reactive_HiddenHttpMethodFilter\", \"org_springframework_http_HttpMethod\"], \"positive\": true}, {\"pair\": [\"org_springframework_jdbc_core_simple_AbstractJdbcCall\", \"org_springframework_web_socket_sockjs_support_InfoHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_json_AbstractJackson2Decoder\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging_handler_invocation_reactive_AbstractEncoderMethodReturnValueHandler\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_filter_reactive_RedirectTrailingSlashHandler\", \"org_springframework_web_reactive_function_server_ChangePathPatternParserVisitor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_aot_nativex_feature_ThrowawayClassLoader\", \"org_springframework_aop_framework_FixedChainStaticTargetInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_config_AbstractMessageBrokerConfiguration\", \"org_springframework_messaging_simp_user_DefaultUserDestinationResolver\"], \"positive\": true}, {\"pair\": [\"org_springframework_util_AntPatternComparator\", \"org_springframework_messaging_MessageHandlingException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_ExtendedWebExchangeDataBinder\", \"org_springframework_web_server_ServerWebExchange\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_convert_support_Integer\", \"org_springframework_jms_JmsSecurityException\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_NumberToNumberConverterFactory\", \"org_springframework_core_convert_TypeDescriptor\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_function_NegateRequestPredicate\", \"org_springframework_format_AnnotationFormatterFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_testfixture_beans_BeanThatBroadcasts\", \"org_springframework_context_annotation_ConfigurationClassPostProcessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler_invocation_reactive_InvocableHelper\", \"org_springframework_http_CaseInsensitiveHeaderNameSet\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MethodArgumentNotValidException\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa_persistenceunit_DefaultPersistenceUnitManager\", \"org_springframework_util_ObjectUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_filter_reactive_UrlHandlerFilter\", \"org_springframework_util_comparator_NullSafeComparator\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_annotation_Search\", \"org_springframework_core_annotation_MergedAnnotations\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_annotation_QualifierAnnotationAutowireCandidateResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_transform_TransformingClassGenerator\", \"org_springframework_cglib_core_ClassTransformer\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_io_buffer_OutputStreamSubscription\", \"org_springframework_core_io_buffer_ByteMapper\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_core_io_buffer_DataBuffer\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_io_support_FactoryInstantiator\", \"org_springframework_web_socket_sockjs_client_XhrRequestCallback\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_aot_BeanDefinitionPropertiesCodeGenerator\", \"org_springframework_beans_BeanUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_reactive_MutatedServerHttpRequest\", \"org_springframework_scripting_ScriptFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_ArrayToArrayConverter\", \"org_springframework_util_ObjectUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_spel_BenchmarkData\", \"org_springframework_core_retry_support_E\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_context_request_ServletWebRequest\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_testfixture_beans_factory_generator_factory_FactoryBean_NumberHolder_T\", \"org_springframework_core_io_InputStreamResource\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_HttpMessageNotReadableException\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_aot_AutowiredMethodArgumentsResolver\", \"org_springframework_http_server_PathContainer_PathSegment\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_stomp_Runnable\", \"org_springframework_aop_interceptor_AsyncExecutionInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_buffer_KnuthMorrisPrattMatcher\", \"org_springframework_web_servlet_config_annotation_ResourceHandlerRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_converter_MarshallingMessageConverter\", \"org_springframework_web_reactive_function_client_Gone\"], \"positive\": false}, {\"pair\": [\"org_springframework_r2dbc_core_binding_BindMarkers\", \"org_springframework_core_convert_Property\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_RegisteredBean\", \"org_springframework_util_ClassUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_env_MutablePropertySources\", \"org_springframework_jdbc_datasource_init_ScriptException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_tags_form_OptionsWriter\", \"org_springframework_web_servlet_tags_form_AbstractDataBoundFormElementTag\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_server_i18n_LocaleContextResolver\", \"org_springframework_web_client_DefaultResponseErrorHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_Gone\", \"org_springframework_web_reactive_result_view_RequestContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation_ServletWebArgumentResolverAdapter\", \"org_springframework_web_context_request_ServletRequestAttributes\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_SockJsSessionFactory\", \"org_springframework_aop_AopInvocationException\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_vendor_Database\", \"org_springframework_messaging_handler_invocation_AbstractMethodMessageHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_support_ObjectToObjectConverterRuntimeHints\", \"org_springframework_aot_hint_RuntimeHints\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_ReadOnlyHttpHeaders\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_testfixture_servlet_MockHttpSession\", \"org_springframework_core_convert_converter_Converter_S\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler_invocation_MethodArgumentResolutionException\", \"org_springframework_messaging_simp_user_UserRegistryTask\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_server_DefaultPathContainer\", \"org_springframework_util_StringUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_format_datetime_standard_CalendarToLocalDateTimeConverter\", \"org_springframework_context_testfixture_context_annotation_ResourceComponent\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_freemarker_GenericServletAdapter\", \"org_springframework_validation_beanvalidation_SpringValidatorAdapter\"], \"positive\": false}, {\"pair\": [\"org_springframework_r2dbc_core_ParsedSql\", \"org_springframework_jdbc_core_SqlParameterValue\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_annotation_ReflectiveAspectJAdvisorFactory\", \"org_springframework_aop_aspectj_annotation_AspectJAnnotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_scheduling_Runnable\", \"org_springframework_beans_factory_NoSuchBeanDefinitionException\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_agent_Builder\", \"org_springframework_context_event_MethodFailureEvent\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server_UnsupportedMediaTypeStatusException\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_support_StaticMethodMatcherPointcut\", \"org_springframework_http_codec_xml_Jaxb2XmlEncoder\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_DestroyMethodSubscriber\", \"org_springframework_context_annotation_AutoProxyRegistrar\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_annotation_JmsListenerAnnotationBeanPostProcessor\", \"org_springframework_core_annotation_AnnotatedElementUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_task_VirtualThreadTaskExecutor\", \"org_springframework_http_server_reactive_BiFunction_HttpServerRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CacheOperationExpressionEvaluator\", \"org_springframework_beans_testfixture_beans_factory_annotation_DeprecatedFieldInjectionPointSample\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export_assembler_SimpleReflectiveMBeanInfoAssembler\", \"org_springframework_web_servlet_mvc_method_annotation_MvcSimpleAsyncTaskExecutor\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_JpaTransactionObject\", \"org_springframework_transaction_support_ResourceHolderSupport\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_TypedValue\", \"org_springframework_contextsupport_testfixture_cache_TestableCacheKeyGenerator\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_namedparam_MapSqlParameterSource\", \"org_springframework_util_StringUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_core_TypeUtils\", \"org_springframework_beans_factory_aot_AotServices\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_testfixture_aot_generate_value_EnumWithClassBody\", \"org_springframework_core_log_LogFormatUtils\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_TransportHandler\", \"org_springframework_mail_MailException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_NoOpResponseErrorHandler\", \"org_springframework_core_annotation_TypeMappedAnnotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_xml_Jaxb2XmlEncoder\", \"org_springframework_util_ClassUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_asm_Symbol\", \"org_springframework_objenesis_SpringObjenesis\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_support_SQLErrorCodesFactory\", \"org_springframework_beans_testfixture_beans_DependenciesBean\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_testfixture_io_buffer_AbstractDataBufferAllocatingTests\", \"org_springframework_core_testfixture_xml_XmlContent\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_util_ComparatorComparer\", \"org_springframework_orm_jpa_vendor_EclipseLinkConnectionHandle\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_config_AnnotationDrivenCacheBeanDefinitionParser\", \"org_springframework_cache_config_JCacheCachingConfigurer\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_framework_JdkDynamicAopProxy\", \"org_springframework_core_ResolvableType\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_retry_Builder\", \"org_springframework_jdbc_core_DisposableSqlTypeValue\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver\", \"org_springframework_transaction_event_TransactionalApplicationListenerSynchronization\"], \"positive\": false}, {\"pair\": [\"org_springframework_instrument_classloading_WeavingTransformer\", \"org_springframework_web_servlet_function_DefaultRouterFunction\"], \"positive\": false}, {\"pair\": [\"org_springframework_mock_web_MockFilterChain\", \"org_springframework_expression_spel_CompilablePropertyAccessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_listener_AsyncMessageListenerInvoker\", \"org_springframework_web_reactive_result_condition_VersionRequestCondition\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_testfixture_beans_subpkg_DeepBean\", \"org_springframework_web_reactive_function_client_support_WebClientHttpServiceGroupAdapter\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_KeySet\", \"org_springframework_jdbc_core_CloseSuppressingInvocationHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CacheOperationSourceClassFilter\", \"org_springframework_http_server_reactive_TomcatServerHttpRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_config_DefaultJcaListenerContainerFactory\", \"org_springframework_web_accept_NotAcceptableApiVersionException\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_interceptor_MatchAlwaysTransactionAttributeSource\", \"org_springframework_aot_hint_ProxyHints\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_AspectJExpressionPointcut\", \"org_springframework_aop_support_AopUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_aot_hint_ConditionalHint\", \"org_springframework_context_testfixture_beans_factory_Init\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_document_AbstractXlsxStreamingView\", \"org_springframework_http_client_reactive_HttpComponentsClientHttpConnector\"], \"positive\": false}, {\"pair\": [\"org_springframework_scripting_ScriptFactory\", \"org_springframework_util_ConcurrentLruCacheBenchmark\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MissingServletRequestParameterException\", \"org_springframework_context_annotation_ScopeMetadataResolver\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_StatusHandler\", \"org_springframework_http_client_ClientHttpResponse\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_reactive_observation_HighCardinalityKeyNames\", \"org_springframework_web_filter_DefaultTrailingSlashSpec\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_ClassRelativeResourceLoader\", \"org_springframework_aot_hint_JdkProxyHint\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_support_HeaderNamesIterator\", \"org_springframework_transaction_support_ResourceHolderSupport\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_AspectJExpressionPointcut\", \"org_springframework_beans_testfixture_beans_factory_generator_injection_InjectionComponent\"], \"positive\": false}, {\"pair\": [\"org_springframework_validation_BindingResultUtils\", \"org_springframework_http_server_reactive_JettyCoreServerHttpResponse\"], \"positive\": false}, {\"pair\": [\"org_springframework_expression_spel_ast_Indexer\", \"org_springframework_asm_MethodVisitor\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_core_ClassesKey\", \"org_springframework_cglib_core_Key\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_config_annotation_CorsRegistry\", \"org_springframework_util_StringUtils\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_multipart_PartGenerator\", \"org_springframework_http_converter_multipart_State\"], \"positive\": true}, {\"pair\": [\"org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory\", \"org_springframework_javapoet_MethodSpec_Builder\"], \"positive\": false}, {\"pair\": [\"org_springframework_mail_javamail_MimeMessagePreparator\", \"org_springframework_web_reactive_resource_FixedVersionStrategy\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_jta_TransactionFactory\", \"org_springframework_core_TypeProxyInvocationHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_AutowireUtils\", \"org_springframework_stereotype_Controller\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_testfixture_servlet_ServletFilterProxy\", \"org_springframework_core_convert_support_StreamConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_function_NoContentLengthResponseWrapper\", \"org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_format_support_AnnotationParserConverter\", \"org_springframework_core_convert_converter_GenericConverter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_view_groovy_LocaleTemplateResolver\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_util_backoff_BackOff\", \"org_springframework_web_testfixture_http_MockHttpOutputMessage\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_DefaultListableBeanFactory\", \"org_springframework_beans_factory_support_DefaultSingletonBeanRegistry\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_bind_support_WebExchangeBindException\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_annotation_SynthesizedMergedAnnotationInvocationHandler\", \"org_springframework_core_annotation_AttributeMethods\"], \"positive\": true}, {\"pair\": [\"org_springframework_context_testfixture_context_annotation_LookupComponent\", \"org_springframework_aop_aspectj_SourceLocationImpl\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_testfixture_io_buffer_AbstractDataBufferAllocatingTests\", \"org_springframework_web_server_WebHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_task_SyncTaskExecutor\", \"org_springframework_context_i18n_LocaleContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_annotation_ConfigurationClassBeanDefinition\", \"org_springframework_orm_jpa_persistenceunit_ScanResult\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_service_registry_GroupsMetadata_Registration\", \"org_springframework_web_util_EncodingMode\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_server_reactive_RequestBodyPublisher\", \"org_springframework_format_support_AnnotationPrinterConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_support_KotlinDelegate\", \"org_springframework_scripting_support_RefreshableScriptTargetSource\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation_ServletCookieValueMethodArgumentResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_r2dbc_core_ConnectionCloseHolder\", \"org_springframework_beans_factory_config_BeanFactoryPostProcessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_ServletConfigPropertyValues\", \"org_springframework_beans_factory_parsing_BeanComponentDefinition\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_protobuf_KotlinSerializationProtobufHttpMessageConverter\", \"org_springframework_http_converter_ServerBuilder\"], \"positive\": false}, {\"pair\": [\"org_springframework_cglib_proxy_MethodInterceptorGenerator\", \"org_springframework_format_datetime_CalendarToLongConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MethodArgumentNotValidException\", \"org_springframework_web_reactive_config_CorsRegistration\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_unit_DataUnit\", \"org_springframework_beans_factory_annotation_ParameterResolutionDelegate\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_ConditionalHint\", \"org_springframework_cglib_proxy_MethodInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_handler_HandlerExceptionResolverComposite\", \"org_springframework_aop_support_NegateClassFilter\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_support_ObjectNameManager\", \"org_springframework_scheduling_concurrent_ExecutorConfigurationSupport\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_AddTask\", \"org_springframework_web_reactive_result_method_annotation_InitBinderBindingContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_framework_DefaultAopProxyFactory\", \"org_springframework_aop_framework_ProxyConfig\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_spel_ast_CompoundExpression\", \"org_springframework_expression_spel_ast_SpelNodeImpl\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_observation_HeaderGetter\", \"org_springframework_aop_testfixture_mixin_DefaultLockable\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_support_AbstractSubscribableChannel\", \"org_springframework_core_testfixture_JavaUtilLoggingConfigurer\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_handler_XhrReceivingTransportHandler\", \"org_springframework_beans_factory_config_TargetBeanProvider\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_retry_support_CompositeRetryListener\", \"org_springframework_http_client_BufferingClientHttpResponseWrapper\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_support_IframeHandler\", \"org_springframework_beans_factory_annotation_Qualifier\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_support_TaskUtils\", \"org_springframework_messaging_simp_user_DefaultUserDestinationResolver\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-aeff89bbdb5cbfaf",
+        "object": "chat.completion",
+        "created": 1796263123,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"The target is to find a path between 'class' and 'class'. The paths will traverse through various attributes like methodName, methodArity, containsMethod, etc., to establish a connection.\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"method\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodName\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"method\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodArity\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"class\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"containsMethod\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"class\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"containsPackage\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"class\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"extendsClass\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 5873,
+          "total_tokens": 6455,
+          "completion_tokens": 582,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 10.919971540977713
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"method\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"sameMethodName\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"method\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"sameMethodArity\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"class\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"containsMethod\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"class\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"containsPackage\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"class\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"extendsClass\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"canCallClass\", \"types\": [\"class\", \"class\"]}, \"training\": [{\"pair\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_multipart_support_DefaultMultipartHttpServletRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_type_classreading_ClassFileMetadataReaderFactory\", \"org_springframework_context_annotation_ImportRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_RequestParamNamedValueInfo\", \"org_springframework_transaction_event_TransactionPhase\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CachePutOperation\", \"org_springframework_web_reactive_function_server_HandlerStrategies\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_xml_StaxEventXMLReader\", \"org_springframework_util_xml_ListBasedXMLEventReader\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_client_Gone\", \"org_springframework_http_codec_multipart_BodyState\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_function_client_support_WebClientHttpServiceGroupAdapter\", \"org_springframework_cglib_core_internal_CustomizerRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_annotation_AnnotationUtils\", \"org_springframework_core_annotation_MergedAnnotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_cache_interceptor_ReactiveCachingHandler\", \"org_springframework_core_KotlinDetector\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_service_invoker_Metadata\", \"org_springframework_cache_aspectj_AspectJCachingConfiguration\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_StreamConverter\", \"org_springframework_beans_testfixture_beans_HasMap\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_filter_reactive_HiddenHttpMethodFilter\", \"org_springframework_http_HttpMethod\"], \"positive\": true}, {\"pair\": [\"org_springframework_jdbc_core_simple_AbstractJdbcCall\", \"org_springframework_web_socket_sockjs_support_InfoHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_json_AbstractJackson2Decoder\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging_handler_invocation_reactive_AbstractEncoderMethodReturnValueHandler\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_filter_reactive_RedirectTrailingSlashHandler\", \"org_springframework_web_reactive_function_server_ChangePathPatternParserVisitor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_aot_nativex_feature_ThrowawayClassLoader\", \"org_springframework_aop_framework_FixedChainStaticTargetInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_config_AbstractMessageBrokerConfiguration\", \"org_springframework_messaging_simp_user_DefaultUserDestinationResolver\"], \"positive\": true}, {\"pair\": [\"org_springframework_util_AntPatternComparator\", \"org_springframework_messaging_MessageHandlingException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_ExtendedWebExchangeDataBinder\", \"org_springframework_web_server_ServerWebExchange\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_convert_support_Integer\", \"org_springframework_jms_JmsSecurityException\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_NumberToNumberConverterFactory\", \"org_springframework_core_convert_TypeDescriptor\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_function_NegateRequestPredicate\", \"org_springframework_format_AnnotationFormatterFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_testfixture_beans_BeanThatBroadcasts\", \"org_springframework_context_annotation_ConfigurationClassPostProcessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler_invocation_reactive_InvocableHelper\", \"org_springframework_http_CaseInsensitiveHeaderNameSet\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MethodArgumentNotValidException\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa_persistenceunit_DefaultPersistenceUnitManager\", \"org_springframework_util_ObjectUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_filter_reactive_UrlHandlerFilter\", \"org_springframework_util_comparator_NullSafeComparator\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_annotation_Search\", \"org_springframework_core_annotation_MergedAnnotations\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_annotation_QualifierAnnotationAutowireCandidateResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_transform_TransformingClassGenerator\", \"org_springframework_cglib_core_ClassTransformer\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_io_buffer_OutputStreamSubscription\", \"org_springframework_core_io_buffer_ByteMapper\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_core_io_buffer_DataBuffer\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_io_support_FactoryInstantiator\", \"org_springframework_web_socket_sockjs_client_XhrRequestCallback\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_aot_BeanDefinitionPropertiesCodeGenerator\", \"org_springframework_beans_BeanUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_reactive_MutatedServerHttpRequest\", \"org_springframework_scripting_ScriptFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_ArrayToArrayConverter\", \"org_springframework_util_ObjectUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_spel_BenchmarkData\", \"org_springframework_core_retry_support_E\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_context_request_ServletWebRequest\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_testfixture_beans_factory_generator_factory_FactoryBean_NumberHolder_T\", \"org_springframework_core_io_InputStreamResource\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_HttpMessageNotReadableException\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_aot_AutowiredMethodArgumentsResolver\", \"org_springframework_http_server_PathContainer_PathSegment\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_stomp_Runnable\", \"org_springframework_aop_interceptor_AsyncExecutionInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_buffer_KnuthMorrisPrattMatcher\", \"org_springframework_web_servlet_config_annotation_ResourceHandlerRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_converter_MarshallingMessageConverter\", \"org_springframework_web_reactive_function_client_Gone\"], \"positive\": false}, {\"pair\": [\"org_springframework_r2dbc_core_binding_BindMarkers\", \"org_springframework_core_convert_Property\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_RegisteredBean\", \"org_springframework_util_ClassUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_env_MutablePropertySources\", \"org_springframework_jdbc_datasource_init_ScriptException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_tags_form_OptionsWriter\", \"org_springframework_web_servlet_tags_form_AbstractDataBoundFormElementTag\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_server_i18n_LocaleContextResolver\", \"org_springframework_web_client_DefaultResponseErrorHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_Gone\", \"org_springframework_web_reactive_result_view_RequestContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation_ServletWebArgumentResolverAdapter\", \"org_springframework_web_context_request_ServletRequestAttributes\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_SockJsSessionFactory\", \"org_springframework_aop_AopInvocationException\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_vendor_Database\", \"org_springframework_messaging_handler_invocation_AbstractMethodMessageHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_support_ObjectToObjectConverterRuntimeHints\", \"org_springframework_aot_hint_RuntimeHints\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_ReadOnlyHttpHeaders\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_testfixture_servlet_MockHttpSession\", \"org_springframework_core_convert_converter_Converter_S\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler_invocation_MethodArgumentResolutionException\", \"org_springframework_messaging_simp_user_UserRegistryTask\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_server_DefaultPathContainer\", \"org_springframework_util_StringUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_format_datetime_standard_CalendarToLocalDateTimeConverter\", \"org_springframework_context_testfixture_context_annotation_ResourceComponent\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_freemarker_GenericServletAdapter\", \"org_springframework_validation_beanvalidation_SpringValidatorAdapter\"], \"positive\": false}, {\"pair\": [\"org_springframework_r2dbc_core_ParsedSql\", \"org_springframework_jdbc_core_SqlParameterValue\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_annotation_ReflectiveAspectJAdvisorFactory\", \"org_springframework_aop_aspectj_annotation_AspectJAnnotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_scheduling_Runnable\", \"org_springframework_beans_factory_NoSuchBeanDefinitionException\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_agent_Builder\", \"org_springframework_context_event_MethodFailureEvent\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server_UnsupportedMediaTypeStatusException\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_support_StaticMethodMatcherPointcut\", \"org_springframework_http_codec_xml_Jaxb2XmlEncoder\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_DestroyMethodSubscriber\", \"org_springframework_context_annotation_AutoProxyRegistrar\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_annotation_JmsListenerAnnotationBeanPostProcessor\", \"org_springframework_core_annotation_AnnotatedElementUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_task_VirtualThreadTaskExecutor\", \"org_springframework_http_server_reactive_BiFunction_HttpServerRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CacheOperationExpressionEvaluator\", \"org_springframework_beans_testfixture_beans_factory_annotation_DeprecatedFieldInjectionPointSample\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export_assembler_SimpleReflectiveMBeanInfoAssembler\", \"org_springframework_web_servlet_mvc_method_annotation_MvcSimpleAsyncTaskExecutor\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_JpaTransactionObject\", \"org_springframework_transaction_support_ResourceHolderSupport\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_TypedValue\", \"org_springframework_contextsupport_testfixture_cache_TestableCacheKeyGenerator\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_namedparam_MapSqlParameterSource\", \"org_springframework_util_StringUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_core_TypeUtils\", \"org_springframework_beans_factory_aot_AotServices\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_testfixture_aot_generate_value_EnumWithClassBody\", \"org_springframework_core_log_LogFormatUtils\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_TransportHandler\", \"org_springframework_mail_MailException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_NoOpResponseErrorHandler\", \"org_springframework_core_annotation_TypeMappedAnnotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_xml_Jaxb2XmlEncoder\", \"org_springframework_util_ClassUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_asm_Symbol\", \"org_springframework_objenesis_SpringObjenesis\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_support_SQLErrorCodesFactory\", \"org_springframework_beans_testfixture_beans_DependenciesBean\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_testfixture_io_buffer_AbstractDataBufferAllocatingTests\", \"org_springframework_core_testfixture_xml_XmlContent\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_util_ComparatorComparer\", \"org_springframework_orm_jpa_vendor_EclipseLinkConnectionHandle\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_config_AnnotationDrivenCacheBeanDefinitionParser\", \"org_springframework_cache_config_JCacheCachingConfigurer\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_framework_JdkDynamicAopProxy\", \"org_springframework_core_ResolvableType\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_retry_Builder\", \"org_springframework_jdbc_core_DisposableSqlTypeValue\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver\", \"org_springframework_transaction_event_TransactionalApplicationListenerSynchronization\"], \"positive\": false}, {\"pair\": [\"org_springframework_instrument_classloading_WeavingTransformer\", \"org_springframework_web_servlet_function_DefaultRouterFunction\"], \"positive\": false}, {\"pair\": [\"org_springframework_mock_web_MockFilterChain\", \"org_springframework_expression_spel_CompilablePropertyAccessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_listener_AsyncMessageListenerInvoker\", \"org_springframework_web_reactive_result_condition_VersionRequestCondition\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_testfixture_beans_subpkg_DeepBean\", \"org_springframework_web_reactive_function_client_support_WebClientHttpServiceGroupAdapter\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_KeySet\", \"org_springframework_jdbc_core_CloseSuppressingInvocationHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CacheOperationSourceClassFilter\", \"org_springframework_http_server_reactive_TomcatServerHttpRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_config_DefaultJcaListenerContainerFactory\", \"org_springframework_web_accept_NotAcceptableApiVersionException\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_interceptor_MatchAlwaysTransactionAttributeSource\", \"org_springframework_aot_hint_ProxyHints\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_AspectJExpressionPointcut\", \"org_springframework_aop_support_AopUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_aot_hint_ConditionalHint\", \"org_springframework_context_testfixture_beans_factory_Init\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_document_AbstractXlsxStreamingView\", \"org_springframework_http_client_reactive_HttpComponentsClientHttpConnector\"], \"positive\": false}, {\"pair\": [\"org_springframework_scripting_ScriptFactory\", \"org_springframework_util_ConcurrentLruCacheBenchmark\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MissingServletRequestParameterException\", \"org_springframework_context_annotation_ScopeMetadataResolver\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_StatusHandler\", \"org_springframework_http_client_ClientHttpResponse\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_reactive_observation_HighCardinalityKeyNames\", \"org_springframework_web_filter_DefaultTrailingSlashSpec\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_ClassRelativeResourceLoader\", \"org_springframework_aot_hint_JdkProxyHint\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_support_HeaderNamesIterator\", \"org_springframework_transaction_support_ResourceHolderSupport\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_AspectJExpressionPointcut\", \"org_springframework_beans_testfixture_beans_factory_generator_injection_InjectionComponent\"], \"positive\": false}, {\"pair\": [\"org_springframework_validation_BindingResultUtils\", \"org_springframework_http_server_reactive_JettyCoreServerHttpResponse\"], \"positive\": false}, {\"pair\": [\"org_springframework_expression_spel_ast_Indexer\", \"org_springframework_asm_MethodVisitor\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_core_ClassesKey\", \"org_springframework_cglib_core_Key\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_config_annotation_CorsRegistry\", \"org_springframework_util_StringUtils\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_multipart_PartGenerator\", \"org_springframework_http_converter_multipart_State\"], \"positive\": true}, {\"pair\": [\"org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory\", \"org_springframework_javapoet_MethodSpec_Builder\"], \"positive\": false}, {\"pair\": [\"org_springframework_mail_javamail_MimeMessagePreparator\", \"org_springframework_web_reactive_resource_FixedVersionStrategy\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_jta_TransactionFactory\", \"org_springframework_core_TypeProxyInvocationHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_AutowireUtils\", \"org_springframework_stereotype_Controller\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_testfixture_servlet_ServletFilterProxy\", \"org_springframework_core_convert_support_StreamConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_function_NoContentLengthResponseWrapper\", \"org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_format_support_AnnotationParserConverter\", \"org_springframework_core_convert_converter_GenericConverter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_view_groovy_LocaleTemplateResolver\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_util_backoff_BackOff\", \"org_springframework_web_testfixture_http_MockHttpOutputMessage\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_DefaultListableBeanFactory\", \"org_springframework_beans_factory_support_DefaultSingletonBeanRegistry\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_bind_support_WebExchangeBindException\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_annotation_SynthesizedMergedAnnotationInvocationHandler\", \"org_springframework_core_annotation_AttributeMethods\"], \"positive\": true}, {\"pair\": [\"org_springframework_context_testfixture_context_annotation_LookupComponent\", \"org_springframework_aop_aspectj_SourceLocationImpl\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_testfixture_io_buffer_AbstractDataBufferAllocatingTests\", \"org_springframework_web_server_WebHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_task_SyncTaskExecutor\", \"org_springframework_context_i18n_LocaleContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_annotation_ConfigurationClassBeanDefinition\", \"org_springframework_orm_jpa_persistenceunit_ScanResult\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_service_registry_GroupsMetadata_Registration\", \"org_springframework_web_util_EncodingMode\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_server_reactive_RequestBodyPublisher\", \"org_springframework_format_support_AnnotationPrinterConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_support_KotlinDelegate\", \"org_springframework_scripting_support_RefreshableScriptTargetSource\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation_ServletCookieValueMethodArgumentResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_r2dbc_core_ConnectionCloseHolder\", \"org_springframework_beans_factory_config_BeanFactoryPostProcessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_ServletConfigPropertyValues\", \"org_springframework_beans_factory_parsing_BeanComponentDefinition\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_protobuf_KotlinSerializationProtobufHttpMessageConverter\", \"org_springframework_http_converter_ServerBuilder\"], \"positive\": false}, {\"pair\": [\"org_springframework_cglib_proxy_MethodInterceptorGenerator\", \"org_springframework_format_datetime_CalendarToLongConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MethodArgumentNotValidException\", \"org_springframework_web_reactive_config_CorsRegistration\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_unit_DataUnit\", \"org_springframework_beans_factory_annotation_ParameterResolutionDelegate\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_ConditionalHint\", \"org_springframework_cglib_proxy_MethodInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_handler_HandlerExceptionResolverComposite\", \"org_springframework_aop_support_NegateClassFilter\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_support_ObjectNameManager\", \"org_springframework_scheduling_concurrent_ExecutorConfigurationSupport\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_AddTask\", \"org_springframework_web_reactive_result_method_annotation_InitBinderBindingContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_framework_DefaultAopProxyFactory\", \"org_springframework_aop_framework_ProxyConfig\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_spel_ast_CompoundExpression\", \"org_springframework_expression_spel_ast_SpelNodeImpl\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_observation_HeaderGetter\", \"org_springframework_aop_testfixture_mixin_DefaultLockable\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_support_AbstractSubscribableChannel\", \"org_springframework_core_testfixture_JavaUtilLoggingConfigurer\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_handler_XhrReceivingTransportHandler\", \"org_springframework_beans_factory_config_TargetBeanProvider\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_retry_support_CompositeRetryListener\", \"org_springframework_http_client_BufferingClientHttpResponseWrapper\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_support_IframeHandler\", \"org_springframework_beans_factory_annotation_Qualifier\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_support_TaskUtils\", \"org_springframework_messaging_simp_user_DefaultUserDestinationResolver\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-9cc3322614edb310",
+        "object": "chat.completion",
+        "created": 1796263134,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"The target is to find a path between 'class' and 'class' where one class can call the method of another. The paths will involve traversing through methods and classes to establish a valid call relationship.\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"callsMethod\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodName\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"callsMethod\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodArity\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"containsMethod\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodName\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"containsMethod\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodArity\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"importsClass\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"containsMethod\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 6485,
+          "total_tokens": 7077,
+          "completion_tokens": 592,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 11.288071327988291
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"actual_source_type\": \"class\", \"expected_signature\": {\"predicate\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, \"location\": \"steps[0]\", \"message\": \"steps[0]: incompatible source type\", \"variable_types\": {\"org_springframework_web_reactive_socket_WebSocketMessage\": \"class\"}}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"callsMethod\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"sameMethodName\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"actual_source_type\": \"class\", \"expected_signature\": {\"predicate\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, \"location\": \"steps[0]\", \"message\": \"steps[0]: incompatible source type\", \"variable_types\": {\"org_springframework_web_reactive_socket_WebSocketMessage\": \"class\"}}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"callsMethod\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"sameMethodArity\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"spine endpoint type differs from target\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsMethod\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"sameMethodName\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"spine endpoint type differs from target\"}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsMethod\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"sameMethodArity\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"actual_source_type\": \"class\", \"expected_signature\": {\"predicate\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, \"location\": \"steps[1]\", \"message\": \"steps[1]: incompatible source type\", \"variable_types\": {\"n1\": \"class\", \"org_springframework_web_reactive_socket_WebSocketMessage\": \"class\"}}, \"program\": {\"guards\": [], \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"], \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"importsClass\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"containsMethod\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"canCallClass\", \"types\": [\"class\", \"class\"]}, \"training\": [{\"pair\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_multipart_support_DefaultMultipartHttpServletRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_type_classreading_ClassFileMetadataReaderFactory\", \"org_springframework_context_annotation_ImportRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_RequestParamNamedValueInfo\", \"org_springframework_transaction_event_TransactionPhase\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CachePutOperation\", \"org_springframework_web_reactive_function_server_HandlerStrategies\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_xml_StaxEventXMLReader\", \"org_springframework_util_xml_ListBasedXMLEventReader\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_client_Gone\", \"org_springframework_http_codec_multipart_BodyState\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_function_client_support_WebClientHttpServiceGroupAdapter\", \"org_springframework_cglib_core_internal_CustomizerRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_annotation_AnnotationUtils\", \"org_springframework_core_annotation_MergedAnnotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_cache_interceptor_ReactiveCachingHandler\", \"org_springframework_core_KotlinDetector\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_service_invoker_Metadata\", \"org_springframework_cache_aspectj_AspectJCachingConfiguration\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_StreamConverter\", \"org_springframework_beans_testfixture_beans_HasMap\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_filter_reactive_HiddenHttpMethodFilter\", \"org_springframework_http_HttpMethod\"], \"positive\": true}, {\"pair\": [\"org_springframework_jdbc_core_simple_AbstractJdbcCall\", \"org_springframework_web_socket_sockjs_support_InfoHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_json_AbstractJackson2Decoder\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging_handler_invocation_reactive_AbstractEncoderMethodReturnValueHandler\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_filter_reactive_RedirectTrailingSlashHandler\", \"org_springframework_web_reactive_function_server_ChangePathPatternParserVisitor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_aot_nativex_feature_ThrowawayClassLoader\", \"org_springframework_aop_framework_FixedChainStaticTargetInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_config_AbstractMessageBrokerConfiguration\", \"org_springframework_messaging_simp_user_DefaultUserDestinationResolver\"], \"positive\": true}, {\"pair\": [\"org_springframework_util_AntPatternComparator\", \"org_springframework_messaging_MessageHandlingException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_ExtendedWebExchangeDataBinder\", \"org_springframework_web_server_ServerWebExchange\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_convert_support_Integer\", \"org_springframework_jms_JmsSecurityException\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_NumberToNumberConverterFactory\", \"org_springframework_core_convert_TypeDescriptor\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_function_NegateRequestPredicate\", \"org_springframework_format_AnnotationFormatterFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_testfixture_beans_BeanThatBroadcasts\", \"org_springframework_context_annotation_ConfigurationClassPostProcessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler_invocation_reactive_InvocableHelper\", \"org_springframework_http_CaseInsensitiveHeaderNameSet\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MethodArgumentNotValidException\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa_persistenceunit_DefaultPersistenceUnitManager\", \"org_springframework_util_ObjectUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_filter_reactive_UrlHandlerFilter\", \"org_springframework_util_comparator_NullSafeComparator\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_annotation_Search\", \"org_springframework_core_annotation_MergedAnnotations\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_annotation_QualifierAnnotationAutowireCandidateResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_transform_TransformingClassGenerator\", \"org_springframework_cglib_core_ClassTransformer\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_io_buffer_OutputStreamSubscription\", \"org_springframework_core_io_buffer_ByteMapper\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_core_io_buffer_DataBuffer\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_io_support_FactoryInstantiator\", \"org_springframework_web_socket_sockjs_client_XhrRequestCallback\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_aot_BeanDefinitionPropertiesCodeGenerator\", \"org_springframework_beans_BeanUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_reactive_MutatedServerHttpRequest\", \"org_springframework_scripting_ScriptFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_convert_support_ArrayToArrayConverter\", \"org_springframework_util_ObjectUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_spel_BenchmarkData\", \"org_springframework_core_retry_support_E\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_context_request_ServletWebRequest\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_testfixture_beans_factory_generator_factory_FactoryBean_NumberHolder_T\", \"org_springframework_core_io_InputStreamResource\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_HttpMessageNotReadableException\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_aot_AutowiredMethodArgumentsResolver\", \"org_springframework_http_server_PathContainer_PathSegment\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_stomp_Runnable\", \"org_springframework_aop_interceptor_AsyncExecutionInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_buffer_KnuthMorrisPrattMatcher\", \"org_springframework_web_servlet_config_annotation_ResourceHandlerRegistry\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_converter_MarshallingMessageConverter\", \"org_springframework_web_reactive_function_client_Gone\"], \"positive\": false}, {\"pair\": [\"org_springframework_r2dbc_core_binding_BindMarkers\", \"org_springframework_core_convert_Property\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_RegisteredBean\", \"org_springframework_util_ClassUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_env_MutablePropertySources\", \"org_springframework_jdbc_datasource_init_ScriptException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_tags_form_OptionsWriter\", \"org_springframework_web_servlet_tags_form_AbstractDataBoundFormElementTag\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_server_i18n_LocaleContextResolver\", \"org_springframework_web_client_DefaultResponseErrorHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_Gone\", \"org_springframework_web_reactive_result_view_RequestContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation_ServletWebArgumentResolverAdapter\", \"org_springframework_web_context_request_ServletRequestAttributes\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_SockJsSessionFactory\", \"org_springframework_aop_AopInvocationException\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_vendor_Database\", \"org_springframework_messaging_handler_invocation_AbstractMethodMessageHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_support_ObjectToObjectConverterRuntimeHints\", \"org_springframework_aot_hint_RuntimeHints\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_ReadOnlyHttpHeaders\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_testfixture_servlet_MockHttpSession\", \"org_springframework_core_convert_converter_Converter_S\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler_invocation_MethodArgumentResolutionException\", \"org_springframework_messaging_simp_user_UserRegistryTask\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_server_DefaultPathContainer\", \"org_springframework_util_StringUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_format_datetime_standard_CalendarToLocalDateTimeConverter\", \"org_springframework_context_testfixture_context_annotation_ResourceComponent\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_freemarker_GenericServletAdapter\", \"org_springframework_validation_beanvalidation_SpringValidatorAdapter\"], \"positive\": false}, {\"pair\": [\"org_springframework_r2dbc_core_ParsedSql\", \"org_springframework_jdbc_core_SqlParameterValue\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_annotation_ReflectiveAspectJAdvisorFactory\", \"org_springframework_aop_aspectj_annotation_AspectJAnnotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_scheduling_Runnable\", \"org_springframework_beans_factory_NoSuchBeanDefinitionException\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_agent_Builder\", \"org_springframework_context_event_MethodFailureEvent\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server_UnsupportedMediaTypeStatusException\", \"org_springframework_util_CollectionUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_support_StaticMethodMatcherPointcut\", \"org_springframework_http_codec_xml_Jaxb2XmlEncoder\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_DestroyMethodSubscriber\", \"org_springframework_context_annotation_AutoProxyRegistrar\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_annotation_JmsListenerAnnotationBeanPostProcessor\", \"org_springframework_core_annotation_AnnotatedElementUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_task_VirtualThreadTaskExecutor\", \"org_springframework_http_server_reactive_BiFunction_HttpServerRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CacheOperationExpressionEvaluator\", \"org_springframework_beans_testfixture_beans_factory_annotation_DeprecatedFieldInjectionPointSample\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export_assembler_SimpleReflectiveMBeanInfoAssembler\", \"org_springframework_web_servlet_mvc_method_annotation_MvcSimpleAsyncTaskExecutor\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_JpaTransactionObject\", \"org_springframework_transaction_support_ResourceHolderSupport\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_TypedValue\", \"org_springframework_contextsupport_testfixture_cache_TestableCacheKeyGenerator\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_namedparam_MapSqlParameterSource\", \"org_springframework_util_StringUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_core_TypeUtils\", \"org_springframework_beans_factory_aot_AotServices\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_testfixture_aot_generate_value_EnumWithClassBody\", \"org_springframework_core_log_LogFormatUtils\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_TransportHandler\", \"org_springframework_mail_MailException\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_NoOpResponseErrorHandler\", \"org_springframework_core_annotation_TypeMappedAnnotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_xml_Jaxb2XmlEncoder\", \"org_springframework_util_ClassUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_asm_Symbol\", \"org_springframework_objenesis_SpringObjenesis\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_support_SQLErrorCodesFactory\", \"org_springframework_beans_testfixture_beans_DependenciesBean\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_testfixture_io_buffer_AbstractDataBufferAllocatingTests\", \"org_springframework_core_testfixture_xml_XmlContent\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_util_ComparatorComparer\", \"org_springframework_orm_jpa_vendor_EclipseLinkConnectionHandle\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_config_AnnotationDrivenCacheBeanDefinitionParser\", \"org_springframework_cache_config_JCacheCachingConfigurer\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_framework_JdkDynamicAopProxy\", \"org_springframework_core_ResolvableType\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_retry_Builder\", \"org_springframework_jdbc_core_DisposableSqlTypeValue\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver\", \"org_springframework_transaction_event_TransactionalApplicationListenerSynchronization\"], \"positive\": false}, {\"pair\": [\"org_springframework_instrument_classloading_WeavingTransformer\", \"org_springframework_web_servlet_function_DefaultRouterFunction\"], \"positive\": false}, {\"pair\": [\"org_springframework_mock_web_MockFilterChain\", \"org_springframework_expression_spel_CompilablePropertyAccessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_listener_AsyncMessageListenerInvoker\", \"org_springframework_web_reactive_result_condition_VersionRequestCondition\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_testfixture_beans_subpkg_DeepBean\", \"org_springframework_web_reactive_function_client_support_WebClientHttpServiceGroupAdapter\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_KeySet\", \"org_springframework_jdbc_core_CloseSuppressingInvocationHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor_CacheOperationSourceClassFilter\", \"org_springframework_http_server_reactive_TomcatServerHttpRequest\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_config_DefaultJcaListenerContainerFactory\", \"org_springframework_web_accept_NotAcceptableApiVersionException\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_interceptor_MatchAlwaysTransactionAttributeSource\", \"org_springframework_aot_hint_ProxyHints\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_AspectJExpressionPointcut\", \"org_springframework_aop_support_AopUtils\"], \"positive\": true}, {\"pair\": [\"org_springframework_aot_hint_ConditionalHint\", \"org_springframework_context_testfixture_beans_factory_Init\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_document_AbstractXlsxStreamingView\", \"org_springframework_http_client_reactive_HttpComponentsClientHttpConnector\"], \"positive\": false}, {\"pair\": [\"org_springframework_scripting_ScriptFactory\", \"org_springframework_util_ConcurrentLruCacheBenchmark\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MissingServletRequestParameterException\", \"org_springframework_context_annotation_ScopeMetadataResolver\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client_StatusHandler\", \"org_springframework_http_client_ClientHttpResponse\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_reactive_observation_HighCardinalityKeyNames\", \"org_springframework_web_filter_DefaultTrailingSlashSpec\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_ClassRelativeResourceLoader\", \"org_springframework_aot_hint_JdkProxyHint\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_support_HeaderNamesIterator\", \"org_springframework_transaction_support_ResourceHolderSupport\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_aspectj_AspectJExpressionPointcut\", \"org_springframework_beans_testfixture_beans_factory_generator_injection_InjectionComponent\"], \"positive\": false}, {\"pair\": [\"org_springframework_validation_BindingResultUtils\", \"org_springframework_http_server_reactive_JettyCoreServerHttpResponse\"], \"positive\": false}, {\"pair\": [\"org_springframework_expression_spel_ast_Indexer\", \"org_springframework_asm_MethodVisitor\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_core_ClassesKey\", \"org_springframework_cglib_core_Key\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_config_annotation_CorsRegistry\", \"org_springframework_util_StringUtils\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_multipart_PartGenerator\", \"org_springframework_http_converter_multipart_State\"], \"positive\": true}, {\"pair\": [\"org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory\", \"org_springframework_javapoet_MethodSpec_Builder\"], \"positive\": false}, {\"pair\": [\"org_springframework_mail_javamail_MimeMessagePreparator\", \"org_springframework_web_reactive_resource_FixedVersionStrategy\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_jta_TransactionFactory\", \"org_springframework_core_TypeProxyInvocationHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_AutowireUtils\", \"org_springframework_stereotype_Controller\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_testfixture_servlet_ServletFilterProxy\", \"org_springframework_core_convert_support_StreamConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_function_NoContentLengthResponseWrapper\", \"org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory\"], \"positive\": false}, {\"pair\": [\"org_springframework_format_support_AnnotationParserConverter\", \"org_springframework_core_convert_converter_GenericConverter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_view_groovy_LocaleTemplateResolver\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_util_backoff_BackOff\", \"org_springframework_web_testfixture_http_MockHttpOutputMessage\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_support_DefaultListableBeanFactory\", \"org_springframework_beans_factory_support_DefaultSingletonBeanRegistry\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_bind_support_WebExchangeBindException\", \"org_springframework_util_Assert\"], \"positive\": true}, {\"pair\": [\"org_springframework_core_annotation_SynthesizedMergedAnnotationInvocationHandler\", \"org_springframework_core_annotation_AttributeMethods\"], \"positive\": true}, {\"pair\": [\"org_springframework_context_testfixture_context_annotation_LookupComponent\", \"org_springframework_aop_aspectj_SourceLocationImpl\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_testfixture_io_buffer_AbstractDataBufferAllocatingTests\", \"org_springframework_web_server_WebHandler\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_task_SyncTaskExecutor\", \"org_springframework_context_i18n_LocaleContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_annotation_ConfigurationClassBeanDefinition\", \"org_springframework_orm_jpa_persistenceunit_ScanResult\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_service_registry_GroupsMetadata_Registration\", \"org_springframework_web_util_EncodingMode\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_server_reactive_RequestBodyPublisher\", \"org_springframework_format_support_AnnotationPrinterConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_support_KotlinDelegate\", \"org_springframework_scripting_support_RefreshableScriptTargetSource\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation_ServletCookieValueMethodArgumentResolver\", \"org_springframework_core_MethodParameter\"], \"positive\": true}, {\"pair\": [\"org_springframework_r2dbc_core_ConnectionCloseHolder\", \"org_springframework_beans_factory_config_BeanFactoryPostProcessor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_ServletConfigPropertyValues\", \"org_springframework_beans_factory_parsing_BeanComponentDefinition\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_converter_protobuf_KotlinSerializationProtobufHttpMessageConverter\", \"org_springframework_http_converter_ServerBuilder\"], \"positive\": false}, {\"pair\": [\"org_springframework_cglib_proxy_MethodInterceptorGenerator\", \"org_springframework_format_datetime_CalendarToLongConverter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind_MethodArgumentNotValidException\", \"org_springframework_web_reactive_config_CorsRegistration\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_unit_DataUnit\", \"org_springframework_beans_factory_annotation_ParameterResolutionDelegate\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_ConditionalHint\", \"org_springframework_cglib_proxy_MethodInterceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_handler_HandlerExceptionResolverComposite\", \"org_springframework_aop_support_NegateClassFilter\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_support_ObjectNameManager\", \"org_springframework_scheduling_concurrent_ExecutorConfigurationSupport\"], \"positive\": false}, {\"pair\": [\"org_springframework_util_AddTask\", \"org_springframework_web_reactive_result_method_annotation_InitBinderBindingContext\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_framework_DefaultAopProxyFactory\", \"org_springframework_aop_framework_ProxyConfig\"], \"positive\": true}, {\"pair\": [\"org_springframework_expression_spel_ast_CompoundExpression\", \"org_springframework_expression_spel_ast_SpelNodeImpl\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_server_observation_HeaderGetter\", \"org_springframework_aop_testfixture_mixin_DefaultLockable\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_support_AbstractSubscribableChannel\", \"org_springframework_core_testfixture_JavaUtilLoggingConfigurer\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_transport_handler_XhrReceivingTransportHandler\", \"org_springframework_beans_factory_config_TargetBeanProvider\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_retry_support_CompositeRetryListener\", \"org_springframework_http_client_BufferingClientHttpResponseWrapper\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs_support_IframeHandler\", \"org_springframework_beans_factory_annotation_Qualifier\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_support_TaskUtils\", \"org_springframework_messaging_simp_user_DefaultUserDestinationResolver\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-af35ffe53aa940a8",
+        "object": "chat.completion",
+        "created": 1796263145,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"The target is to connect 'org_springframework_web_reactive_socket_WebSocketMessage' to 'org_springframework_web_reactive_function_client_Gone'. The paths will involve method calls and class relationships to ensure the correct spine endpoint\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"callsMethod\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodName\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"importsClass\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"containsMethod\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"containsClass\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodArity\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"containsPackage\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodName\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"org_springframework_web_reactive_socket_WebSocketMessage\", \"org_springframework_web_reactive_function_client_Gone\"],\n      \"start_var\": \"org_springframework_web_reactive_socket_WebSocketMessage\",\n      \"steps\": [\n        {\"pred\": \"extendsClass\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"sameMethodArity\", \"dir\": \"-\", \"next_var\": \"n2\"}\n      ],\n      \"guards\": []\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 6653,
+          "total_tokens": 7251,
+          "completion_tokens": 598,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 11.426111570996
+    }
+  ],
+  "timing": {
+    "load_s": 77.17377728401334,
+    "index_s": 3.3894319029932376,
+    "first_admitted_s": null,
+    "graph_build_s": 0.0,
+    "retrieval_s": 0.0,
+    "candidate_generation_s": 0.0,
+    "scoring_s": 0.0,
+    "search_s": 33.64532613498159,
+    "hit_search_budget": false
+  },
+  "trace": [
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "method",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodName",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "method",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodArity",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "class",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "class",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "class",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "extendsClass",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodName",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class"
+        },
+        "expected_signature": {
+          "predicate": "callsMethod",
+          "types": [
+            "method",
+            "method"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodArity",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class"
+        },
+        "expected_signature": {
+          "predicate": "callsMethod",
+          "types": [
+            "method",
+            "method"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodName",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "spine endpoint type differs from target"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodArity",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "spine endpoint type differs from target"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "importsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[1]: incompatible source type",
+        "location": "steps[1]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class",
+          "n1": "class"
+        },
+        "expected_signature": {
+          "predicate": "containsMethod",
+          "types": [
+            "class",
+            "method"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodName",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class"
+        },
+        "expected_signature": {
+          "predicate": "callsMethod",
+          "types": [
+            "method",
+            "method"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "importsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[1]: incompatible source type",
+        "location": "steps[1]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class",
+          "n1": "class"
+        },
+        "expected_signature": {
+          "predicate": "containsMethod",
+          "types": [
+            "class",
+            "method"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodArity",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodName",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class"
+        },
+        "expected_signature": {
+          "predicate": "containsPackage",
+          "types": [
+            "package",
+            "package"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "org_springframework_web_reactive_socket_WebSocketMessage",
+          "org_springframework_web_reactive_function_client_Gone"
+        ],
+        "start_var": "org_springframework_web_reactive_socket_WebSocketMessage",
+        "steps": [
+          {
+            "pred": "extendsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "sameMethodArity",
+            "dir": "-",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[1]: incompatible source type",
+        "location": "steps[1]",
+        "variable_types": {
+          "org_springframework_web_reactive_socket_WebSocketMessage": "class",
+          "n1": "class"
+        },
+        "expected_signature": {
+          "predicate": "sameMethodArity",
+          "types": [
+            "method",
+            "method"
+          ]
+        },
+        "actual_source_type": "class"
+      }
+    }
+  ],
+  "rule": null
+}

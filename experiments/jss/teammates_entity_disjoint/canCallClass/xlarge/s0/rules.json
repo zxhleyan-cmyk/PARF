@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "library_kind": "ashrl_reasoning_rule_library",
+  "min_f1": 0.8,
+  "factor_path_helpers": false,
+  "rule_count": 1,
+  "dependency_graph": {
+    "idb_predicates": [
+      "canCallClass/2"
+    ],
+    "edb_predicates": [
+      "callsMethod/2",
+      "containsMethod/2"
+    ],
+    "dependencies": {
+      "canCallClass/2": [
+        {
+          "predicate": "containsMethod/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "callsMethod/2",
+          "kind": "EDB"
+        }
+      ]
+    },
+    "recursive_predicates": []
+  },
+  "agent_role": {
+    "planner": "proposes executable path programs and rule-level subgoals",
+    "refiner": "uses proof or verifier failures to revise path programs",
+    "symbolic_engine": "executes bounded backward chaining and validates proof steps"
+  },
+  "rules": [
+    {
+      "target": "canCallClass/2",
+      "target_types": [],
+      "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2) [0.944].",
+      "path_programs": [
+        [
+          [
+            "containsMethod",
+            "fwd"
+          ],
+          [
+            "callsMethod",
+            "fwd"
+          ],
+          [
+            "containsMethod",
+            "rev"
+          ]
+        ]
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.8,
+      "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/canCallClass/xlarge/s0/learn/summary.json",
+      "source_method": "nshrl",
+      "status": "ok"
+    }
+  ]
+}

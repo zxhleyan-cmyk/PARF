@@ -1,0 +1,118 @@
+project,language,family,arg1,arg2,expected,status,pass,proof
+Django,Python,module_dep,django,django.apps,SUPPORTED,SUPPORTED,True,"importsModule(django,django.apps)"
+Django,Python,module_dep,django,django.conf,SUPPORTED,SUPPORTED,True,"importsModule(django,django.conf)"
+Django,Python,module_dep,django,django.urls,SUPPORTED,SUPPORTED,True,"importsModule(django,django.urls)"
+Django,Python,module_dep,django,django.utils.log,SUPPORTED,SUPPORTED,True,"importsModule(django,django.utils.log)"
+Django,Python,module_dep,django,django.utils.version,SUPPORTED,SUPPORTED,True,"importsModule(django,django.utils.version)"
+Django,Python,module_dep,django.__main__,django.core,SUPPORTED,SUPPORTED,True,"importsModule(django.__main__,django.core)"
+Django,Python,module_dep,django.apps,django.apps.config,SUPPORTED,SUPPORTED,True,"importsModule(django.apps,django.apps.config)"
+Django,Python,module_dep,django.apps,django.apps.registry,SUPPORTED,SUPPORTED,True,"importsModule(django.apps,django.apps.registry)"
+Django,Python,module_dep,django.apps.config,django.conf,SUPPORTED,SUPPORTED,True,"importsModule(django.apps.config,django.conf)"
+Django,Python,module_dep,django.apps.config,django.core.exceptions,SUPPORTED,SUPPORTED,True,"importsModule(django.apps.config,django.core.exceptions)"
+Django,Python,module_dep,django.apps.config,django.utils.functional,SUPPORTED,SUPPORTED,True,"importsModule(django.apps.config,django.utils.functional)"
+Django,Python,module_dep,django.apps.config,django.utils.module_loading,SUPPORTED,SUPPORTED,True,"importsModule(django.apps.config,django.utils.module_loading)"
+Django,Python,module_dep,django.apps,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.conf,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.urls,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.utils.log,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.core,django.__main__,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.apps.config,django.apps,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.apps.registry,django.apps,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.conf,django.apps.config,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.core.exceptions,django.apps.config,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.utils.functional,django.apps.config,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,module_dep,django.utils.module_loading,django.apps.config,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,class_interaction,django.apps.config:AppConfig,django.conf:LazySettings,SUPPORTED,SUPPORTED,True,"classInModule(django.apps.config:AppConfig,django.apps.config) ; classInModule(django.conf:LazySettings,django.conf) ; importsModule(django.apps.config,django.conf)"
+Django,Python,class_interaction,django.apps.config:AppConfig,django.core.exceptions:AppRegistryNotReady,SUPPORTED,SUPPORTED,True,"classInModule(django.apps.config:AppConfig,django.apps.config) ; classInModule(django.core.exceptions:AppRegistryNotReady,django.core.exceptions) ; importsModule(django.apps.config,django.core.exceptions)"
+Django,Python,class_interaction,django.apps.config:AppConfig,django.utils.functional:LazyObject,SUPPORTED,SUPPORTED,True,"classInModule(django.apps.config:AppConfig,django.apps.config) ; classInModule(django.utils.functional:LazyObject,django.utils.functional) ; importsModule(django.apps.config,django.utils.functional)"
+Django,Python,class_interaction,django.apps.registry:Apps,django.conf:LazySettings,SUPPORTED,SUPPORTED,True,"classInModule(django.apps.registry:Apps,django.apps.registry) ; classInModule(django.conf:LazySettings,django.conf) ; importsModule(django.apps.registry,django.conf)"
+Django,Python,class_interaction,django.apps.registry:Apps,django.core.exceptions:AppRegistryNotReady,SUPPORTED,SUPPORTED,True,"classInModule(django.apps.registry:Apps,django.apps.registry) ; classInModule(django.core.exceptions:AppRegistryNotReady,django.core.exceptions) ; importsModule(django.apps.registry,django.core.exceptions)"
+Django,Python,class_interaction,django.conf:LazySettings,django.core.exceptions:AppRegistryNotReady,SUPPORTED,SUPPORTED,True,"classInModule(django.conf:LazySettings,django.conf) ; classInModule(django.core.exceptions:AppRegistryNotReady,django.core.exceptions) ; importsModule(django.conf,django.core.exceptions)"
+Django,Python,class_interaction,django.conf:LazySettings,django.utils.deprecation:MiddlewareMixin,SUPPORTED,SUPPORTED,True,"classInModule(django.conf:LazySettings,django.conf) ; classInModule(django.utils.deprecation:MiddlewareMixin,django.utils.deprecation) ; importsModule(django.conf,django.utils.deprecation)"
+Django,Python,class_interaction,django.conf:LazySettings,django.utils.functional:LazyObject,SUPPORTED,SUPPORTED,True,"classInModule(django.conf:LazySettings,django.conf) ; classInModule(django.utils.functional:LazyObject,django.utils.functional) ; importsModule(django.conf,django.utils.functional)"
+Django,Python,class_interaction,django.contrib.admin.apps:AdminConfig,django.contrib.admin.checks:BaseModelAdminChecks,SUPPORTED,SUPPORTED,True,"classInModule(django.contrib.admin.apps:AdminConfig,django.contrib.admin.apps) ; classInModule(django.contrib.admin.checks:BaseModelAdminChecks,django.contrib.admin.checks) ; importsModule(django.contrib.admin.apps,django.contrib.admin.checks)"
+Django,Python,class_interaction,django.contrib.admin.apps:AdminConfig,django.utils.translation:NumberAwareString,SUPPORTED,SUPPORTED,True,"classInModule(django.contrib.admin.apps:AdminConfig,django.contrib.admin.apps) ; classInModule(django.utils.translation:NumberAwareString,django.utils.translation) ; importsModule(django.contrib.admin.apps,django.utils.translation)"
+Django,Python,class_interaction,django.contrib.admin.checks:BaseModelAdminChecks,django.conf:LazySettings,SUPPORTED,SUPPORTED,True,"classInModule(django.contrib.admin.checks:BaseModelAdminChecks,django.contrib.admin.checks) ; classInModule(django.conf:LazySettings,django.conf) ; importsModule(django.contrib.admin.checks,django.conf)"
+Django,Python,class_interaction,django.contrib.admin.checks:BaseModelAdminChecks,django.contrib.admin.exceptions:AlreadyRegistered,SUPPORTED,SUPPORTED,True,"classInModule(django.contrib.admin.checks:BaseModelAdminChecks,django.contrib.admin.checks) ; classInModule(django.contrib.admin.exceptions:AlreadyRegistered,django.contrib.admin.exceptions) ; importsModule(django.contrib.admin.checks,django.contrib.admin.exceptions)"
+Django,Python,class_interaction,django.apps.config:AppConfig,django.apps.registry:Apps,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,class_interaction,django.apps.registry:Apps,django.apps.config:AppConfig,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,class_interaction,django.conf:LazySettings,django.apps.config:AppConfig,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,class_interaction,django.contrib.admin.apps:AdminConfig,django.apps.config:AppConfig,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,class_interaction,django.contrib.admin.checks:BaseModelAdminChecks,django.apps.config:AppConfig,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.config:__init__,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.config:__init__,django.apps.config) ; callsImportedModule(django.apps.config:__init__,django.core.exceptions) ; importsModule(django.apps.config,django.core.exceptions)"
+Django,Python,function_module_dep,django.apps.config:_path_from_module,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.config:_path_from_module,django.apps.config) ; callsImportedModule(django.apps.config:_path_from_module,django.core.exceptions) ; importsModule(django.apps.config,django.core.exceptions)"
+Django,Python,function_module_dep,django.apps.config:create,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.config:create,django.apps.config) ; callsImportedModule(django.apps.config:create,django.core.exceptions) ; importsModule(django.apps.config,django.core.exceptions)"
+Django,Python,function_module_dep,django.apps.config:create,django.utils.module_loading,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.config:create,django.apps.config) ; callsImportedModule(django.apps.config:create,django.utils.module_loading) ; importsModule(django.apps.config,django.utils.module_loading)"
+Django,Python,function_module_dep,django.apps.config:import_models,django.utils.module_loading,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.config:import_models,django.apps.config) ; callsImportedModule(django.apps.config:import_models,django.utils.module_loading) ; importsModule(django.apps.config,django.utils.module_loading)"
+Django,Python,function_module_dep,django.apps.registry:check_apps_ready,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.registry:check_apps_ready,django.apps.registry) ; callsImportedModule(django.apps.registry:check_apps_ready,django.core.exceptions) ; importsModule(django.apps.registry,django.core.exceptions)"
+Django,Python,function_module_dep,django.apps.registry:check_models_ready,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.registry:check_models_ready,django.apps.registry) ; callsImportedModule(django.apps.registry:check_models_ready,django.core.exceptions) ; importsModule(django.apps.registry,django.core.exceptions)"
+Django,Python,function_module_dep,django.apps.registry:populate,django.apps.registry.config,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.registry:populate,django.apps.registry) ; callsImportedModule(django.apps.registry:populate,django.apps.registry.config) ; importsModule(django.apps.registry,django.apps.registry.config)"
+Django,Python,function_module_dep,django.apps.registry:populate,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.registry:populate,django.apps.registry) ; callsImportedModule(django.apps.registry:populate,django.core.exceptions) ; importsModule(django.apps.registry,django.core.exceptions)"
+Django,Python,function_module_dep,django.apps.registry:set_installed_apps,django.core.exceptions,SUPPORTED,SUPPORTED,True,"functionInModule(django.apps.registry:set_installed_apps,django.apps.registry) ; callsImportedModule(django.apps.registry:set_installed_apps,django.core.exceptions) ; importsModule(django.apps.registry,django.core.exceptions)"
+Django,Python,function_module_dep,django.conf.urls.i18n:i18n_patterns,django.urls,SUPPORTED,SUPPORTED,True,"functionInModule(django.conf.urls.i18n:i18n_patterns,django.conf.urls.i18n) ; callsImportedModule(django.conf.urls.i18n:i18n_patterns,django.urls) ; importsModule(django.conf.urls.i18n,django.urls)"
+Django,Python,function_module_dep,django.conf.urls.i18n:is_language_prefix_patterns_used,django.urls,SUPPORTED,SUPPORTED,True,"functionInModule(django.conf.urls.i18n:is_language_prefix_patterns_used,django.conf.urls.i18n) ; callsImportedModule(django.conf.urls.i18n:is_language_prefix_patterns_used,django.urls) ; importsModule(django.conf.urls.i18n,django.urls)"
+Django,Python,function_module_dep,django.apps.config:__init__,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.config:_path_from_module,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.config:create,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.config:import_models,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.registry:check_apps_ready,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.registry:check_models_ready,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.registry:populate,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.apps.registry:set_installed_apps,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.conf.urls.i18n:i18n_patterns,django,INCONCLUSIVE,INCONCLUSIVE,True,
+Django,Python,function_module_dep,django.conf.urls.i18n:is_language_prefix_patterns_used,django,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,ABI,ADT,SUPPORTED,SUPPORTED,True,"componentDependsOn(ABI,ADT)"
+LLVM,C++,component_dep,ABI,IR,SUPPORTED,SUPPORTED,True,"componentDependsOn(ABI,IR)"
+LLVM,C++,component_dep,ABI,Support,SUPPORTED,SUPPORTED,True,"componentDependsOn(ABI,Support)"
+LLVM,C++,component_dep,ADT,Config,SUPPORTED,SUPPORTED,True,"componentDependsOn(ADT,Config)"
+LLVM,C++,component_dep,ADT,Support,SUPPORTED,SUPPORTED,True,"componentDependsOn(ADT,Support)"
+LLVM,C++,component_dep,Analysis,ADT,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,ADT)"
+LLVM,C++,component_dep,Analysis,BinaryFormat,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,BinaryFormat)"
+LLVM,C++,component_dep,Analysis,Config,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,Config)"
+LLVM,C++,component_dep,Analysis,Frontend,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,Frontend)"
+LLVM,C++,component_dep,Analysis,IR,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,IR)"
+LLVM,C++,component_dep,Analysis,MC,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,MC)"
+LLVM,C++,component_dep,Analysis,Object,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,Object)"
+LLVM,C++,component_dep,ADT,ABI,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,IR,ABI,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,Support,ABI,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,Config,ADT,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,ADT,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,BinaryFormat,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,Config,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,IR,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,MC,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_dep,Object,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,file_include_provider,include/llvm/ABI/FunctionInfo.h,ABI,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/FunctionInfo.h) ; includesHeaderProvider(include/llvm/ABI/FunctionInfo.h,ABI)"
+LLVM,C++,file_include_provider,include/llvm/ABI/FunctionInfo.h,ADT,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/FunctionInfo.h) ; includesHeaderProvider(include/llvm/ABI/FunctionInfo.h,ADT)"
+LLVM,C++,file_include_provider,include/llvm/ABI/FunctionInfo.h,IR,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/FunctionInfo.h) ; includesHeaderProvider(include/llvm/ABI/FunctionInfo.h,IR)"
+LLVM,C++,file_include_provider,include/llvm/ABI/FunctionInfo.h,Support,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/FunctionInfo.h) ; includesHeaderProvider(include/llvm/ABI/FunctionInfo.h,Support)"
+LLVM,C++,file_include_provider,include/llvm/ABI/IRTypeMapper.h,ABI,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/IRTypeMapper.h) ; includesHeaderProvider(include/llvm/ABI/IRTypeMapper.h,ABI)"
+LLVM,C++,file_include_provider,include/llvm/ABI/IRTypeMapper.h,ADT,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/IRTypeMapper.h) ; includesHeaderProvider(include/llvm/ABI/IRTypeMapper.h,ADT)"
+LLVM,C++,file_include_provider,include/llvm/ABI/TargetInfo.h,ABI,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/TargetInfo.h) ; includesHeaderProvider(include/llvm/ABI/TargetInfo.h,ABI)"
+LLVM,C++,file_include_provider,include/llvm/ABI/Types.h,ADT,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/Types.h) ; includesHeaderProvider(include/llvm/ABI/Types.h,ADT)"
+LLVM,C++,file_include_provider,include/llvm/ABI/Types.h,Support,SUPPORTED,SUPPORTED,True,"componentFile(ABI,include/llvm/ABI/Types.h) ; includesHeaderProvider(include/llvm/ABI/Types.h,Support)"
+LLVM,C++,file_include_provider,include/llvm/ADT/APFixedPoint.h,ADT,SUPPORTED,SUPPORTED,True,"componentFile(ADT,include/llvm/ADT/APFixedPoint.h) ; includesHeaderProvider(include/llvm/ADT/APFixedPoint.h,ADT)"
+LLVM,C++,file_include_provider,include/llvm/ADT/APFixedPoint.h,Support,SUPPORTED,SUPPORTED,True,"componentFile(ADT,include/llvm/ADT/APFixedPoint.h) ; includesHeaderProvider(include/llvm/ADT/APFixedPoint.h,Support)"
+LLVM,C++,file_include_provider,include/llvm/ADT/APFloat.h,ADT,SUPPORTED,SUPPORTED,True,"componentFile(ADT,include/llvm/ADT/APFloat.h) ; includesHeaderProvider(include/llvm/ADT/APFloat.h,ADT)"
+LLVM,C++,file_include_provider,include/llvm/ABI/FunctionInfo.h,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,file_include_provider,include/llvm/ABI/IRTypeMapper.h,Analysis,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,file_include_provider,include/llvm/ABI/TargetInfo.h,ADT,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,file_include_provider,include/llvm/ABI/Types.h,ABI,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,file_include_provider,include/llvm/ADT/APFixedPoint.h,ABI,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,file_include_provider,include/llvm/ADT/APFloat.h,ABI,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_type_use,ABI,ADT:A,SUPPORTED,SUPPORTED,True,"componentDependsOn(ABI,ADT) ; typeInComponent(ADT:A,ADT)"
+LLVM,C++,component_type_use,ABI,IR:AAMDNodes,SUPPORTED,SUPPORTED,True,"componentDependsOn(ABI,IR) ; typeInComponent(IR:AAMDNodes,IR)"
+LLVM,C++,component_type_use,ABI,Support:A,SUPPORTED,SUPPORTED,True,"componentDependsOn(ABI,Support) ; typeInComponent(Support:A,Support)"
+LLVM,C++,component_type_use,ADT,Support:A,SUPPORTED,SUPPORTED,True,"componentDependsOn(ADT,Support) ; typeInComponent(Support:A,Support)"
+LLVM,C++,component_type_use,Analysis,ADT:A,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,ADT) ; typeInComponent(ADT:A,ADT)"
+LLVM,C++,component_type_use,Analysis,BinaryFormat:AArch64PAuthKey,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,BinaryFormat) ; typeInComponent(BinaryFormat:AArch64PAuthKey,BinaryFormat)"
+LLVM,C++,component_type_use,Analysis,Frontend:AMDGPUKernelMetaData,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,Frontend) ; typeInComponent(Frontend:AMDGPUKernelMetaData,Frontend)"
+LLVM,C++,component_type_use,Analysis,IR:AAMDNodes,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,IR) ; typeInComponent(IR:AAMDNodes,IR)"
+LLVM,C++,component_type_use,Analysis,MC:APInt,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,MC) ; typeInComponent(MC:APInt,MC)"
+LLVM,C++,component_type_use,Analysis,Object:AbstractArchiveMemberHeader,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,Object) ; typeInComponent(Object:AbstractArchiveMemberHeader,Object)"
+LLVM,C++,component_type_use,Analysis,ProfileData:AllMemProfData,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,ProfileData) ; typeInComponent(ProfileData:AllMemProfData,ProfileData)"
+LLVM,C++,component_type_use,Analysis,Support:A,SUPPORTED,SUPPORTED,True,"componentDependsOn(Analysis,Support) ; typeInComponent(Support:A,Support)"
+LLVM,C++,component_type_use,ABI,Analysis:AACacheLoc,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_type_use,ADT,ABI:ABICompatInfo,INCONCLUSIVE,INCONCLUSIVE,True,
+LLVM,C++,component_type_use,Analysis,ABI:ABICompatInfo,INCONCLUSIVE,INCONCLUSIVE,True,

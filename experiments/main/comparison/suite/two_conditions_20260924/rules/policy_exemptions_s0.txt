@@ -1,0 +1,9 @@
+Target definition (given-rule condition, not a learned result):
+
+learnedRelation(X,Y) :- apiClass(X), edgeFrom(E,X), edgeTo(E,Y), internalUtilityClass(Y), notExempt(E).
+
+X and Y are classes and E is one dependency edge. The source must be in the API
+scope, the target an internal utility class, and that same edge explicitly
+marked notExempt. All five facts are required. Return SUPPORTED when the
+violation witness exists, otherwise INCONCLUSIVE. Cite the witness facts.
+The supplied facts already encode scope and exemptions; do not invent either.

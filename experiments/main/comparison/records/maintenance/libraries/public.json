@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "library_kind": "ashrl_reasoning_rule_library",
+  "min_f1": 1.0,
+  "factor_path_helpers": false,
+  "rule_count": 1,
+  "dependency_graph": {
+    "idb_predicates": [
+      "learnedRelation/2"
+    ],
+    "edb_predicates": [
+      "edgeFrom/2",
+      "edgeTo/2",
+      "internalUtilityClass/1",
+      "notExempt/1",
+      "publicClass/1"
+    ],
+    "dependencies": {
+      "learnedRelation/2": [
+        {
+          "predicate": "edgeFrom/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "edgeTo/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "internalUtilityClass/1",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "notExempt/1",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "publicClass/1",
+          "kind": "EDB"
+        }
+      ]
+    },
+    "recursive_predicates": []
+  },
+  "agent_role": {
+    "planner": "proposes executable path programs and rule-level subgoals",
+    "refiner": "uses proof or verifier failures to revise path programs",
+    "symbolic_engine": "executes bounded backward chaining and validates proof steps"
+  },
+  "rules": [
+    {
+      "target": "learnedRelation/2",
+      "target_types": [],
+      "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+      "path_programs": [
+        [
+          [
+            "edgeFrom",
+            "rev"
+          ],
+          [
+            "edgeTo",
+            "fwd"
+          ]
+        ]
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 1.0,
+      "source_summary": "archived_training_summary",
+      "source_method": "nshrl",
+      "status": "ok"
+    }
+  ]
+}

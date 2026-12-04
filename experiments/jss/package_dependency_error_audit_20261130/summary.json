@@ -1,0 +1,62 @@
+{
+  "target": "isAllowedToUse",
+  "seed": 0,
+  "test_queries": 450,
+  "mapped": 363,
+  "reference_positive": 150,
+  "reference_positive_abstentions": 27,
+  "ref1_parf_inconclusive_codeql0": 25,
+  "ref1_parf_inconclusive_codeql1": 2,
+  "flips_without_archived_import_path": 25,
+  "flips_with_archived_call_path": 25,
+  "mapped_joint_counts": [
+    {
+      "reference": false,
+      "parf_supported": false,
+      "codeql": false,
+      "count": 217
+    },
+    {
+      "reference": false,
+      "parf_supported": false,
+      "codeql": true,
+      "count": 2
+    },
+    {
+      "reference": true,
+      "parf_supported": false,
+      "codeql": false,
+      "count": 25
+    },
+    {
+      "reference": true,
+      "parf_supported": false,
+      "codeql": true,
+      "count": 2
+    },
+    {
+      "reference": true,
+      "parf_supported": true,
+      "codeql": true,
+      "count": 117
+    }
+  ],
+  "selected_rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2) [0.879].",
+  "source_sha256": {
+    "/workspace/IRL/PARF_JSS_supplementary_20261126/external_oracle/spring_comparison.json": "dd5912debbc998418f6731a36cf502057e91a67b9470f62a57f09dc5e6d58f22",
+    "/workspace/ILPandLLM/SUPPLEMENTARY_final/artifact/data/facts/8860e2eb192d1b0c.pl.gz": "c0c76e85837fa1e8ef9b309a0f6990aaeea9399a3630213f6b8e19e6fb008457",
+    "/workspace/ILPandLLM/SUPPLEMENTARY_final/artifact/data/cases/spring_isAllowedToUse_s0/expected.json": "e336feca6e3d3c7fc64f3320dadf5dd2737df72daabfa8e2a51cd9871f5604ba",
+    "/workspace/ILPandLLM/SUPPLEMENTARY_final/artifact/data/cases/spring_isAllowedToUse_s0/test.pl": "8fa66369defa24403a7ec80e266629552e1804b8b7de26756df63435a14b5a57",
+    "/workspace/ILPandLLM/SUPPLEMENTARY_final/artifact/data/cases/spring_isAllowedToUse_s0/rules.json": "3d193195239c8bf2f93ee1f9042d9f142c602312ad5c21beee060fc604dbf364",
+    "/workspace/IRL/PARF_JSS_supplementary_20261126/external_oracle/spring_calls.json": "8191e15f883b518d64ba18d157fcac00c722341b0bac21b5ec2b4105a730b84e",
+    "/workspace/IRL/PARF_JSS_supplementary_20261126/external_oracle/spring_imports.json": "6b2702211f2f3a9030cc32195de7e444800c65262517daa630739c1ea2585897"
+  },
+  "caveats": [
+    "The original Spring label archive has no source commit/hash provenance, so source-version identity remains unconfirmed.",
+    "Buildless extraction lacks successfully resolved Gradle dependencies.",
+    "Unmapped or ambiguous entities are excluded explicitly from oracle scoring.",
+    "Method calls use declaration owners. Receiver-owner results are a separate pre-existing frontend diagnostic.",
+    "Override scoring uses CodeQL method override semantics and unique owner/name/arity endpoint mapping.",
+    "This retrospective audit includes source inspection and query implementation fixes for generic method declarations. Final queries are frozen with hashes for replay."
+  ]
+}

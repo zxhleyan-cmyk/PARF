@@ -1,0 +1,81 @@
+{
+  "cells": [
+    "policy_v1_s0",
+    "policy_v2_s0",
+    "cross_source_s0"
+  ],
+  "sources": [
+    "typed_heuristic",
+    "graphrag",
+    "proof_strategy"
+  ],
+  "model": "Qwen3-8B BF16",
+  "temperature": 0,
+  "thinking": false,
+  "threshold": 1.0,
+  "agent_iterations": 3,
+  "portfolio_size": 1,
+  "max_path_queries": 5,
+  "graphrag": {
+    "positive_examples": 30,
+    "paths_per_example": 40,
+    "edges_per_node": 300,
+    "candidates": 60,
+    "constraint_mode": "both"
+  },
+  "search": {
+    "max_depth": 10,
+    "max_proofs": 5,
+    "max_states": 20000,
+    "max_paths": 5,
+    "max_edges_per_node": 120
+  },
+  "per_source_wall_seconds": 900,
+  "transport_timeout_seconds": 600,
+  "request_ceiling": 1000,
+  "unary_candidate_cap": 1024,
+  "branch_candidate_cap": 1024,
+  "max_branches": 2,
+  "branch_depth": 1,
+  "timing": "Wall time includes all three sources, exports, selection and query checks; excludes model startup and fact extraction",
+  "source_selection": "Highest admitted training F1; ties: Typed-path, GraphRAG, Strategy Agent",
+  "data_hashes": {
+    "policy_v1_s0": {
+      "manifest.json": "4ce680390d028d3c7b1d758072e2e2683f92221e1adec259320ee08df5d41a6d",
+      "private/categories.json": "f96843ac03ea3511a2958a6d621cac65d31eed8c825d19686f6a43550b865484",
+      "private/labels.json": "9dad34837b98da0eabcec87805e95e3596d2c3f010a66fd0e9b7eaab777e3f5c",
+      "private/reference.json": "d71d62cf3112a7a8d272ab9c251d84213fc312871b8ea90efc4e08ddebee3fb0",
+      "public/entities.json": "986eab673ffbac01d6311d25bfa7e7d54d0e2c06110964d8ce31e576918f9344",
+      "public/fact_provenance.json": "7df628b4c89a4b213dc21ed292792c7c9eb2e56d353d3442b33b625764e509d1",
+      "public/facts.json": "402d71ac9dc38d5efd2f780a59c19fbc5924e4ff563a1011679f3d72a7d966ec",
+      "public/queries.json": "f372df052ffbef917993d2c319abebed974decc94d382419d2efc803e0ef3f20",
+      "public/task.json": "825873b319a1624ecab589a8e116cd96df238f85296766115a370c02df415150",
+      "public/train.json": "8ed7857f35c8d944c21ed1a44d5dcea365c40df911246aa1031e9add74100d14"
+    },
+    "policy_v2_s0": {
+      "manifest.json": "bc637bc0fe34b0282025c1eab1a6ddfd7a6de8faa422e6890a50c2e4c7dde230",
+      "private/categories.json": "f96843ac03ea3511a2958a6d621cac65d31eed8c825d19686f6a43550b865484",
+      "private/labels.json": "8b2e6742e8fae9abdd94bb9f73f3d396b18d0e432f753123e8035bccf680eea6",
+      "private/reference.json": "60287a233a5b732f7c5e2600b5527da1b396c6f66360438a8f3415563fb3a84d",
+      "public/entities.json": "986eab673ffbac01d6311d25bfa7e7d54d0e2c06110964d8ce31e576918f9344",
+      "public/fact_provenance.json": "7df628b4c89a4b213dc21ed292792c7c9eb2e56d353d3442b33b625764e509d1",
+      "public/facts.json": "4dfe4b246d65db7840e40ff1c354f47c0ff147a80447e745e46dbaac65eecf43",
+      "public/queries.json": "f372df052ffbef917993d2c319abebed974decc94d382419d2efc803e0ef3f20",
+      "public/task.json": "31c290fe96cf7730d01de07cf226a70f88289e6c53f85fc78fbd3f7caf97ea99",
+      "public/train.json": "d525ce86e9d10116724e362371fb89a173b6a775710568f7fff3bf4c7d9f6c26"
+    },
+    "cross_source_s0": {
+      "manifest.json": "831d66032b20425ad7d6a3f994bba40d5e4c1825e0c1154feb6f3f79f2e73b36",
+      "private/categories.json": "547577ada1e13fe85976391b7a5015f0b49d2684129a75dd83301bdb8b0bdecb",
+      "private/labels.json": "463d27fcfb51d594d861ac5c240d993eda5848cc0f5bcd8e91c095cabd516fa5",
+      "private/reference.json": "a2b653c5dab88b22b31697768ca54dec13c410b66eed23692738ce9da7aab0a6",
+      "public/entities.json": "2935f3277e9a9b0fea40037ac56669187ed742ac2181b54ecb39cc5072f7d26e",
+      "public/fact_provenance.json": "8aa2fa5d91e94eef53091adf10e8c1668d8f9f8de61fa7dbc8052932e2661485",
+      "public/facts.json": "a53898815f19725022f9a774c36d21cb45600d47b63a693ef4dac7dd6ef12a61",
+      "public/queries.json": "4680b8f9ac0782abe2e01537bd925f730f256bec6f728d6d92e95fd44e8042fa",
+      "public/task.json": "c6895c0e224ba1886833de0677d057935fb042916d63b4186ece737df2d63e57",
+      "public/train.json": "d5420f980c6ab065500e6c9814a4e96803e35b85a3221370de19d8634b493c8b"
+    }
+  },
+  "inputs": "Requirements, schema, facts and training examples; no reference rule or test labels in learning workspaces"
+}

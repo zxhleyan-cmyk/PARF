@@ -1,0 +1,24 @@
+{
+  "baseline": "path_a_matrix_run02_reconciled",
+  "input_manifests": ["dataset_v3/manifest.json", "guava_c3_source_packages/splits.json"],
+  "design": "seven additional model arms, 18 cells each, with two separate pilot cells per arm",
+  "pilot_cells": ["spring/canCallClass/0", "spring/packageCallDependency/0"],
+  "temperature": 0,
+  "seed": 0,
+  "search_seconds": 540,
+  "candidate_seconds": 8,
+  "request_seconds": 120,
+  "max_rounds": 3,
+  "max_candidates_per_round": 5,
+  "evaluator_cpu": 62,
+  "gpu_plan": "GPU 0 only, with GPUs 0 and 1 reserved as an allowed fallback for gpt-oss-20b",
+  "arms": {
+    "openai/gpt-oss-20b": {"context": 16384, "max_tokens": 4096, "reasoning_effort": "low"},
+    "HuggingFaceTB/SmolLM3-3B": {"context": 16384, "max_tokens": 1536, "system_mode": "/no_think"},
+    "Qwen/Qwen2.5-7B-Instruct": {"context": 16384, "max_tokens": 1536},
+    "microsoft/Phi-4-mini-instruct": {"context": 16384, "max_tokens": 1536},
+    "Qwen/Qwen2.5-3B-Instruct": {"context": 16384, "max_tokens": 1536},
+    "meta-llama/Llama-3.2-3B-Instruct": {"context": 16384, "max_tokens": 1536},
+    "meta-llama/Meta-Llama-3-8B-Instruct": {"context": 8192, "max_tokens": 1536, "overflow": "record without truncating the prompt"}
+  }
+}

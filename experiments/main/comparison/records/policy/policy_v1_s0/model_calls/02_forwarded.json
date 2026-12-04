@@ -1,0 +1,80 @@
+{
+  "model": "qwen3-8b-local",
+  "messages": [
+    {
+      "role": "system",
+      "content": "/no_think\nYou are the Refiner Agent in a multi-agent system for software-engineering rule learning. Return exactly one valid JSON object. No markdown. No prose outside JSON. Do not include <think> tags. The first character of the assistant message must be `{`."
+    },
+    {
+      "role": "user",
+      "content": "/no_think\nReturn one compact JSON repair action. Use exactly output_keys; unused keys must be empty arrays. Do not repeat input keys such as target_types, schema, failure, available_predicates, or task_evidence. neutral_format_examples teach JSON syntax only: never copy their relation_1/relation_2 placeholders. Emit up to 5 short path_queries as arrays of [predicate,direction] steps. preferred_constraint_predicates may select unary conditions and binary branch relations. To constrain an associated entity, select both its relation and unary condition. The tool can introduce up to two one-hop branches under the task limits. Do not use unary predicates as fwd/rev path steps. Every query must type-check from target A to target B. Use positive versus negative witness support to replace weak structural paths. If repair_hints.preferred_replacement_signatures is non-empty, emit at least one complete signature from that list exactly as a path_query. Use top_candidate_summaries for threshold-aware repair: if a candidate has precision near 1.0 but recall below threshold, preserve its high-precision constraints and broaden or replace only the narrow structural edge. If a candidate has high recall but low precision, add attribute constraints rather than replacing the whole path. If the best F1 is just below acceptance_threshold, make a minimal edit to the closest candidate instead of starting over. Do not output only a prefix of a witness signature; the final step must end at target_types[1]. If failure.body_predicates caused mixed_errors, do not put only those predicates in required_predicates. No rules, rationale, or retrieval parameters.\n{\"target_types\": [\"class\", \"class\"], \"feedback\": \"too_general\", \"schema\": {\"expected_present\": [], \"fallback_candidates\": [], \"expressibility\": \"unknown\", \"path_hints\": []}, \"failure\": {\"error_type\": \"too_general\", \"body_predicates\": [\"edgeFrom\", \"edgeTo\"], \"missing_expected_in_best_rule\": [], \"recommended_repair\": \"add_constraints\", \"best_metrics\": {\"tp\": 3, \"fp\": 95, \"tn\": 34, \"fn\": 0, \"precision\": 0.030612244897959183, \"recall\": 1.0, \"accuracy\": 0.2803030303030303, \"f1\": 0.05940594059405941}, \"accepted_but_conservative\": false}, \"acceptance_threshold\": 1.0, \"top_candidate_summaries\": [{\"index\": 0, \"rule\": \"learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B).\", \"body_predicates\": [\"edgeFrom\", \"edgeTo\"], \"metrics\": {\"tp\": 3, \"fp\": 95, \"tn\": 34, \"fn\": 0, \"precision\": 0.030612244897959183, \"recall\": 1.0, \"accuracy\": 0.2803030303030303, \"f1\": 0.05940594059405941}, \"feedback\": \"too_general\"}], \"available_predicates\": [\"apiClass/1:class\", \"publicClass/1:class\", \"internalUtilityClass/1:class\", \"edgeFrom/2:edge/class\", \"edgeTo/2:edge/class\", \"notExempt/1:edge\"], \"task_evidence\": {\"observer_kind\": \"label_conditioned_witness_sketch\", \"target_name_conditioned\": false, \"compiles_or_scores_rules\": false, \"deterministic_order\": true, \"positive_example_count\": 3, \"negative_example_count\": 4, \"positive_witness_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"example_support\": 3, \"path_count\": 3}], \"negative_witness_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"example_support\": 3, \"path_count\": 24}, {\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeFrom\", \"fwd\"]], \"example_support\": 1, \"path_count\": 24}], \"candidate_path_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"positive_support\": 3, \"negative_support\": 3, \"support_margin\": 0, \"path_length\": 2}], \"positive_direct_pair_constraint_support\": [], \"negative_direct_pair_constraint_support\": [], \"observer_limits\": {\"max_depth\": 3, \"max_paths_per_example\": 24, \"max_edges_per_node\": 80, \"excluded_constraint_predicates\": []}}, \"repair_hints\": {\"target_type_chain\": {\"start\": \"class\", \"end\": \"class\", \"instruction\": \"each path_query must end at this type; do not emit only a prefix\"}, \"avoid_required_predicates_when_repairing\": [\"edgeFrom\", \"edgeTo\"], \"preferred_replacement_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"positive_support\": 3, \"negative_support\": 3, \"uses_only_failed_body_predicates\": true}]}, \"neutral_format_examples\": [{\"note\": \"syntax only: one abstract forward edge\", \"output\": {\"path_queries\": [[[\"relation_1\", \"fwd\"]]]}}, {\"note\": \"syntax only: two abstract edges with a reverse traversal\", \"output\": {\"path_queries\": [[[\"relation_1\", \"fwd\"], [\"relation_2\", \"rev\"]]], \"required_predicates\": [\"relation_1\"]}}], \"output_keys\": [\"feedback_label\", \"path_queries\", \"required_predicates\", \"avoid_predicates\", \"preferred_constraint_predicates\", \"strategy_presets\"]}"
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 2048,
+  "stream": false,
+  "grammar": "\nroot   ::= object\nvalue  ::= object | array | string | number | \"true\" | \"false\" | \"null\"\nobject ::= \"{\" ws (string ws \":\" ws value (\",\" ws string ws \":\" ws value)*)? \"}\" ws\narray  ::= \"[\" ws (value (\",\" ws value)*)? \"]\" ws\nstring ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* \"\\\"\"\nnumber ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ([eE] [-+]? [0-9]+)?\nws     ::= [ \\t\\n\\r]*\n",
+  "grammar_string": "\nroot   ::= object\nvalue  ::= object | array | string | number | \"true\" | \"false\" | \"null\"\nobject ::= \"{\" ws (string ws \":\" ws value (\",\" ws string ws \":\" ws value)*)? \"}\" ws\narray  ::= \"[\" ws (value (\",\" ws value)*)? \"]\" ws\nstring ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* \"\\\"\"\nnumber ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ([eE] [-+]? [0-9]+)?\nws     ::= [ \\t\\n\\r]*\n",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ashrl_compact_agent_action",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path_queries",
+          "required_predicates",
+          "avoid_predicates",
+          "preferred_constraint_predicates",
+          "strategy_presets"
+        ],
+        "properties": {
+          "path_queries": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required_predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "avoid_predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preferred_constraint_predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strategy_presets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

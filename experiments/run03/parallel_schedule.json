@@ -1,0 +1,43 @@
+{
+  "amends": "protocol.json GPU plan and evaluator CPU assignment only",
+  "host": "kq",
+  "gpu3": "excluded",
+  "lanes": [
+    {
+      "gpu": 0,
+      "evaluator_cpu": 62,
+      "server_cpus": "30,31,94,95",
+      "models": [
+        "gpt-oss-20b"
+      ]
+    },
+    {
+      "gpu": 1,
+      "evaluator_cpu": 60,
+      "server_cpus": "0-29,64-93",
+      "models": [
+        "Phi-4-mini-instruct",
+        "Llama-3.2-3B-Instruct",
+        "SmolLM3-3B"
+      ]
+    },
+    {
+      "gpu": 2,
+      "evaluator_cpu": 61,
+      "server_cpus": "32-59,96-123",
+      "models": [
+        "Qwen2.5-7B-Instruct",
+        "Qwen2.5-3B-Instruct",
+        "Meta-Llama-3-8B-Instruct"
+      ]
+    }
+  ],
+  "timing_scope": "parallel shared-node execution with disjoint CPU cores; shared disk and memory bandwidth; report separately from run02 serial wall-clock timing",
+  "formal_design": {
+    "models": 7,
+    "cells_per_model": 18,
+    "planned_cells": 126
+  },
+  "smollm3_pilot_disposition": "Reinstated after inspection: incomplete JSON followed by whitespace until generation cap; no thinking block. Preserve original pilot, count length as a generation outcome.",
+  "runtime_reassignment": "After gpt-oss-20b finished, moved Llama-3.2-3B-Instruct deployment to GPU 0 and resolved its local checkpoint directory to Foundation_Models/Llama."
+}

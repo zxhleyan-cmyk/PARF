@@ -1,0 +1,28 @@
+{
+  "description": "Protocol and evaluation-unit counts, not performance scores or flow weights.",
+  "verified_on": "2026-11-30",
+  "main_spring": {"targets": 3, "seeds": 3},
+  "main_teammates": {"targets": 3, "fact_scopes": 3},
+  "entity_disjoint_projects": ["Spring", "TEAMMATES"],
+  "proof_audit": {"trees": 50, "leaf_facts": 190, "hard_negatives": 1259},
+  "admission_check": {"training_query_counts": [22, 132], "fixed_candidates": 2},
+  "codex": {"tasks": 3, "source_disjoint_splits": 3, "runs": 9, "query_evaluations": 302},
+  "java_within_project": {"projects": 4, "attempted_runs": 72, "completed_runs": 70},
+  "zero_shot": {"planned_transfers": 216, "evaluated_transfers": 171},
+  "checkstyle_policy": {"configurations": 3, "test_query_evaluations": 364},
+  "cross_language": {"projects": ["Django", "LLVM"], "query_checks": 117},
+  "packaging": {"workloads": 9, "omission_checks": 59},
+  "codeql": {"version": "2.27.1", "seed": 0, "spring_mapped": 1108, "spring_tested": 1350, "checkstyle_mapped": 101, "checkstyle_tested": 101},
+  "provenance": {
+    "main_benchmarks": "PARF_JSS.tex: RQ1--RQ2 data and audit; tab:rq1-answer",
+    "entity_disjoint": "PARF_JSS.tex: RQ1--RQ2 data and audit; RQ1 supplemental source-entity splits",
+    "proof_audit": "PARF_JSS.tex: tab:audit and tab:admission-coverage",
+    "codex": "PARF_JSS.tex: tab:independent-codex; three split rows total 302 query evaluations",
+    "java_within_project": "PARF_JSS.tex: tab:transfer-matrix",
+    "zero_shot": "IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/aggregate.csv (retained final run)",
+    "checkstyle_policy": "PARF_JSS.tex: tab:checkstyle-policy; 132 + 132 + 100 query evaluations",
+    "cross_language": "PARF_JSS.tex: tab:cross-language-transfer",
+    "packaging": "PARF_JSS.tex: tab:dependency-packaging",
+    "codeql": "PARF_JSS.tex: tab:codeql-crosscheck; Spring mappings 394 + 363 + 351"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "method": "nshrl",
+  "status": "ok",
+  "target": "overridesMethod/2",
+  "final_rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,C1),methodName(B,C1) [0.944].",
+  "metrics": {
+    "tp": 40,
+    "fp": 0,
+    "tn": 80,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "selected_predicates": [
+        "callsMethod",
+        "containsMethod",
+        "methodArity",
+        "methodName",
+        "containsClass",
+        "implementsInterface",
+        "importsClass",
+        "inheritsClass"
+      ],
+      "ranked_predicates": [
+        "callsMethod",
+        "containsMethod",
+        "methodArity",
+        "methodName",
+        "containsClass",
+        "implementsInterface",
+        "importsClass",
+        "inheritsClass",
+        "sameMethodArity",
+        "sameMethodName",
+        "containsPackage",
+        "extendsClass"
+      ],
+      "guidance_rationale": "GraphRAG retrieved evidence paths from positive example pairs and compiled 30 graph-derived candidates. Diagnostics: {'positive_examples_used': 8, 'retrieved_path_count': 91, 'seed_retrieved_path_count': 0, 'seed_expanded_examples': 0, 'planned_query_path_count': 0, 'unique_path_signatures': 32, 'eligible_path_signatures': 32, 'min_path_support': 1, 'pair_constraint_support': {}, 'attribute_constraint_support': {'methodName': 8, 'methodArity': 8}, 'common_pair_constraints': [], 'common_attribute_constraints': ['methodName', 'methodArity'], 'candidate_count': 30, 'traversal_strategy': 'bfs', 'enable_pair_constraints': True, 'constraint_mode': 'attribute', 'candidate_max_body': 8, 'focus_predicates': [], 'traversal_predicates': ['callsMethod', 'containsClass', 'containsMethod', 'containsPackage', 'extendsClass', 'implementsInterface', 'importsClass', 'inheritsClass'], 'excluded_constraint_predicates': ['methodArity', 'methodName', 'sameMethodArity', 'sameMethodName'], 'pair_constraint_predicates': ['callsMethod', 'sameMethodArity', 'sameMethodName'], 'seed_max_depth': 0, 'seed_max_paths_per_example': 8, 'expand_seed_on_miss': True, 'planned_path_queries': [], 'planned_queries_only': False, 'timings_seconds': {'adjacency': 0.022949, 'constraint_index': 0.012339, 'retrieval': 0.31682, 'candidate_compile': 0.001912, 'total': 0.354096}, 'top_path_signatures': [{'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'inheritsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 7, 'example_support': 7}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 7, 'example_support': 7}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'implementsInterface', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 5, 'example_support': 5}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 5, 'example_support': 5}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'containsMethod', 'direction': 'fwd'}, {'predicate': 'callsMethod', 'direction': 'fwd'}], 'path_count': 4, 'example_support': 4}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'inheritsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 7, 'example_support': 3}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'inheritsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 4, 'example_support': 3}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'implementsInterface', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 4, 'example_support': 3}, {'signature': [{'predicate': 'callsMethod', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'inheritsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}], 'path_count': 3, 'example_support': 2}, {'signature': [{'predicate': 'containsMethod', 'direction': 'rev'}, {'predicate': 'extendsClass', 'direction': 'fwd'}, {'predicate': 'containsMethod', 'direction': 'fwd'}, {'predicate': 'callsMethod', 'direction': 'fwd'}], 'path_count': 2, 'example_support': 2}]}",
+      "candidate_rules": [
+        "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,C1),methodName(B,C1),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),containsMethod(V3,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),containsMethod(V3,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),containsMethod(V3,B),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),containsMethod(V3,B),methodName(A,C1),methodName(B,C1),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),implementsInterface(V1,V2),containsMethod(V2,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),implementsInterface(V1,V2),containsMethod(V2,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),implementsInterface(V1,V2),containsMethod(V2,B),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),implementsInterface(V1,V2),containsMethod(V2,B),methodName(A,C1),methodName(B,C1),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),containsMethod(V3,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),containsMethod(V3,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),containsMethod(V3,B),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),containsMethod(V3,B),methodName(A,C1),methodName(B,C1),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),containsMethod(V2,V3),callsMethod(V3,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),containsMethod(V2,V3),callsMethod(V3,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),containsMethod(V2,V3),callsMethod(V3,B),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),containsMethod(V2,V3),callsMethod(V3,B),methodName(A,C1),methodName(B,C1),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),inheritsClass(V3,V4),containsMethod(V4,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),inheritsClass(V3,V4),containsMethod(V4,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),inheritsClass(V3,V4),containsMethod(V4,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),inheritsClass(V3,V4),containsMethod(V4,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),implementsInterface(V3,V4),containsMethod(V4,B).",
+        "overridesMethod(A,B) :- containsMethod(V1,A),importsClass(V2,V1),importsClass(V2,V3),implementsInterface(V3,V4),containsMethod(V4,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- callsMethod(A,V1),containsMethod(V2,V1),inheritsClass(V2,V3),containsMethod(V3,B).",
+        "overridesMethod(A,B) :- callsMethod(A,V1),containsMethod(V2,V1),inheritsClass(V2,V3),containsMethod(V3,B),methodName(A,C1),methodName(B,C1).",
+        "overridesMethod(A,B) :- callsMethod(A,V1),containsMethod(V2,V1),inheritsClass(V2,V3),containsMethod(V3,B),methodArity(A,C2),methodArity(B,C2).",
+        "overridesMethod(A,B) :- callsMethod(A,V1),containsMethod(V2,V1),inheritsClass(V2,V3),containsMethod(V3,B),methodName(A,C1),methodName(B,C1),methodArity(A,C2),methodArity(B,C2)."
+      ],
+      "popper": {
+        "returncode": 0,
+        "elapsed_seconds": 0.0,
+        "rules": [],
+        "error": null,
+        "stdout_tail": "SKIPPED: candidate_first accepted a verified candidate rule.",
+        "stderr_tail": ""
+      },
+      "best_rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,C1),methodName(B,C1).",
+      "metrics": {
+        "tp": 40,
+        "fp": 0,
+        "tn": 80,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0,
+        "f1": 1.0
+      },
+      "feedback": "consistent"
+    }
+  ],
+  "outputs": {
+    "learned_rules": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_class_disjoint/overridesMethod/xlarge/s1/learn/learned_rules.pl",
+    "graph_pattern": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_class_disjoint/overridesMethod/xlarge/s1/learn/graph_pattern.cypher",
+    "explanation": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_class_disjoint/overridesMethod/xlarge/s1/learn/explanation.md"
+  }
+}

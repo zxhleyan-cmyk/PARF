@@ -1,0 +1,438 @@
+{
+  "base_install": "<artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/opencv_install",
+  "generated_at": "2026-06-30T10:43:11.537117+00:00",
+  "overall_ok": true,
+  "rows": [
+    {
+      "binary_inspection": {
+        "ldd_exit_code": 0,
+        "ldd_log": "results/opencv_workload_matrix/workloads/core_matrix/logs/ldd.log",
+        "ldd_opencv_modules": [
+          "core"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core"
+        ],
+        "readelf_exit_code": 0,
+        "readelf_log": "results/opencv_workload_matrix/workloads/core_matrix/logs/readelf_dynamic.log",
+        "readelf_opencv_modules": [
+          "core"
+        ],
+        "unexpected_opencv_modules": []
+      },
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/src/core_matrix.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/opencv_package/lib",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/build/core_matrix"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:08.073299+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/core_matrix/logs/compile_link.log",
+          "started_at": "2026-06-30T10:43:07.207886+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/build/core_matrix"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:08.081986+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/core_matrix/logs/runtime.log",
+          "started_at": "2026-06-30T10:43:08.073715+00:00"
+        }
+      },
+      "expected_modules": [
+        "core"
+      ],
+      "generated_at": "2026-06-30T10:43:08.218655+00:00",
+      "link_order": [
+        "core"
+      ],
+      "package": {
+        "path": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/opencv_package",
+        "removed_opencv_libraries": [
+          "lib/libopencv_features2d.so",
+          "lib/libopencv_features2d.so.4.14.0",
+          "lib/libopencv_features2d.so.414",
+          "lib/libopencv_imgcodecs.so",
+          "lib/libopencv_imgcodecs.so.4.14.0",
+          "lib/libopencv_imgcodecs.so.414",
+          "lib/libopencv_imgproc.so",
+          "lib/libopencv_imgproc.so.4.14.0",
+          "lib/libopencv_imgproc.so.414"
+        ],
+        "size_bytes": 32638212,
+        "size_mb": 31.126
+      },
+      "proof_summary": "task uses only cv::Mat/core matrix operations; proof slice is core.",
+      "runtime_stdout_excerpt": "$ <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/core_matrix/build/core_matrix\ncwd=<artifact-root>/paper_reasoning/applications/dependency_packaging_suite\n\nOK trace=4\n",
+      "runtime_trace": {
+        "ld_debug_exit_code": 0,
+        "ld_debug_log": "results/opencv_workload_matrix/workloads/core_matrix/logs/ld_debug_libs.log",
+        "ld_debug_opencv_modules": [
+          "core"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core"
+        ],
+        "strace_exit_code": 1,
+        "strace_log": "results/opencv_workload_matrix/workloads/core_matrix/logs/strace_openat.log",
+        "strace_opencv_modules": [],
+        "strace_unavailable_in_environment": true,
+        "unexpected_opencv_modules": []
+      },
+      "validation": {
+        "binary_dependency_ok": true,
+        "compile_link_ok": true,
+        "overall_ok": true,
+        "runtime_ok": true,
+        "runtime_trace_ok": true
+      },
+      "workload": "core_matrix"
+    },
+    {
+      "binary_inspection": {
+        "ldd_exit_code": 0,
+        "ldd_log": "results/opencv_workload_matrix/workloads/imgproc_edges/logs/ldd.log",
+        "ldd_opencv_modules": [
+          "core",
+          "imgproc"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core",
+          "imgproc"
+        ],
+        "readelf_exit_code": 0,
+        "readelf_log": "results/opencv_workload_matrix/workloads/imgproc_edges/logs/readelf_dynamic.log",
+        "readelf_opencv_modules": [
+          "core",
+          "imgproc"
+        ],
+        "unexpected_opencv_modules": []
+      },
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/src/imgproc_edges.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/opencv_package/lib",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/build/imgproc_edges"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:09.136292+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/imgproc_edges/logs/compile_link.log",
+          "started_at": "2026-06-30T10:43:08.271072+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/build/imgproc_edges"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:09.168916+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/imgproc_edges/logs/runtime.log",
+          "started_at": "2026-06-30T10:43:09.136632+00:00"
+        }
+      },
+      "expected_modules": [
+        "core",
+        "imgproc"
+      ],
+      "generated_at": "2026-06-30T10:43:09.316384+00:00",
+      "link_order": [
+        "imgproc",
+        "core"
+      ],
+      "package": {
+        "path": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/opencv_package",
+        "removed_opencv_libraries": [
+          "lib/libopencv_features2d.so",
+          "lib/libopencv_features2d.so.4.14.0",
+          "lib/libopencv_features2d.so.414",
+          "lib/libopencv_imgcodecs.so",
+          "lib/libopencv_imgcodecs.so.4.14.0",
+          "lib/libopencv_imgcodecs.so.414"
+        ],
+        "size_bytes": 60372876,
+        "size_mb": 57.576
+      },
+      "proof_summary": "task uses core matrices plus imgproc Canny/rectangle operations.",
+      "runtime_stdout_excerpt": "$ <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgproc_edges/build/imgproc_edges\ncwd=<artifact-root>/paper_reasoning/applications/dependency_packaging_suite\n\nOK edges=192\n",
+      "runtime_trace": {
+        "ld_debug_exit_code": 0,
+        "ld_debug_log": "results/opencv_workload_matrix/workloads/imgproc_edges/logs/ld_debug_libs.log",
+        "ld_debug_opencv_modules": [
+          "core",
+          "imgproc"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core",
+          "imgproc"
+        ],
+        "strace_exit_code": 1,
+        "strace_log": "results/opencv_workload_matrix/workloads/imgproc_edges/logs/strace_openat.log",
+        "strace_opencv_modules": [],
+        "strace_unavailable_in_environment": true,
+        "unexpected_opencv_modules": []
+      },
+      "validation": {
+        "binary_dependency_ok": true,
+        "compile_link_ok": true,
+        "overall_ok": true,
+        "runtime_ok": true,
+        "runtime_trace_ok": true
+      },
+      "workload": "imgproc_edges"
+    },
+    {
+      "binary_inspection": {
+        "ldd_exit_code": 0,
+        "ldd_log": "results/opencv_workload_matrix/workloads/imgcodecs_read/logs/ldd.log",
+        "ldd_opencv_modules": [
+          "core",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "readelf_exit_code": 0,
+        "readelf_log": "results/opencv_workload_matrix/workloads/imgcodecs_read/logs/readelf_dynamic.log",
+        "readelf_opencv_modules": [
+          "core",
+          "imgcodecs"
+        ],
+        "unexpected_opencv_modules": []
+      },
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/src/imgcodecs_read.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/opencv_package/lib",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/build/imgcodecs_read"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:10.231461+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/imgcodecs_read/logs/compile_link.log",
+          "started_at": "2026-06-30T10:43:09.366216+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/build/imgcodecs_read",
+            "<artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/testdata/input.jpg"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:10.239964+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/imgcodecs_read/logs/runtime.log",
+          "started_at": "2026-06-30T10:43:10.231780+00:00"
+        }
+      },
+      "expected_modules": [
+        "core",
+        "imgcodecs",
+        "imgproc"
+      ],
+      "generated_at": "2026-06-30T10:43:10.379544+00:00",
+      "link_order": [
+        "imgcodecs",
+        "imgproc",
+        "core"
+      ],
+      "package": {
+        "path": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/opencv_package",
+        "removed_opencv_libraries": [
+          "lib/libopencv_features2d.so",
+          "lib/libopencv_features2d.so.4.14.0",
+          "lib/libopencv_features2d.so.414"
+        ],
+        "size_bytes": 65178180,
+        "size_mb": 62.159
+      },
+      "proof_summary": "task reads JPEG image data; source-level evidence selects imgcodecs/core, and binary dependency calibration retains imgproc.",
+      "runtime_stdout_excerpt": "$ <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/imgcodecs_read/build/imgcodecs_read <artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/testdata/input.jpg\ncwd=<artifact-root>/paper_reasoning/applications/dependency_packaging_suite\n\nOK rows=269 cols=400\n",
+      "runtime_trace": {
+        "ld_debug_exit_code": 0,
+        "ld_debug_log": "results/opencv_workload_matrix/workloads/imgcodecs_read/logs/ld_debug_libs.log",
+        "ld_debug_opencv_modules": [
+          "core",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "strace_exit_code": 1,
+        "strace_log": "results/opencv_workload_matrix/workloads/imgcodecs_read/logs/strace_openat.log",
+        "strace_opencv_modules": [],
+        "strace_unavailable_in_environment": true,
+        "unexpected_opencv_modules": []
+      },
+      "validation": {
+        "binary_dependency_ok": true,
+        "compile_link_ok": true,
+        "overall_ok": true,
+        "runtime_ok": true,
+        "runtime_trace_ok": true
+      },
+      "workload": "imgcodecs_read"
+    },
+    {
+      "binary_inspection": {
+        "ldd_exit_code": 0,
+        "ldd_log": "results/opencv_workload_matrix/workloads/orb_feature_pipeline/logs/ldd.log",
+        "ldd_opencv_modules": [
+          "core",
+          "features2d",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core",
+          "features2d",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "readelf_exit_code": 0,
+        "readelf_log": "results/opencv_workload_matrix/workloads/orb_feature_pipeline/logs/readelf_dynamic.log",
+        "readelf_opencv_modules": [
+          "core",
+          "features2d",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "unexpected_opencv_modules": []
+      },
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/src/orb_feature_pipeline.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/opencv_package/lib",
+            "-lopencv_features2d",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/build/orb_feature_pipeline"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:11.346087+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/orb_feature_pipeline/logs/compile_link.log",
+          "started_at": "2026-06-30T10:43:10.430894+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/build/orb_feature_pipeline",
+            "<artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/testdata/input.jpg"
+          ],
+          "cwd": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite",
+          "ended_at": "2026-06-30T10:43:11.378688+00:00",
+          "exit_code": 0,
+          "log": "results/opencv_workload_matrix/workloads/orb_feature_pipeline/logs/runtime.log",
+          "started_at": "2026-06-30T10:43:11.346410+00:00"
+        }
+      },
+      "expected_modules": [
+        "core",
+        "features2d",
+        "imgcodecs",
+        "imgproc"
+      ],
+      "generated_at": "2026-06-30T10:43:11.530761+00:00",
+      "link_order": [
+        "features2d",
+        "imgcodecs",
+        "imgproc",
+        "core"
+      ],
+      "package": {
+        "path": "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/opencv_package",
+        "removed_opencv_libraries": [],
+        "size_bytes": 68513916,
+        "size_mb": 65.34
+      },
+      "proof_summary": "task coordinates imgcodecs, imgproc, features2d, and transitive core support.",
+      "runtime_stdout_excerpt": "$ <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_matrix/workloads/orb_feature_pipeline/build/orb_feature_pipeline <artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/testdata/input.jpg\ncwd=<artifact-root>/paper_reasoning/applications/dependency_packaging_suite\n\nOK keypoints=72\n",
+      "runtime_trace": {
+        "ld_debug_exit_code": 0,
+        "ld_debug_log": "results/opencv_workload_matrix/workloads/orb_feature_pipeline/logs/ld_debug_libs.log",
+        "ld_debug_opencv_modules": [
+          "core",
+          "features2d",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "missing_expected_opencv_modules": [],
+        "observed_opencv_modules": [
+          "core",
+          "features2d",
+          "imgcodecs",
+          "imgproc"
+        ],
+        "strace_exit_code": 1,
+        "strace_log": "results/opencv_workload_matrix/workloads/orb_feature_pipeline/logs/strace_openat.log",
+        "strace_opencv_modules": [],
+        "strace_unavailable_in_environment": true,
+        "unexpected_opencv_modules": []
+      },
+      "validation": {
+        "binary_dependency_ok": true,
+        "compile_link_ok": true,
+        "overall_ok": true,
+        "runtime_ok": true,
+        "runtime_trace_ok": true
+      },
+      "workload": "orb_feature_pipeline"
+    }
+  ],
+  "test_image": "<artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/testdata/input.jpg"
+}

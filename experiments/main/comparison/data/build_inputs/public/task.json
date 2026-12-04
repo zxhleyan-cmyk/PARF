@@ -1,0 +1,33 @@
+{
+  "candidate_limit": 8,
+  "id": "checkstyle_api_internal_dependency_v1",
+  "max_body": 5,
+  "policy": "An API class must not depend on a class in either internal utility package, except for existing dependency-specific exemptions. SUPPORTED means a policy violation is established, not that a dependency is permitted.",
+  "schema": {
+    "apiClass": [
+      "class"
+    ],
+    "edgeFrom": [
+      "edge",
+      "class"
+    ],
+    "edgeTo": [
+      "edge",
+      "class"
+    ],
+    "internalUtilityClass": [
+      "class"
+    ],
+    "notExempt": [
+      "edge"
+    ]
+  },
+  "scope": "Direct bytecode dependencies, not transitive reachability. notExempt is computed from the existing suppression list; absence of an exemption alone is not a violation.",
+  "selection": "deterministic pilot sampling: 8 train and 12 held-out class pairs; positives are six controlled mutations",
+  "target": "forbiddenDependency",
+  "target_types": [
+    "class",
+    "class"
+  ],
+  "threshold": 1.0
+}

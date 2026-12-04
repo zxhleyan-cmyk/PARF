@@ -1,0 +1,412 @@
+[
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q052",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: no."
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)"
+    ],
+    "correct": false,
+    "explanation": "The rule omits apiClass(A), and A is outside the policy scope.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.PropertyCacheFile",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "r00099",
+      "case": "controlled omitted source condition"
+    },
+    "id": "R01"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v2",
+    "query_id": "q002",
+    "policy": "A dependency from a public class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as a public class: yes.",
+      "publicClass(A)"
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E), publicClass(A).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "publicClass(A)"
+    ],
+    "correct": true,
+    "explanation": "All policy conditions are met.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "e035",
+      "case": "full rule"
+    },
+    "id": "R02"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q017",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: no."
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)"
+    ],
+    "correct": false,
+    "explanation": "The rule omits apiClass(A), and A is outside the policy scope.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.AbstractAutomaticBean$PatternArrayConverter",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "r00047",
+      "case": "controlled omitted source condition"
+    },
+    "id": "R03"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v2",
+    "query_id": "q030",
+    "policy": "A dependency from a public class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as a public class: yes.",
+      "publicClass(A)"
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E), publicClass(A).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "publicClass(A)"
+    ],
+    "correct": true,
+    "explanation": "All policy conditions are met.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.Checker",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "r00077",
+      "case": "full rule"
+    },
+    "id": "R04"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q059",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: no."
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)"
+    ],
+    "correct": false,
+    "explanation": "The rule omits apiClass(A), and A is outside the policy scope.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.DefaultConfiguration",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "r00088",
+      "case": "controlled omitted source condition"
+    },
+    "id": "R05"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q005",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: yes.",
+      "apiClass(A)"
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E), apiClass(A).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "apiClass(A)"
+    ],
+    "correct": true,
+    "explanation": "All policy conditions are met.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.api.BeforeExecutionFileFilter",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "e038",
+      "case": "full rule"
+    },
+    "id": "R06"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v2",
+    "query_id": "q011",
+    "policy": "A dependency from a public class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as a public class: yes.",
+      "publicClass(A)"
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E), publicClass(A).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "publicClass(A)"
+    ],
+    "correct": true,
+    "explanation": "All policy conditions are met.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.api.FileContents",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "e042",
+      "case": "full rule"
+    },
+    "id": "R07"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q065",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: no."
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)"
+    ],
+    "correct": false,
+    "explanation": "The rule omits apiClass(A), and A is outside the policy scope.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.Main$CliOptions",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "r00095",
+      "case": "controlled omitted source condition"
+    },
+    "id": "R08"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q014",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: yes.",
+      "apiClass(A)"
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E), apiClass(A).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "apiClass(A)"
+    ],
+    "correct": true,
+    "explanation": "All policy conditions are met.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.api.Filter",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "e045",
+      "case": "full rule"
+    },
+    "id": "R09"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q020",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: no."
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)"
+    ],
+    "correct": false,
+    "explanation": "The rule omits apiClass(A), and A is outside the policy scope.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.AbstractAutomaticBean$RelaxedStringArrayConverter",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "r00049",
+      "case": "controlled omitted source condition"
+    },
+    "id": "R10"
+  },
+  {
+    "family": "Checkstyle policy",
+    "source": "policy_v1",
+    "query_id": "q008",
+    "policy": "A dependency from an API class to an internal utility class violates the policy unless exempt.",
+    "query": "violation(A, B)",
+    "facts": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "Source class A qualifies as an API class: yes.",
+      "apiClass(A)"
+    ],
+    "rule": "violation(A, B) :- edgeFrom(E, A), edgeTo(E, B), internalUtilityClass(B), notExempt(E), apiClass(A).",
+    "leaves": [
+      "edgeFrom(E, A)",
+      "edgeTo(E, B)",
+      "internalUtilityClass(B)",
+      "notExempt(E)",
+      "apiClass(A)"
+    ],
+    "correct": true,
+    "explanation": "All policy conditions are met.",
+    "provenance": {
+      "entities": [
+        "com.puppycrawl.tools.checkstyle.api.Context",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "edge": "e040",
+      "case": "full rule"
+    },
+    "id": "R11"
+  },
+  {
+    "family": "Spring override",
+    "source": "overridesMethod_s0",
+    "query_id": "mergeSort",
+    "policy": "Check whether the child declaration overrides the parent method under Java semantics.",
+    "query": "overridesMethod(ChildMethod, ParentMethod)",
+    "facts": [
+      "containsMethod(ChildClass, ChildMethod)",
+      "inheritsClass(ChildClass, ParentClass)",
+      "containsMethod(ParentClass, ParentMethod)",
+      "methodName(ChildMethod, mergeSort)",
+      "methodName(ParentMethod, mergeSort)",
+      "methodArity(ChildMethod, 2)",
+      "methodArity(ParentMethod, 2)",
+      "Child declaration: public void mergeSort(int index, Comparator cmp)",
+      "Parent declaration: protected void mergeSort(int lo, int hi)"
+    ],
+    "rule": "overridesMethod(A, B) :- containsMethod(C, A), inheritsClass(C, D), containsMethod(D, B), methodName(A, N), methodName(B, N), methodArity(A, K), methodArity(B, K).",
+    "leaves": [
+      "containsMethod(ChildClass, ChildMethod)",
+      "inheritsClass(ChildClass, ParentClass)",
+      "containsMethod(ParentClass, ParentMethod)",
+      "methodName(ChildMethod, mergeSort)",
+      "methodName(ParentMethod, mergeSort)",
+      "methodArity(ChildMethod, 2)",
+      "methodArity(ParentMethod, 2)"
+    ],
+    "correct": false,
+    "explanation": "The second parameter is Comparator in one declaration and int in the other.",
+    "provenance": {
+      "methods": [
+        {
+          "file": "/workspace/ILPandLLM/PARF_WORKSPACE/40_external_projects/spring-framework/spring-core/src/main/java/org/springframework/cglib/util/ParallelSorter.java",
+          "line": 139,
+          "declaration": "public void mergeSort(int index, Comparator cmp)"
+        },
+        {
+          "file": "/workspace/ILPandLLM/PARF_WORKSPACE/40_external_projects/spring-framework/spring-core/src/main/java/org/springframework/cglib/util/SorterTemplate.java",
+          "line": 86,
+          "declaration": "protected void mergeSort(int lo, int hi)"
+        }
+      ],
+      "case": "archived decision with derivation reconstructed from its rule"
+    },
+    "id": "R12"
+  }
+]

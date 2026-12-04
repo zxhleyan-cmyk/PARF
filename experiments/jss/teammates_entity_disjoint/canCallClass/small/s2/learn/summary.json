@@ -1,0 +1,62 @@
+{
+  "method": "nshrl",
+  "status": "candidate_rejected",
+  "target": "canCallClass/2",
+  "rounds": [
+    {
+      "round": 1,
+      "selected_predicates": [
+        "containsClass",
+        "importsClass",
+        "containsPackage",
+        "class",
+        "package"
+      ],
+      "ranked_predicates": [
+        "containsClass",
+        "importsClass",
+        "containsPackage",
+        "class",
+        "package"
+      ],
+      "guidance_rationale": "GraphRAG retrieved evidence paths from positive example pairs and compiled 4 graph-derived candidates. Diagnostics: {'positive_examples_used': 8, 'retrieved_path_count': 96, 'seed_retrieved_path_count': 0, 'seed_expanded_examples': 0, 'planned_query_path_count': 0, 'unique_path_signatures': 4, 'eligible_path_signatures': 4, 'min_path_support': 1, 'pair_constraint_support': {}, 'attribute_constraint_support': {}, 'common_pair_constraints': [], 'common_attribute_constraints': [], 'candidate_count': 4, 'traversal_strategy': 'bfs', 'enable_pair_constraints': True, 'constraint_mode': 'attribute', 'candidate_max_body': 8, 'focus_predicates': [], 'traversal_predicates': ['containsClass', 'containsPackage', 'importsClass'], 'excluded_constraint_predicates': [], 'pair_constraint_predicates': ['importsClass'], 'seed_max_depth': 0, 'seed_max_paths_per_example': 8, 'expand_seed_on_miss': True, 'planned_path_queries': [], 'planned_queries_only': False, 'timings_seconds': {'adjacency': 0.00031, 'constraint_index': 1.2e-05, 'retrieval': 0.005204, 'candidate_compile': 0.000316, 'total': 0.005882}, 'top_path_signatures': [{'signature': [{'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}], 'path_count': 61, 'example_support': 8}, {'signature': [{'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 8, 'example_support': 8}, {'signature': [{'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 13, 'example_support': 5}, {'signature': [{'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 14, 'example_support': 3}]}",
+      "candidate_rules": [
+        "canCallClass(A,B) :- importsClass(A,V1),containsClass(V2,V1),containsClass(V2,B).",
+        "canCallClass(A,B) :- importsClass(A,B).",
+        "canCallClass(A,B) :- containsClass(V1,A),containsClass(V1,V2),importsClass(V2,B).",
+        "canCallClass(A,B) :- importsClass(A,V1),importsClass(V2,V1),importsClass(V2,B)."
+      ],
+      "popper": {
+        "returncode": null,
+        "elapsed_seconds": 0.0,
+        "rules": [],
+        "error": "strict_candidate_first rejected candidates; Popper was not run.",
+        "stdout_tail": "SKIPPED: strict_candidate_first rejected LLM candidates before Popper.",
+        "stderr_tail": ""
+      },
+      "best_rule": "canCallClass(A,B) :- importsClass(A,B).",
+      "metrics": {
+        "tp": 8,
+        "fp": 0,
+        "tn": 80,
+        "fn": 32,
+        "precision": 1.0,
+        "recall": 0.2,
+        "accuracy": 0.7333333333333333,
+        "f1": 0.33333333333333337
+      },
+      "feedback": "too_specific"
+    }
+  ],
+  "best_candidate_rule": "canCallClass(A,B) :- importsClass(A,B).",
+  "best_candidate_metrics": {
+    "tp": 8,
+    "fp": 0,
+    "tn": 80,
+    "fn": 32,
+    "precision": 1.0,
+    "recall": 0.2,
+    "accuracy": 0.7333333333333333,
+    "f1": 0.33333333333333337
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "cli": "codex-cli 0.169.0",
+  "model": "gpt-5.6-sol",
+  "effort": "medium",
+  "budget_seconds": 900,
+  "parallel_workers": 3,
+  "public_files": [
+    "entities.json",
+    "fact_provenance.json",
+    "facts.json",
+    "queries.json",
+    "task.json",
+    "train.json"
+  ],
+  "input_mount": "read-only",
+  "private_labels": "offline scoring only",
+  "comparison": "each seed rerun with the same Codex CLI; PARF outputs frozen"
+}

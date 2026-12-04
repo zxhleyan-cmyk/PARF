@@ -1,0 +1,1170 @@
+{
+  "source": "junit5",
+  "family": "method_signature",
+  "seed": 1,
+  "provider": "graphrag",
+  "status": "completed",
+  "directory": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/junit5/method_signature/s1/graphrag",
+  "library": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/junit5/method_signature/s1/graphrag/rules.json",
+  "library_sha256": "2d3c9a56454a21efb832bbbea356695070c8108b4269bc4c507125de3f72c309",
+  "training_queries_sha256": "229b47e8f7d72ccbf60a6a0365a901aa74c298a41bcb814f7b2d8311725e3087",
+  "target_project": "commons_lang",
+  "admitted": true,
+  "tp": 14,
+  "fp": 0,
+  "fn": 6,
+  "tn": 40,
+  "recall": 0.7,
+  "negative_non_support": 1.0,
+  "accuracy": 0.9,
+  "test_queries": 60,
+  "target_labels_used_for_learning": false,
+  "rows": [
+    {
+      "query": "relation(c_java_math_BigInteger_negate,c_org_apache_commons_lang3_function_FailableBiPredicate_negate)",
+      "gold": true,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_function_FailableIntPredicate_negate,c_org_apache_commons_lang3_function_FailableDoublePredicate_negate)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 8,
+        "edb_candidate_count": 9,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int,c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 24,
+        "edb_candidate_count": 346,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_DatePrinter_format_long_B,c_org_apache_commons_lang3_time_FastDateFormat_format_Date_B)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 12,
+        "edb_candidate_count": 69,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_text_StrBuilder_insert_int_float,c_org_apache_commons_lang3_ArrayUtils_insert_int_long)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 19,
+        "edb_candidate_count": 238,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_Stream_of_cls_getDeclaredMethods_filter_method_method_getName_equals_methodName_collect,c_org_apache_commons_lang3_stream_Streams_of_Iterator)",
+      "gold": true,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_ArrayUtils_removeElements_T,c_org_apache_commons_lang3_ArrayUtils_removeElements_boolean)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 29,
+        "edb_candidate_count": 298,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_ThreadLocal_SecureRandom_get,c_org_apache_commons_lang3_concurrent_AtomicInitializer_get)",
+      "gold": true,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_ToStringStyle_append_StringBuffer_String_char_Boolean,c_org_apache_commons_lang3_builder_ToStringStyle_append_StringBuffer_String_boolean_Boolean)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 17,
+        "edb_candidate_count": 127,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_text_StrBuilder_indexOf_char_int,c_org_apache_commons_lang3_ArrayUtils_indexOf_short_short)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 19,
+        "edb_candidate_count": 238,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_ReflectionToStringBuilder_toString,c_org_apache_commons_lang3_time_StopWatch_toString)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 13,
+        "edb_candidate_count": 74,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_ToStringBuilder_append_char,c_org_apache_commons_lang3_builder_HashCodeBuilder_append_byte)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 8,
+        "edb_candidate_count": 30,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_mutable_MutableInt_getAndDecrement,c_org_apache_commons_lang3_mutable_MutableFloat_getAndDecrement)",
+      "gold": true,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_CompareToBuilder_append_long_long,c_org_apache_commons_lang3_builder_EqualsBuilder_append_short_short)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 14,
+        "edb_candidate_count": 93,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_CaseInsensitiveTextStrategy_toString,c_org_apache_commons_lang3_builder_ReflectionToStringBuilder_toString)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 17,
+        "edb_candidate_count": 209,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_ArrayUtils_indexesOf_double_double,c_org_apache_commons_lang3_ArrayUtils_indexesOf_char_char)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 29,
+        "edb_candidate_count": 298,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_Streams_of_objectsToFind_anyMatch,c_org_apache_commons_lang3_tuple_ImmutablePair_of_Map_Entry)",
+      "gold": true,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_ToStringStyle_appendDetail_StringBuffer_String_short,c_org_apache_commons_lang3_builder_MultilineRecursiveToStringStyle_appendDetail_StringBuffer_String_int)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 8,
+        "edb_candidate_count": 28,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_Integer_equals,c_Integer_TYPE_equals)",
+      "gold": true,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_tuple_ImmutableTriple_getMiddle,c_org_apache_commons_lang3_tuple_Triple_getMiddle)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 7,
+        "edb_candidate_count": 8,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_CharSequence_subSequence,c_org_apache_commons_lang3_text_StrBuilderTokenizer_getContent)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Class_forName,c_org_apache_commons_lang3_math_NumberUtils_max)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Stream_of_enumClass_getEnumConstants_collect,c_org_apache_commons_lang3_util_FluentBitSet_flip_int)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Streams_of_strings_allMatch,c_org_apache_commons_lang3_time_TimeZoneNameRule_appendTo_Appendable_Calendar)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Streams_of_suppliers_filter_Objects_nonNull_map_Supplier_get_filter_Objects_nonNull_findFirst_orElse,c_org_apache_commons_lang3_text_StrSubstitutor_replace_String)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_StringBuilder_delete,c_Object_equals)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_java_lang_reflect_TypeVariable_getGenericDeclaration,c_org_apache_commons_lang3_builder_ToStringStyle_setContentEnd_String)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_ArrayUtils_removeAllOccurences_short_short,c_org_apache_commons_lang3_concurrent_AtomicSafeInitializer_getTypedException_Exception)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_ArrayUtils_remove_long_int,c_org_apache_commons_lang3_LocaleUtils_isEmpty)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_ArrayUtils_toPrimitive_Integer_int,c_org_apache_commons_lang3_concurrent_StateStrategyClosed_fetchCheckInterval_EventCountCircuitBreaker)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_ObjectUtils_equals_Object_Object,c_org_apache_commons_lang3_time_DayInWeekField_estimateLength)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_RandomStringUtils_insecure,c_org_apache_commons_lang3_function_Failable_accept_FailableDoubleConsumer_double)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_RegExUtils_replaceFirst_String_Pattern_String,c_org_apache_commons_lang3_builder_ToStringBuilder_getDefaultStyle)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_StringUtils_isAllBlank,c_org_apache_commons_lang3_tuple_Triple_ofNonNull_L_M_R)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_StringUtils_substringAfterLast_String_String,c_org_apache_commons_lang3_reflect_MethodUtils_toVarArgs_Method_Object)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_StringUtils_toStringOrEmpty_Object,c_org_apache_commons_lang3_text_StrBuilder_leftString_int)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_SystemProperties_getFtpNonProxyHost,c_org_apache_commons_lang3_stream_Streams_nonNull)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_SystemProperties_getJavaNioChannelsSpiSelectorProvider,c_Double_TYPE_equals)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_SystemProperties_getJavaxAccessibilityAssistiveTechnologies,c_org_apache_commons_lang3_mutable_MutableObject_toString)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_Diff_toString,c_org_apache_commons_lang3_SystemProperties_getJavaSpecificationVersion)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_EqualsBuilder_reflectionEquals_Object_Object_boolean,c_ClassUtils_getAllSuperclasses_cls_stream_map_Class_getDeclaredMethods_flatMap_Stream_of_filter)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_StandardToStringStyle_isUseClassName,c_Math_min)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_builder_ToStringStyle_append_StringBuffer_String_float_Boolean,c_org_apache_commons_lang3_builder_ReflectionToStringBuilder_isAppendStatics)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_exception_ExceptionContext_getContextEntries,c_org_apache_commons_lang3_SystemProperties_getJavaVersion)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_function_FailableBiPredicate_and_FailableBiPredicate,c_org_apache_commons_lang3_text_StrBuilder_lastIndexOf_String)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_function_Failable_tryWithResources_FailableRunnable,c_org_apache_commons_lang3_time_DateFormatUtils_formatUTC_Date_String)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_math_Fraction_getFraction_String,c_org_apache_commons_lang3_ArrayUtils_indexOf_int_int_int)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_mutable_MutableByte_longValue,c_org_apache_commons_lang3_stream_ArrayCollector_accumulator)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 11,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_mutable_MutableDouble_setValue_Number,c_System_getenv)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_mutable_MutableDouble_subtract_Number,c_org_apache_commons_lang3_ObjectUtils_identityToString_StringBuffer_Object)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_mutable_MutableObject_hashCode,c_org_apache_commons_lang3_reflect_GenericArrayTypeImpl_equals_Object)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_reflect_MemberUtils_isMatchingExecutable_Executable_Class,c_org_apache_commons_lang3_ArrayUtils_nullToEmpty_boolean)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_stream_Streams_of_Iterator,c_org_apache_commons_lang3_time_FastDateFormat_getInstance_String_TimeZone_Locale)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_text_translate_CharSequenceTranslator_translate_CharSequence,c_org_apache_commons_lang3_SystemProperties_getSunNetHttpServerDrainAmount)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_DateUtils_ceiling_Calendar_int,c_org_apache_commons_lang3_SystemProperties_getJdkHttpAuthTunnelingDisabledSchemes)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_DateUtils_parseDate_String_Locale,c_org_apache_commons_lang3_time_DurationUtils_toMillisInt_Duration)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_DateUtils_toCalendar_Date,c_org_apache_commons_lang3_reflect_MethodUtils_toVarArgs_Method_Object)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_FastDateFormat_getDateTimeInstance_int_int_TimeZone,c_org_apache_commons_lang3_StringEscapeUtils_unescapeHtml3_String)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_FastDatePrinter_applyRules_Calendar_StringBuffer,c_org_apache_commons_lang3_exception_DefaultExceptionContext_addContextValue_String_Object)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_PatternStrategy_createPattern_StringBuilder,c_org_apache_commons_lang3_mutable_MutableDouble_longValue)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    }
+  ],
+  "proof_samples": [
+    {
+      "query": "relation(c_org_apache_commons_lang3_function_FailableIntPredicate_negate,c_org_apache_commons_lang3_function_FailableDoublePredicate_negate)",
+      "proof": {
+        "binding": {
+          "A_R2": "c_org_apache_commons_lang3_function_FailableIntPredicate_negate",
+          "B_R2": "c_org_apache_commons_lang3_function_FailableDoublePredicate_negate",
+          "V1_R2": "c_org_apache_commons_lang3_function_FailableIntPredicate",
+          "V3_R2": "c_org_apache_commons_lang3_function_FailableDoublePredicate",
+          "C2_R2": "c_name_negate",
+          "V2_R2": "c_java_util_Objects"
+        },
+        "score": 0.8235294117647058,
+        "trace": {
+          "kind": "derived_rule",
+          "goal": "relation(c_org_apache_commons_lang3_function_FailableIntPredicate_negate,c_org_apache_commons_lang3_function_FailableDoublePredicate_negate)",
+          "rule": "relation(A,B) :- containsMethod(V1,A),importsClass(V1,V2),importsClass(V3,V2),containsMethod(V3,B),methodName(A,C2),methodName(B,C2) [0.803].",
+          "rule_f1": 0.8235294117647058,
+          "score": 0.8235294117647058,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/junit5/method_signature/s1/graphrag/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_apache_commons_lang3_function_FailableIntPredicate,c_org_apache_commons_lang3_function_FailableIntPredicate_negate)",
+              "fact": "containsMethod(c_org_apache_commons_lang3_function_FailableIntPredicate,c_org_apache_commons_lang3_function_FailableIntPredicate_negate)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_apache_commons_lang3_function_FailableDoublePredicate,c_org_apache_commons_lang3_function_FailableDoublePredicate_negate)",
+              "fact": "containsMethod(c_org_apache_commons_lang3_function_FailableDoublePredicate,c_org_apache_commons_lang3_function_FailableDoublePredicate_negate)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "methodName(c_org_apache_commons_lang3_function_FailableIntPredicate_negate,c_name_negate)",
+              "fact": "methodName(c_org_apache_commons_lang3_function_FailableIntPredicate_negate,c_name_negate)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "methodName(c_org_apache_commons_lang3_function_FailableDoublePredicate_negate,c_name_negate)",
+              "fact": "methodName(c_org_apache_commons_lang3_function_FailableDoublePredicate_negate,c_name_negate)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "importsClass(c_org_apache_commons_lang3_function_FailableIntPredicate,c_java_util_Objects)",
+              "fact": "importsClass(c_org_apache_commons_lang3_function_FailableIntPredicate,c_java_util_Objects)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "importsClass(c_org_apache_commons_lang3_function_FailableDoublePredicate,c_java_util_Objects)",
+              "fact": "importsClass(c_org_apache_commons_lang3_function_FailableDoublePredicate,c_java_util_Objects)",
+              "score": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int,c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int)",
+      "proof": {
+        "binding": {
+          "A_R3": "c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int",
+          "B_R3": "c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int",
+          "V1_R3": "c_org_apache_commons_lang3_time_PaddedNumberField",
+          "V3_R3": "c_org_apache_commons_lang3_time_TwoDigitNumberField",
+          "C2_R3": "c_name_appendTo",
+          "V2_R3": "c_java_io_IOException"
+        },
+        "score": 0.8235294117647058,
+        "trace": {
+          "kind": "derived_rule",
+          "goal": "relation(c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int,c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int)",
+          "rule": "relation(A,B) :- containsMethod(V1,A),importsClass(V1,V2),importsClass(V3,V2),containsMethod(V3,B),methodName(A,C2),methodName(B,C2) [0.803].",
+          "rule_f1": 0.8235294117647058,
+          "score": 0.8235294117647058,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/junit5/method_signature/s1/graphrag/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_apache_commons_lang3_time_PaddedNumberField,c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int)",
+              "fact": "containsMethod(c_org_apache_commons_lang3_time_PaddedNumberField,c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_apache_commons_lang3_time_TwoDigitNumberField,c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int)",
+              "fact": "containsMethod(c_org_apache_commons_lang3_time_TwoDigitNumberField,c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "methodName(c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int,c_name_appendTo)",
+              "fact": "methodName(c_org_apache_commons_lang3_time_PaddedNumberField_appendTo_Appendable_int,c_name_appendTo)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "methodName(c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int,c_name_appendTo)",
+              "fact": "methodName(c_org_apache_commons_lang3_time_TwoDigitNumberField_appendTo_Appendable_int,c_name_appendTo)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "importsClass(c_org_apache_commons_lang3_time_PaddedNumberField,c_java_io_IOException)",
+              "fact": "importsClass(c_org_apache_commons_lang3_time_PaddedNumberField,c_java_io_IOException)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "importsClass(c_org_apache_commons_lang3_time_TwoDigitNumberField,c_java_io_IOException)",
+              "fact": "importsClass(c_org_apache_commons_lang3_time_TwoDigitNumberField,c_java_io_IOException)",
+              "score": 1.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

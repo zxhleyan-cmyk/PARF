@@ -1,0 +1,827 @@
+{
+  "source": "agent",
+  "initial_candidate_rules": [],
+  "mocked": false,
+  "rounds": [
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters.\n/no_think"
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-86bb318ef56e89cd",
+        "object": "chat.completion",
+        "created": 1796265244,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"rationale\": \"The path should traverse from 'c_com_google_common_io' to 'c_com_google_common_reflect' via a shared attribute. The 'sameMethodArity' predicate ensures the method arities match, and 'sameMethodName' ensures the method names match. The 'is_3\"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "length",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 1562,
+          "total_tokens": 3098,
+          "completion_tokens": 1536,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 31.62397198198596
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters.\n/no_think"
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-a674dbbb8d02531f",
+        "object": "chat.completion",
+        "created": 1796265275,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"rationale\": \"The path should traverse from 'c_com_google_common_io' to 'c_com_google_common_reflect' via a shared attribute or method. The shared attribute 'sameMethodArity' ensures type consistency between the two packages.\", \"programs\": [{\"head_vars\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"start_var\": \"c_com_google_common_io\", \"steps\": [{\"pred\": \"sameMethodArity\", \"dir\": \"+\", \"next_var\": \"c_com_google_common_reflect\"}], \"guards\": [{\"kind\": \"chord\", \"pred\": \"containsMethod\", \"vars\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"] , \"dir\": \"+\"}]}]}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 1562,
+          "total_tokens": 1719,
+          "completion_tokens": 157,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 3.012934005993884
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters.\n/no_think"
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"actual_source_type\": \"package\", \"expected_signature\": {\"predicate\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, \"location\": \"steps[0]\", \"message\": \"steps[0]: incompatible source type\", \"variable_types\": {\"c_com_google_common_io\": \"package\"}}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"containsMethod\", \"vars\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"]}], \"head_vars\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"start_var\": \"c_com_google_common_io\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"c_com_google_common_reflect\", \"pred\": \"sameMethodArity\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-879b8592a8625293",
+        "object": "chat.completion",
+        "created": 1796265278,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"rationale\": \"The path should traverse from 'c_com_google_common_io' to 'c_com_google_common_reflect' with a chord guard ensuring they are related by 'containsMethod'. The steps should use 'callsMethod' to move from 'c_com_google_common_io' to 'c_com_go_\"\n, \"programs\": [{\"head_vars\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"start_var\": \"c_com_google_common_io\", \"steps\": [{\"pred\": \"callsMethod\", \"dir\": \"+\", \"next_var\": \"c_com_google_common_reflect\"}], \"guards\": [{\"kind\": \"chord\", \"pred\": \"containsMethod\", \"vars\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"] \n\n\n\n\n, \"dir\": \"+\"}]}]}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 1742,
+          "total_tokens": 1914,
+          "completion_tokens": 172,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 3.96459080799832
+    }
+  ],
+  "timing": {
+    "load_s": 80.08093040899257,
+    "index_s": 4.253615827008616,
+    "first_admitted_s": null,
+    "graph_build_s": 0.0,
+    "retrieval_s": 0.0,
+    "candidate_generation_s": 0.0,
+    "scoring_s": 0.0,
+    "search_s": 38.603041836002376,
+    "hit_search_budget": false
+  },
+  "trace": [
+    {
+      "program": {
+        "head_vars": [
+          "c_com_google_common_io",
+          "c_com_google_common_reflect"
+        ],
+        "start_var": "c_com_google_common_io",
+        "steps": [
+          {
+            "pred": "sameMethodArity",
+            "dir": "+",
+            "next_var": "c_com_google_common_reflect"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "containsMethod",
+            "vars": [
+              "c_com_google_common_io",
+              "c_com_google_common_reflect"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "c_com_google_common_io": "package"
+        },
+        "expected_signature": {
+          "predicate": "sameMethodArity",
+          "types": [
+            "method",
+            "method"
+          ]
+        },
+        "actual_source_type": "package"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "c_com_google_common_io",
+          "c_com_google_common_reflect"
+        ],
+        "start_var": "c_com_google_common_io",
+        "steps": [
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "c_com_google_common_reflect"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "containsMethod",
+            "vars": [
+              "c_com_google_common_io",
+              "c_com_google_common_reflect"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: incompatible source type",
+        "location": "steps[0]",
+        "variable_types": {
+          "c_com_google_common_io": "package"
+        },
+        "expected_signature": {
+          "predicate": "callsMethod",
+          "types": [
+            "method",
+            "method"
+          ]
+        },
+        "actual_source_type": "package"
+      }
+    }
+  ],
+  "rule": null
+}

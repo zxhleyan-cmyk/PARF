@@ -1,0 +1,3181 @@
+{
+  "task_dir": "/workspace/IRL/PARF_JSS_supplementary_20261126/multi_seed/tasks/overridesMethod/s2/test",
+  "target": "overridesMethod/2",
+  "examples": 450,
+  "positive_examples": 150,
+  "negative_examples": 300,
+  "supported_precision": 0.9933774834437086,
+  "supported_recall": 1.0,
+  "negative_non_support_rate": 0.9966666666666667,
+  "inconclusive_rate": 0.6644444444444444,
+  "held_out_accuracy": 0.9977777777777778,
+  "unsupported_recall": 0.9966666666666667,
+  "three_value_accuracy": 0.9977777777777778,
+  "decision_semantics": {
+    "SUPPORTED": "a bounded positive proof exists",
+    "INCONCLUSIVE": "no bounded positive proof was found",
+    "UNSUPPORTED": "reserved for an explicit negative proof",
+    "negative_labels_used_for_decision": false
+  },
+  "total_runtime_seconds": 0.08861203212291002,
+  "mean_runtime_seconds": 0.00019691562693980005,
+  "shared_engine_build_seconds": 0.4765421240590513,
+  "counts": {
+    "supported_positive": 150,
+    "supported_negative": 1,
+    "negative_non_support": 299,
+    "inconclusive": 299
+  },
+  "rows": [
+    {
+      "query": "overridesMethod(org_springframework_mock_http_client_reactive_MockClientHttpResponse_getCookies,org_springframework_http_client_reactive_ClientHttpResponse_getCookies)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0004871790297329426
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_annotation_AnnotationClassFilter_toString,org_springframework_aop_aspectj_annotation_LazySingletonAspectInstanceFactoryDecorator_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00017915153875946999
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_support_ResponseObjectFactory_toString,org_springframework_beans_factory_parsing_PropertyEntry_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001899460330605507
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_ExecutorConfigurationSupport_setApplicationContext_ApplicationContext,org_springframework_context_ApplicationContextAware_setApplicationContext_ApplicationContext)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00027837976813316345
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_framework_ProxyCreatorSupport_adviceChanged,org_springframework_aop_framework_AdvisedSupport_addAdvisors_Collection)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00024106493219733238
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_core_AbstractDestinationResolvingMessagingTemplate_resolveDestination_String,org_springframework_messaging_core_DestinationResolvingMessageSendingOperations_convertAndSend_String_T_Map_MessagePostProcessor)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00024078413844108582
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_client_standard_EndpointConnectionManager_closeConnection,org_springframework_web_socket_client_ConnectionManagerSupport_closeConnection)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002573602832853794
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_AbstractAutowireCapableBeanFactory_createBean_String_RootBeanDefinition_Object_Nullable,org_springframework_beans_factory_support_AbstractBeanFactory_createBean_String_RootBeanDefinition_Object_Nullable)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025791628286242485
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_ConfigurableApplicationContext_setEnvironment_ConfigurableEnvironment,org_springframework_context_testfixture_context_annotation_ImportAwareConfiguration_setEnvironment_Environment)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001761927269399166
+    },
+    {
+      "query": "overridesMethod(org_springframework_jmx_support_MBeanServerConnectionFactoryBean_setBeanClassLoader_ClassLoader,org_springframework_scripting_support_ScriptFactoryPostProcessor_setBeanClassLoader_ClassLoader)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016805902123451233
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_TypeConverter_convertIfNecessary_Object_Class_MethodParameter,org_springframework_beans_TypeConverter_convertIfNecessary_Object_Class_Field)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011588912457227707
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_multipart_support_StandardMultipartFile_getOriginalFilename,org_springframework_web_multipart_MultipartFile_getOriginalFilename)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024877022951841354
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_handler_AbstractHandlerMapping_getOrder,org_springframework_web_servlet_HandlerMapping_getHandler_HttpServletRequest)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002394290640950203
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_service_registry_DefaultGroups_forEachClient_HttpServiceGroupConfigurer_InitializingClientCallback,org_springframework_web_service_registry_Groups_forEachClient_InitializingClientCallback)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025633303448557854
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_interceptor_CacheOperationSourceClassFilter_toString,org_springframework_jms_connection_DestinationCacheKey_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002013598568737507
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_RequestEntity_toString,org_springframework_scheduling_config_Task_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016593188047409058
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultServerRequest_session,org_springframework_web_servlet_function_ServerRequest_session)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002532978542149067
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_messaging_SubProtocolWebSocketHandler_toString,org_springframework_web_socket_WebSocketHandler_supportsPartialMessages)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00025538867339491844
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_StringPort_toString,org_springframework_cglib_core_MethodInfo_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016826391220092773
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_codec_multipart_IdleFileState_body_DataBuffer,org_springframework_web_servlet_function_BodyBuilder_body_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016606086865067482
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_client_BodyInserterRequest_writeTo_ClientHttpRequest_ExchangeStrategies,org_springframework_web_reactive_function_client_ClientRequest_writeTo_ClientHttpRequest_ExchangeStrategies)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002535097301006317
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_config_NoOpValidator_validate_Object_Errors,org_springframework_validation_Validator_validate_Object_Errors)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024785613641142845
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_MethodInvokeTypeProvider_getType,org_springframework_web_socket_sockjs_frame_SockJsFrame_getType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016958406195044518
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_concurrent_ConcurrentMapCacheManager_getCache_String,org_springframework_cache_CacheManager_getCache_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002483879216015339
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_handler_invocation_AbstractMethodMessageHandler_afterPropertiesSet,org_springframework_cache_interceptor_CacheAspectSupport_afterPropertiesSet)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016945088282227516
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_annotation_CommonAnnotationBeanPostProcessor_processAheadOfTime_RegisteredBean,org_springframework_beans_factory_annotation_InitDestroyAnnotationBeanPostProcessor_processAheadOfTime_RegisteredBean)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002513420768082142
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_support_lob_DefaultLobCreator_setBlobAsBinaryStream_PreparedStatement_int_InputStream_int,org_springframework_jdbc_support_lob_LobCreator_setBlobAsBytes_PreparedStatement_int_byte_Nullable)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.000238075852394104
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_transport_session_AbstractHttpSockJsSession_writeFrameInternal_SockJsFrame,org_springframework_web_socket_sockjs_transport_session_AbstractSockJsSession_writeFrameInternal_SockJsFrame)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002505001612007618
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_client_support_ClientResponseWrapper_headers,org_springframework_web_reactive_function_client_ClientResponse_createException)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002351943403482437
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_HeadersBuilder_cacheControl_CacheControl,org_springframework_web_servlet_function_HeadersBuilder_cacheControl_CacheControl)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025007082149386406
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DelegatingServerWebExchange_transformUrl_String,org_springframework_web_server_ServerWebExchange_transformUrl_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025137513875961304
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultHandlerStrategies_localeContextResolver,org_springframework_web_reactive_function_server_HandlerStrategies_localeContextResolver)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002530869096517563
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_support_SimpleValueWrapper_toString,org_springframework_web_reactive_socket_server_upgrade_DefaultServerEndpointConfig_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016542477533221245
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_interceptor_Builder_setSync_boolean,org_springframework_cache_interceptor_Builder_setSync_boolean)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025462405756115913
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_NestedDependencyDescriptor_usesStandardBeanLookup,org_springframework_beans_factory_config_DependencyDescriptor_usesStandardBeanLookup)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002532908692955971
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_MessageHeaders_toString,org_springframework_jms_connection_DestinationCacheKey_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016867322847247124
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_UriTemplate_toString,org_springframework_messaging_simp_stomp_StompBrokerRelayMessageHandler_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011879531666636467
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_listener_AbstractMessageListenerContainer_commitIfNecessary_Session_Message,org_springframework_jms_listener_AbstractJmsListeningContainer_doRescheduleTask_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023858621716499329
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_retry_RetryTemplate_invoke_Supplier,org_springframework_core_retry_RetryOperations_invoke_Runnable)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002475474029779434
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_tags_form_AbstractHtmlInputElementTag_setReadonly_boolean,org_springframework_web_servlet_tags_form_AbstractHtmlElementTag_setDynamicAttribute_String_String_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00024010427296161652
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_client_reactive_ClientHttpResponseDecorator_toString,org_springframework_aop_support_NameMatchMethodPointcut_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001667700707912445
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_client_ExchangeStrategies_messageReaders,org_springframework_web_reactive_function_server_DefaultHandlerStrategies_messageReaders)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001169680617749691
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_service_invoker_Builder_initCookies,org_springframework_web_service_invoker_Builder_initCookies)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002443459816277027
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_Builder_disableDefaults,org_springframework_http_converter_Builder_withJsonConverter_HttpMessageConverter)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022977404296398163
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_proxy_InterfaceMaker_add_Method,org_springframework_beans_factory_support_BeanPostProcessorCacheAwareList_add_BeanPostProcessor)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016800500452518463
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_method_MutateBuilder_params,org_springframework_web_reactive_result_method_Builder_params)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025028595700860023
+    },
+    {
+      "query": "overridesMethod(org_springframework_asm_Handle_hashCode,org_springframework_beans_factory_config_DependencyDescriptor_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011879578232765198
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_BuiltServerRequest_headers,org_springframework_web_servlet_function_ServerRequest_headers)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024481676518917084
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_annotation_AbstractMergedAnnotation_getCharArray_String,org_springframework_core_annotation_MergedAnnotation_getLongArray_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002327919937670231
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_support_AbstractRefreshableApplicationContext_refreshBeanFactory,org_springframework_context_support_AbstractApplicationContext_refreshBeanFactory)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025284523144364357
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_method_RequestMappingInfo_getMatchingCondition_ServerWebExchange,org_springframework_web_reactive_result_condition_RequestCondition_getMatchingCondition_ServerWebExchange)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025018583983182907
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_core_AbstractDestinationResolvingMessagingTemplate_convertSendAndReceive_String_Object_Map_Class,org_springframework_messaging_core_AbstractMessagingTemplate_convertSendAndReceive_Object_Map_Class_MessagePostProcessor)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025456491857767105
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_JdbcTemplate_batchUpdate_String_BatchPreparedStatementSetter,org_springframework_jdbc_core_JdbcOperations_batchUpdate_String_BatchPreparedStatementSetter)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025747576728463173
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_beanvalidation_SpringValidatorAdapter_supports_Class,org_springframework_beans_ExtendedBeanInfoFactory_supports_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001672813668847084
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_ObjectToStringHttpMessageConverter_readInternal_Class_HttpInputMessage,org_springframework_http_converter_ByteArrayHttpMessageConverter_readInternal_Class_HttpInputMessage)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016325293108820915
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_connection_lookup_AbstractRoutingConnectionFactory_afterPropertiesSet,org_springframework_beans_factory_InitializingBean_afterPropertiesSet)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002451878972351551
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_BeanDefinitionResource_equals_Object,org_springframework_core_type_classreading_Source_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001630159094929695
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_SnapshotServletRequestAttributes_getAttributeNames_int,org_springframework_web_context_request_ServletRequestAttributes_getAttributeNames_int)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024824216961860657
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_AspectJExpressionPointcut_setBeanFactory_BeanFactory,org_springframework_beans_factory_BeanFactoryAware_setBeanFactory_BeanFactory)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002588941715657711
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_AbstractBeanDefinition_isAbstract,org_springframework_beans_factory_config_BeanDefinition_isAutowireCandidate)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023140013217926025
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_HttpEntity_equals_Object,org_springframework_beans_factory_config_AutowiredPropertyMarker_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.000115205068141222
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_support_ResponseObjectFactory_toString,org_springframework_core_convert_support_ConvertersForPair_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016033323481678963
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_async_LifecyclePrintWriter_write_char,org_springframework_web_servlet_mvc_method_annotation_FragmentServletOutputStream_write_byte)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011559668928384781
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultServerRequest_multipartData,org_springframework_web_reactive_function_server_ServerRequest_multipartData)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024540815502405167
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_ManagedList_merge_Object,org_springframework_beans_Mergeable_merge_Object)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024275574833154678
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_socket_adapter_JettyCallbackDataBuffer_write_byte,org_springframework_core_io_buffer_CloseableDataBuffer_close)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022601895034313202
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_CannotLoadBeanClassException_getBeanName,org_springframework_jms_listener_AbstractJmsListeningContainer_getBeanName)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001601451076567173
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_ast_CompoundExpression_setValueInternal_ExpressionState_Supplier,org_springframework_expression_spel_ast_SpelNodeImpl_setValueInternal_ExpressionState_Supplier)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024753110483288765
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_framework_autoproxy_BeanNameAutoProxyCreator_getCustomTargetSource_Class_String,org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator_predictBeanType_Class_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022998498752713203
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_MutablePropertyValues_equals_Object,org_springframework_beans_GenericTypeAwarePropertyDescriptor_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016159377992153168
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_config_AbstractFactoryBean_isSingleton,org_springframework_beans_factory_FactoryBean_isSingleton)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002587907947599888
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_UriTemplate_toString,org_springframework_beans_factory_config_TypedStringValue_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011745700612664223
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_support_StaticWebApplicationContext_initPropertySources,org_springframework_web_context_ConfigurableWebApplicationContext_setConfigLocation_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00024053407832980156
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_support_ReloadableResourceBundleMessageSource_resolveResource_String,org_springframework_context_support_AbstractResourceBasedMessageSource_setFallbackToSystemLocale_boolean)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023617083206772804
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_convert_support_ConverterAdapter_toString,org_springframework_cglib_reflect_FastMember_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001658364199101925
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_messaging_LocalSimpSession_equals_Object,org_springframework_jmx_support_NotificationListenerHolder_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016655633226037025
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_protobuf_ProtobufHttpMessageConverter_supports_Class,org_springframework_http_converter_AbstractHttpMessageConverter_supports_Class)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024157296866178513
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_AbstractErrors_getFieldErrors_String,org_springframework_validation_Errors_getFieldErrors_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002487869933247566
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_simple_DefaultStatementSpec_param_int_Object,org_springframework_jdbc_core_simple_StatementSpec_param_String_Object)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002399762161076069
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_metadata_SybaseCallMetaDataProvider_parameterNameToUse_String,org_springframework_jdbc_core_metadata_GenericCallMetaDataProvider_parameterNameToUse_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024534016847610474
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_MutablePropertyValues_equals_Object,org_springframework_web_context_support_ServletContextResource_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016176793724298477
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_client_SockJsUrlInfo_toString,org_springframework_messaging_handler_invocation_Match_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011719996109604836
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_RouterFunctionBuilder_OPTIONS_HandlerFunction,org_springframework_web_servlet_function_Builder_OPTIONS_String_RequestPredicate_HandlerFunction)",
+      "gold": "negative",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002482989802956581
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_SimpleErrorResponse_getHeaders,org_springframework_web_ErrorResponse_getHeaders)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024096108973026276
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_async_LifecyclePrintWriter_write_String_int_int,org_springframework_web_testfixture_servlet_MockJspWriter_write_char_int_int)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011573405936360359
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DelegatingServerRequest_bodyToFlux_ParameterizedTypeReference,org_springframework_web_reactive_function_server_ServerRequest_bodyToFlux_ParameterizedTypeReference)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002401759847998619
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_support_AbstractPlatformTransactionManager_isExistingTransaction_Object,org_springframework_transaction_reactive_AbstractReactiveTransactionManager_isExistingTransaction_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00017133215442299843
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_multipart_InMemoryState_toString,org_springframework_messaging_handler_invocation_reactive_Match_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016349460929632187
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_handler_HandlerMethod_formatInvokeError_String_Object,org_springframework_core_annotation_AnnotatedMethod_isOverrideFor_Method)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002264748327434063
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_socket_client_JettyWebSocketClient_start,org_springframework_context_Lifecycle_start)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002449303865432739
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultEntityResponseBuilder_allow_Set,org_springframework_web_reactive_function_server_Builder_allow_Set)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024180160835385323
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_DefaultBodyBuilder_ifModifiedSince_long,org_springframework_web_client_RequestHeadersSpec_ifModifiedSince_ZonedDateTime)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016915705054998398
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_method_annotation_RequestMappingHandlerMapping_setEmbeddedValueResolver_StringValueResolver,org_springframework_context_EmbeddedValueResolverAware_setEmbeddedValueResolver_StringValueResolver)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024830223992466927
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_transform_ClassTransformerChain_toString,org_springframework_web_testfixture_servlet_ServletFilterProxy_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001622089184820652
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_BeanDefinitionReader_getRegistry,org_springframework_context_annotation_ConditionContext_getRegistry)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001143687404692173
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_method_annotation_RequestMappingHandlerMapping_resolveEmbeddedValuesInPatterns_String,org_springframework_web_servlet_handler_MatchableHandlerMapping_getPatternParser)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023489492014050484
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_web_server_MockWebSession_isStarted,org_springframework_web_server_WebSession_isStarted)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002693017013370991
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_RootClassFilter_toString,org_springframework_aop_support_IntersectionMethodMatcher_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016490695998072624
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_xml_DelegatingEntityResolver_toString,org_springframework_http_converter_multipart_FormFieldState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001154579222202301
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_client_reactive_HttpComponentsClientHttpRequest_applyHeaders,org_springframework_http_client_reactive_AbstractClientHttpRequest_applyHeaders)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024337414652109146
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_support_ConfigurableEnvironmentPropertySource_toString,org_springframework_scripting_support_StaticScriptSource_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016273697838187218
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_ServletRequestAttributes_toString,org_springframework_aop_support_annotation_AnnotationClassFilter_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001653670333325863
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_index_processor_PropertiesMarshaller_read_InputStream,org_springframework_core_io_buffer_DataBufferWrapper_read_byte)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011643208563327789
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_listener_AbstractMessageListenerContainer_setMessageConverter_MessageConverter,org_springframework_jms_listener_AbstractJmsListeningContainer_resumePausedTasks)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022492418065667152
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_SimpleAsyncTaskScheduler_setErrorHandler_ErrorHandler,org_springframework_scheduling_concurrent_ThreadPoolTaskScheduler_setErrorHandler_ErrorHandler)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015805987641215324
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_ScheduledExecutorFactoryBean_setRemoveOnCancelPolicy_boolean,org_springframework_scheduling_concurrent_ExecutorConfigurationSupport_stop_Runnable)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023125344887375832
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_metrics_DefaultStartupStep_end,org_springframework_core_metrics_StartupStep_getParentId)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023039523512125015
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_ToStringVisitor_toString,org_springframework_r2dbc_core_Parameter_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015973439440131187
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_namedparam_NamedParameterJdbcOperations_query_String_Map_ResultSetExtractor,org_springframework_jdbc_core_namedparam_NamedParameterJdbcTemplate_query_String_Map_ResultSetExtractor)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011559901759028435
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_config_annotation_WebMvcStompWebSocketEndpointRegistration_setAllowedOrigins,org_springframework_web_socket_config_annotation_StompWebSocketEndpointRegistration_setAllowedOrigins)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002466500736773014
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_FlashMap_compareTo_FlashMap,org_springframework_http_DefaultHttpStatusCode_compareTo_HttpStatusCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001601758413016796
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_config_AspectEntry_toString,org_springframework_aop_config_AdviceEntry_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011502578854560852
+    },
+    {
+      "query": "overridesMethod(org_springframework_scripting_groovy_GroovyScriptFactory_toString,org_springframework_scheduling_support_CronExpression_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001651030033826828
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_broker_AbstractBrokerMessageHandler_isRunning,org_springframework_web_socket_server_support_WebSocketHttpRequestHandler_isRunning)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001599229872226715
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_WebContentInterceptor_addCacheMapping_CacheControl,org_springframework_web_servlet_support_WebContentGenerator_getCacheControl)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023710587993264198
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_annotation_AnnotationTransactionAttributeSource_equals_Object,org_springframework_aop_support_ComposablePointcut_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016544805839657784
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_AndRequestPredicate_accept_Visitor,org_springframework_beans_factory_support_MethodOverrideCallbackFilter_accept_Method)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001610168255865574
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_support_EncodedResource_hashCode,org_springframework_beans_factory_config_TypedStringValue_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016505271196365356
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_interceptor_TransactionInterceptor_setApplicationEventPublisher_ApplicationEventPublisher,org_springframework_transaction_interceptor_TransactionAspectSupport_afterPropertiesSet)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002278648316860199
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_client_RestTemplate_put_String_Object,org_springframework_contextsupport_testfixture_jcache_JCacheableService_put_String_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015735579654574394
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_testfixture_http_server_reactive_BodyBuilder_contentLength_long,org_springframework_web_reactive_function_server_BodyBuilder_contentLength_long)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016203103587031364
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_vendor_HibernateJpaDialect_deriveEntityAgent_EntityManager_Map,org_springframework_orm_jpa_DefaultJpaDialect_deriveEntityAgent_EntityManager_Map)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024215690791606903
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_ast_Selection_getValueInternal_ExpressionState,org_springframework_expression_spel_ast_SpelNodeImpl_getValueInternal_ExpressionState)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002474379725754261
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_condition_ProducesRequestCondition_getToStringInfix,org_springframework_web_reactive_result_condition_AbstractRequestCondition_getToStringInfix)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024844100698828697
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_DefaultBuilder_contentLength_long,org_springframework_http_BodyBuilder_contentLength_long)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002627619542181492
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_support_ServerRequestWrapper_exchange,org_springframework_web_reactive_function_server_ServerRequest_exchange)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0003489549271762371
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_ast_AccessorValueRef_isWritable,org_springframework_expression_spel_ast_ValueRef_isWritable)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0003387089818716049
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_user_TransferSimpUser_equals_Object,org_springframework_web_util_PathSegment_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023143412545323372
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_support_converter_JacksonJsonMessageConverter_toMessage_Object_Session_Object,org_springframework_jms_support_converter_MappingJackson2MessageConverter_toMessage_Object_Session_ObjectWriter)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001641768030822277
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_interceptor_RuleBasedTransactionAttribute_toString,org_springframework_core_type_classreading_SimpleMethodMetadata_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016441894695162773
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_annotation_AnnotationClassFilter_equals_Object,org_springframework_context_annotation_SourceClass_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00017099594697356224
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_NameMatchMethodPointcut_toString,org_springframework_context_expression_ExpressionKey_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016112299636006355
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_HeadersBuilder_build,org_springframework_cache_interceptor_Builder_build)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001638028770685196
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_listener_endpoint_JmsMessageEndpointManager_afterPropertiesSet,org_springframework_jmx_access_MBeanProxyFactoryBean_afterPropertiesSet)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016551604494452477
+    },
+    {
+      "query": "overridesMethod(org_springframework_ui_ExtendedModelMap_addAllAttributes_Map,org_springframework_ui_Model_addAllAttributes_Map)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002479418180882931
+    },
+    {
+      "query": "overridesMethod(org_springframework_jmx_export_metadata_ManagedOperationParameter_getDescription,org_springframework_jmx_export_metadata_AbstractJmxAttribute_getDescription)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001242551952600479
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_support_PathMatchingResourcePatternResolver_setPathMatcher_PathMatcher,org_springframework_messaging_simp_broker_SimpleBrokerMessageHandler_setPathMatcher_PathMatcher)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016431836411356926
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_messaging_SubProtocolWebSocketHandler_handleMessage_WebSocketSession_WebSocketMessage,org_springframework_web_socket_WebSocketHandler_handleMessage_WebSocketSession_WebSocketMessage)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025457190349698067
+    },
+    {
+      "query": "overridesMethod(org_springframework_jmx_export_assembler_MetadataMBeanInfoAssembler_resolveStringDescriptor_String_String,org_springframework_jmx_export_assembler_AbstractReflectiveMBeanInfoAssembler_getAttributeDescription_PropertyDescriptor_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002323421649634838
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_rsocket_annotation_support_RSocketPayloadReturnValueHandler_handleNoContent_MethodParameter_Message,org_springframework_messaging_handler_invocation_reactive_AbstractEncoderMethodReturnValueHandler_getEncoders)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002304818481206894
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_interceptor_CacheOperationSourceClassFilter_toString,org_springframework_web_reactive_function_server_HeadersPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001668902114033699
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_testfixture_cache_beans_DefaultCacheableService_throwChecked_Object,org_springframework_context_testfixture_cache_beans_CacheableService_throwChecked_Object)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024401536211371422
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_codec_support_BaseCodecConfigurer_customCodecs,org_springframework_http_codec_CodecConfigurer_customCodecs)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024465518072247505
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_DefaultUriBuilder_toUriString,org_springframework_web_util_UriBuilder_port_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022678589448332787
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_concurrent_ConcurrentMapCacheManager_isStoreByValue,org_springframework_cache_CacheManager_getCacheNames)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023756315931677818
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_ServletWebRequest_getParameterMap,org_springframework_web_context_request_ServletRequestAttributes_setAttribute_String_Object_int)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023467512801289558
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_FileUrlResource_getOutputStream,org_springframework_core_io_WritableResource_getOutputStream)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002457350492477417
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_client_DefaultRestClientBuilder_defaultHeaders_Consumer,org_springframework_web_client_Builder_defaultHeaders_Consumer)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024206098169088364
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_AbstractAutowireCapableBeanFactory_applyBeanPostProcessorsAfterInitialization_Object_String,org_springframework_beans_factory_config_AutowireCapableBeanFactory_applyBeanPostProcessorsAfterInitialization_Object_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025150179862976074
+    },
+    {
+      "query": "overridesMethod(org_springframework_jca_support_ResourceAdapterFactoryBean_getObject,org_springframework_beans_factory_config_YamlMapFactoryBean_getObject)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016020704060792923
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_ApiVersionPredicate_test_ServerRequest,org_springframework_web_servlet_function_RequestPredicate_test_ServerRequest)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002534957602620125
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_server_MissingRequestValueException_getName,org_springframework_web_reactive_result_condition_AbstractNameValueExpression_getName)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00017179502174258232
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_StringHttpMessageConverter_readInternal_Class_HttpInputMessage,org_springframework_http_converter_json_GsonHttpMessageConverter_readInternal_Type_Reader)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016603386029601097
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_buffer_NettyDataBuffer_factory,org_springframework_core_io_buffer_DataBuffer_factory)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001691579818725586
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_user_TransferSimpSession_equals_Object,org_springframework_validation_AbstractBindingResult_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001596459187567234
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_buffer_NettyDataBuffer_readableByteBuffers,org_springframework_core_io_buffer_PooledDataBuffer_release)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022450601682066917
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_quartz_SchedulerFactoryBean_createScheduler_SchedulerFactory_String,org_springframework_scheduling_quartz_SchedulerAccessor_setJobSchedulingDataLocations)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023303786292672157
+    },
+    {
+      "query": "overridesMethod(org_springframework_aot_agent_MethodReference_equals_Object,org_springframework_core_testfixture_security_TestPrincipal_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011604325845837593
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_handler_annotation_support_MessageMethodArgumentResolver_supportsParameter_MethodParameter,org_springframework_web_reactive_result_method_annotation_HttpEntityMethodArgumentResolver_supportsParameter_MethodParameter)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001615169458091259
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_PathPatternPredicate_accept_Visitor,org_springframework_util_function_IOConsumer_accept_C)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015827873721718788
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_server_ServletResponseHeadersAdapter_hashCode,org_springframework_beans_PropertyValue_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015847012400627136
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_client_DefaultRequestBodyUriSpec_body_BodyInserter,org_springframework_mock_web_reactive_function_server_BuilderImpl_body_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015791412442922592
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_datasource_DataSourceTransactionManager_afterPropertiesSet,org_springframework_aop_framework_AbstractSingletonProxyFactoryBean_afterPropertiesSet)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016210880130529404
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_server_reactive_AbstractServerHttpResponse_getCookies,org_springframework_http_server_reactive_ServerHttpResponse_getCookies)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024357903748750687
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_resource_ContentChunkInfo_equals_Object,org_springframework_web_service_invoker_AnnotationDescriptor_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001661563292145729
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_codec_BuilderImpl_build,org_springframework_web_testfixture_http_server_reactive_BaseBuilder_build)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015979306772351265
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_ast_NullLiteral_toString,org_springframework_beans_factory_support_LookupOverride_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015645707026124
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_SingleToMultiValueMapAdapter_put_K_List,org_springframework_http_ReadOnlyHttpHeaders_put_String_List)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015707779675722122
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_resource_EncodedResource_exists,org_springframework_web_servlet_resource_FileNameVersionedResource_exists)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015911506488919258
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_namedparam_NamedParameterJdbcTemplate_queryForList_String_Map_Class,org_springframework_jdbc_core_namedparam_NamedParameterJdbcOperations_queryForList_String_SqlParameterSource_Class)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002488582395017147
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_core_JmsTemplate_browse_BrowserCallback,org_springframework_jms_core_JmsOperations_browse_BrowserCallback)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024110404774546623
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_namedparam_NamedParameterJdbcTemplate_query_String_SqlParameterSource_RowCallbackHandler,org_springframework_jdbc_core_namedparam_NamedParameterJdbcOperations_query_String_Map_ResultSetExtractor)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024108169600367546
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_annotation_MissingMergedAnnotation_toString,org_springframework_web_servlet_handler_Match_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011526793241500854
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultEntityResponseBuilder_location_URI,org_springframework_web_servlet_function_Builder_onError_Class_BiFunction)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022346386685967445
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_server_reactive_ServerHttpRequestDecorator_toString,org_springframework_web_socket_handler_ConcurrentWebSocketSessionDecorator_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016687996685504913
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_codec_multipart_CreateFileState_onComplete,org_springframework_http_codec_multipart_DisposedState_onComplete)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015510106459259987
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_method_DefaultMethodValidationResult_toString,org_springframework_web_socket_sockjs_client_WebSocketTransport_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015721097588539124
+    },
+    {
+      "query": "overridesMethod(org_springframework_format_support_PrinterConverter_convert_Object_TypeDescriptor_TypeDescriptor,org_springframework_core_convert_converter_GenericConverter_convert_Object_TypeDescriptor_TypeDescriptor)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002381838858127594
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_view_ViewResolverComposite_afterPropertiesSet,org_springframework_jms_support_JmsAccessor_afterPropertiesSet)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015977025032043457
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_config_AdviceEntry_toString,org_springframework_messaging_support_GenericMessage_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011091120541095734
+    },
+    {
+      "query": "overridesMethod(org_springframework_scripting_support_StaticScriptSource_toString,org_springframework_http_codec_multipart_BodyState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001620403490960598
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_annotation_MissingMergedAnnotation_toString,org_springframework_web_SimpleErrorResponse_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011341925710439682
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_annotation_MessageHandlerMethodFactoryAdapter_createInvocableHandlerMethod_Object_Method,org_springframework_messaging_handler_annotation_support_MessageHandlerMethodFactory_createInvocableHandlerMethod_Object_Method)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024472828954458237
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_FilteredRouterFunction_route_ServerRequest,org_springframework_web_reactive_function_server_RouterFunction_route_ServerRequest)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025127362459897995
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_DataBinder_getObjectName,org_springframework_jmx_export_naming_SelfNaming_getObjectName)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001613250933587551
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_type_classreading_ClassFileMethodMetadata_hashCode,org_springframework_http_DefaultHttpStatusCode_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016901222988963127
+    },
+    {
+      "query": "overridesMethod(org_springframework_asm_ClassWriter_newHandle_int_String_String_String_boolean,org_springframework_asm_ClassVisitor_visitOuterClass_String_String_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022161193192005157
+    },
+    {
+      "query": "overridesMethod(org_springframework_oxm_xstream_XStreamMarshaller_setBeanClassLoader_ClassLoader,org_springframework_beans_factory_support_AbstractBeanDefinitionReader_setBeanClassLoader_ClassLoader)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016703223809599876
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_ConcurrentTaskScheduler_scheduleWithFixedDelay_Runnable_Duration,org_springframework_scheduling_TaskScheduler_scheduleWithFixedDelay_Runnable_long)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002456340007483959
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_converter_CompositeMessageConverter_toString,org_springframework_web_reactive_function_server_PathExtensionPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016420474275946617
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_pattern_SeparatorPathElement_isLiteral,org_springframework_web_util_pattern_PathElement_isLiteral)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024871574714779854
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_BeanMetadataAttribute_getName,org_springframework_beans_factory_parsing_BeanComponentDefinition_getName)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016194209456443787
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_codec_multipart_DefaultPartHttpMessageReader_canRead_ResolvableType_MediaType,org_springframework_http_converter_AbstractSmartHttpMessageConverter_canRead_Class_MediaType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015992764383554459
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_method_annotation_ServerWebExchangeMethodArgumentResolver_resolveArgumentValue_MethodParameter_BindingContext_ServerWebExchange,org_springframework_web_reactive_result_method_SyncHandlerMethodArgumentResolver_resolveArgument_MethodParameter_BindingContext_ServerWebExchange)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023582717403769493
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_HeadersBuilder_ifModifiedSince_long,org_springframework_http_HeadersBuilder_ifModifiedSince_long)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023732706904411316
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_converter_MappingJackson2MessageConverter_supports_Class,org_springframework_http_converter_ObjectToStringHttpMessageConverter_supports_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016577402129769325
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_converter_KotlinSerializationJsonMessageConverter_toJson_Object_Type_Writer,org_springframework_messaging_converter_AbstractJsonMessageConverter_toJson_Object_Type_Writer)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002436530776321888
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_support_Jetty_clear,org_springframework_jdbc_datasource_ConnectionHolder_clear)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015926314517855644
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_web_MockBodyContent_println_long,org_springframework_mock_web_MockJspWriter_println_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001149219460785389
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_config_RuntimeBeanNameReference_getSource,org_springframework_beans_factory_parsing_CompositeComponentDefinition_getSource)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001613539643585682
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_BodyBuilder_body_Object,org_springframework_web_client_DefaultResponseSpec_body_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016257492825388908
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_SimpleControllerHandlerAdapter_supports_Object,org_springframework_web_reactive_result_SimpleHandlerAdapter_supports_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016061589121818542
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_config_MBeanServerBeanDefinitionParser_parseInternal_Element_ParserContext,org_springframework_beans_factory_xml_AbstractBeanDefinitionParser_parseInternal_Element_ParserContext)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024420907720923424
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_condition_AbstractMediaTypeExpression_equals_Object,org_springframework_aop_support_NegateMethodMatcher_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016171205788850784
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_unit_DataSize_toString,org_springframework_web_socket_messaging_DefaultSimpUserRegistry_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001595080830156803
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_buffer_DefaultDataBufferFactory_join_List,org_springframework_core_io_buffer_DataBufferFactory_join_List)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024606939405202866
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_client_DefaultRequestBodyUriSpec_uri_URI,org_springframework_http_server_observation_DefaultServerRequestObservationConvention_uri_ServerRequestObservationContext)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001613246276974678
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_StringHttpMessageConverter_addDefaultHeaders_HttpHeaders_String_MediaType,org_springframework_http_converter_AbstractHttpMessageConverter_addDefaultHeaders_HttpHeaders_T_MediaType)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002405671402812004
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_transport_session_AbstractSockJsSession_toString,org_springframework_web_servlet_mvc_method_annotation_SseEmitter_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001695859245955944
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_metadata_PostgresCallMetaDataProvider_byPassReturnParameter_String,org_springframework_jdbc_core_metadata_GenericCallMetaDataProvider_byPassReturnParameter_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002465848810970783
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_messaging_SessionInfo_accept_Principal,org_springframework_web_reactive_function_server_RouterFunction_accept_RouterFunctions_Visitor)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00012518279254436493
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_service_invoker_Builder_setBodyPublisher_P_ParameterizedTypeReference,org_springframework_web_service_invoker_Builder_setBodyPublisher_P_ParameterizedTypeReference)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024143001064658165
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_web_reactive_function_server_MockServerRequest_uriBuilder,org_springframework_web_reactive_function_server_ServerRequest_formData)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022604409605264664
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_type_classreading_SimpleAnnotationMetadataReadingVisitor_visitEnd,org_springframework_asm_ClassVisitor_visitEnd)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002424800768494606
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_support_OptimalPropertyAccessor_read_EvaluationContext_Object_String,org_springframework_core_io_buffer_DataBufferUtils_read_Resource_DataBufferFactory_int)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016241194680333138
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_PathPatternPredicate_toString,org_springframework_context_support_MessageHolder_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001609930768609047
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_MediaType_includes_MediaType,org_springframework_util_MimeType_includes_MimeType)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002366136759519577
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_ObjectError_toString,org_springframework_scheduling_support_CompositeCronField_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016013393178582191
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_condition_PatternsRequestCondition_getMatchingCondition_HttpServletRequest,org_springframework_web_servlet_mvc_condition_ParamsRequestCondition_getMatchingCondition_HttpServletRequest)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015982380136847496
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_handler_AbstractMessageCondition_toString,org_springframework_web_servlet_function_PathResourceLookupFunction_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015843193978071213
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_UnmodifiableEntrySet_size,org_springframework_http_support_Netty4HeadersAdapter_size)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015689386054873466
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_task_support_ContextPropagatingTaskDecorator_decorate_Runnable,org_springframework_core_task_TaskDecorator_decorate_Runnable)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023791613057255745
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_server_ServletResponseHeadersAdapter_hashCode,org_springframework_transaction_annotation_AnnotationTransactionAttributeSource_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016221310943365097
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_NamedInheritableThreadLocal_toString,org_springframework_web_service_registry_Registration_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001562586985528469
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_support_PersistenceAnnotationBeanPostProcessor_processAheadOfTime_RegisteredBean,org_springframework_transaction_annotation_TransactionBeanRegistrationAotProcessor_processAheadOfTime_RegisteredBean)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015934137627482414
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_client_DefaultRestClientBuilder_messageConverters_Iterable_HttpMessageConverter,org_springframework_web_client_Builder_messageConverters_Consumer_List_HttpMessageConverter)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002480465918779373
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_annotation_MergedAnnotation_getType,org_springframework_core_ParameterizedTypeReference_getType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011739274486899376
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_AbstractBindingResult_equals_Object,org_springframework_cache_interceptor_SimpleKey_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016362499445676804
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_UriTemplateRequestEntity_toString,org_springframework_http_client_reactive_ClientHttpResponseDecorator_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016027269884943962
+    },
+    {
+      "query": "overridesMethod(org_springframework_format_support_PrinterConverter_toString,org_springframework_messaging_simp_stomp_RelayConnectionHandler_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016229227185249329
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_codec_multipart_FormFieldState_body_DataBuffer,org_springframework_http_codec_multipart_State_body_DataBuffer)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024526286870241165
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_config_JmsListenerEndpointRegistrar_setBeanFactory_BeanFactory,org_springframework_beans_factory_BeanFactoryAware_setBeanFactory_BeanFactory)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002600434236228466
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultServerRequest_messageConverters,org_springframework_web_servlet_function_ServerRequest_messageConverters)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002434365451335907
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_client_SockJsUrlInfo_toString,org_springframework_aop_aspectj_AbstractAspectJAdvice_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011747796088457108
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_core_ParsedSql_toString,org_springframework_web_reactive_function_server_MultipleHttpMethodsPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011672498658299446
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_config_TaskSchedulerRouter_schedule_Runnable_Trigger,org_springframework_scheduling_TaskScheduler_schedule_Runnable_Instant)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025419192388653755
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_MutablePropertyValues_equals_Object,org_springframework_cglib_proxy_CallbackFilter_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001689838245511055
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_FacesWebRequest_getParameterNames,org_springframework_web_multipart_support_DefaultMultipartHttpServletRequest_getParameterNames)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016534188762307167
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_annotation_ClassPathBeanDefinitionScanner_setBeanDefinitionDefaults_BeanDefinitionDefaults,org_springframework_context_annotation_ClassPathScanningCandidateComponentProvider_getEnvironment)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022779498249292374
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_bind_ServletRequestValueResolver_getNames,org_springframework_validation_ValueResolver_getNames)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023557618260383606
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_MethodSignatureImpl_getExceptionTypes,org_springframework_cglib_core_State_getExceptionTypes)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001133461482822895
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_view_Fragment_toString,org_springframework_jdbc_datasource_SimpleConnectionHandle_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011967262253165245
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultServerRequest_toString,org_springframework_validation_Errors_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015608221292495728
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_reflect_FastClass_create_ClassLoader_Class,org_springframework_transaction_reactive_TransactionalOperator_create_ReactiveTransactionManager_TransactionDefinition)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011415360495448112
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_annotation_AnnotationCandidateClassFilter_toString,org_springframework_web_util_IntPort_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016053207218647003
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_DelegatingIntroductionInterceptor_invoke_MethodInvocation,org_springframework_aop_aspectj_AspectJAfterAdvice_invoke_MethodInvocation)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001582321710884571
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_view_json_JacksonJsonView_setJsonPrefix_String,org_springframework_web_servlet_view_json_MappingJackson2JsonView_setJsonPrefix_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016053998842835426
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_DefaultListableBeanFactory_determinePrimaryCandidate_Map_Class,org_springframework_beans_factory_config_ConfigurableListableBeanFactory_preInstantiateSingletons)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002362942323088646
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_multipart_support_MultipartFilter_doFilterInternal_HttpServletRequest_HttpServletResponse_FilterChain,org_springframework_web_filter_OncePerRequestFilter_doFilterInternal_HttpServletRequest_HttpServletResponse_FilterChain)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024348124861717224
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_transform_impl_AbstractInterceptFieldCallback_writeLong_Object_String_long_long,org_springframework_cglib_transform_impl_InterceptFieldCallback_writeLong_Object_String_long_long)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024123722687363625
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_hibernate_BootstrapSessionFactoryInvocationHandler_invoke_Object_Method_Object,org_springframework_orm_jpa_DeferredQueryInvocationHandler_invoke_Object_Method_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001172027550637722
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_ConstructorExecutor_execute_EvaluationContext,org_springframework_scheduling_concurrent_ThreadPoolTaskScheduler_execute_Runnable)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011187419295310974
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_config_annotation_DelegatingWebMvcConfiguration_configureContentNegotiation_ContentNegotiationConfigurer,org_springframework_web_servlet_config_annotation_WebMvcConfigurationSupport_configureContentNegotiation_ContentNegotiationConfigurer)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025175791233778
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_AbstractHttpMessageConverter_write_T_MediaType_HttpOutputMessage,org_springframework_http_converter_HttpMessageConverter_write_T_MediaType_HttpOutputMessage)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024280697107315063
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_type_classreading_SimpleAnnotationMetadataReadingVisitor_visit_int_int_String_String_String_String,org_springframework_asm_ClassVisitor_visit_int_int_String_String_String_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002406877465546131
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_messaging_DefaultStats_getTotalDisconnect,org_springframework_web_socket_messaging_Stats_getTotalDisconnect)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023863278329372406
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_ArgumentPreparedStatementSetter_cleanupParameters,org_springframework_jdbc_core_ParameterDisposer_cleanupParameters)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002551628276705742
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_support_DelegatingMessageSource_getParentMessageSource,org_springframework_context_HierarchicalMessageSource_getParentMessageSource)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00026685791090130806
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_xml_StaxStreamHandler_ignorableWhitespaceInternal_String,org_springframework_util_xml_AbstractStaxHandler_startEntity_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002302061766386032
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_resource_ResourceHttpRequestHandler_afterPropertiesSet,org_springframework_beans_factory_InitializingBean_afterPropertiesSet)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025886809453368187
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_annotation_InjectedElement_equals_Object,org_springframework_web_util_EmptyHost_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011830776929855347
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_connection_TransactionAwareConnectionFactoryProxy_create,org_springframework_messaging_rsocket_RSocketStrategies_create)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016368599608540535
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_config_annotation_DelegatingWebMvcConfiguration_configureContentNegotiation_ContentNegotiationConfigurer,org_springframework_web_servlet_config_annotation_WebMvcConfigurationSupport_mvcPatternParser)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023155100643634796
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_method_HandlerMethod_getShortLogMessage,org_springframework_core_annotation_AnnotatedMethod_getReturnType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022752908989787102
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_support_MutableSortDefinition_equals_Object,org_springframework_http_ContentDisposition_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016133487224578857
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_MethodSignatureImpl_toString,org_springframework_http_codec_multipart_DefaultPart_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001152949407696724
+    },
+    {
+      "query": "overridesMethod(org_springframework_jmx_access_MethodCacheKey_toString,org_springframework_web_util_UriTemplate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00017479714006185532
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_converter_AbstractMessageConverter_supportsMimeType_MessageHeaders,org_springframework_http_codec_protobuf_ProtobufJsonDecoder_supportsMimeType_MimeType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001612878404557705
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_xml_SimpleConstructorNamespaceHandler_init,org_springframework_context_testfixture_context_annotation_InitDestroyComponent_init)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001639770343899727
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultEntityResponseBuilder_eTag_String,org_springframework_web_reactive_function_server_Builder_resources_Function_ServerRequest_Mono)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022785598412156105
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_TypePatternClassFilter_hashCode,org_springframework_util_MultiToSingleValueMapAdapter_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016103219240903854
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_annotation_AsyncConfigurationSelector_selectImports_AdviceMode,org_springframework_context_annotation_AdviceModeImportSelector_selectImports_AdviceMode)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002503087744116783
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultServerRequestBuilder_params_Consumer_MultiValueMap,org_springframework_web_servlet_function_Builder_lastModified_Instant)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022845808416604996
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_condition_AbstractRequestCondition_toString,org_springframework_web_reactive_result_condition_AbstractRequestCondition_toString)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024842796847224236
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_ZeroCopyHttpOutputMessage_writeWith_File_long_long,org_springframework_http_ReactiveHttpOutputMessage_isCommitted)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002264026552438736
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_LocalContainerEntityManagerFactoryBean_setMappingResources,org_springframework_orm_jpa_AbstractEntityManagerFactoryBean_getObjectType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002353382296860218
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_http_client_reactive_MockClientHttpResponse_getBody,org_springframework_web_client_ClientHttpResponseDecorator_getBody)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001594293862581253
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_testfixture_http_server_reactive_BaseBuilder_localAddress_InetSocketAddress,org_springframework_web_testfixture_http_server_reactive_BaseBuilder_localAddress_InetSocketAddress)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023965910077095032
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_AbstractBeanFactoryPointcutAdvisor_toString,org_springframework_web_servlet_function_ToStringVisitor_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016048317775130272
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_config_BeanDefinitionHolder_hashCode,org_springframework_util_comparator_NullSafeComparator_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001609930768609047
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_type_classreading_SimpleMethodMetadata_getReturnTypeName,org_springframework_core_type_MethodMetadata_getReturnTypeName)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002442779950797558
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_common_TemplateAwareExpressionParser_parseExpression_String_ParserContext,org_springframework_expression_ExpressionParser_parseExpression_String_ParserContext)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002554231323301792
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_support_RedirectAttributesModelMap_addAttribute_String_Object,org_springframework_ui_ModelMap_addAttribute_String_Object)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024725310504436493
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_web_MockJspWriter_println_boolean,org_springframework_mock_web_MockJspWriter_println_int)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011740904301404953
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_messaging_LocalSimpUser_toString,org_springframework_http_codec_multipart_IdleFileState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001599411480128765
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_type_StandardMethodMetadata_equals_Object,org_springframework_cache_support_SimpleValueWrapper_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016529811546206474
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_client_RestTemplate_setObservationConvention_ClientRequestObservationConvention,org_springframework_web_client_RestOperations_getForEntity_String_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022593513131141663
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_core_AbstractDestinationResolvingMessagingTemplate_send_String_Message,org_springframework_messaging_core_DestinationResolvingMessageRequestReplyOperations_convertSendAndReceive_String_Object_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023263413459062576
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_framework_autoproxy_BeanNameAutoProxyCreator_getCustomTargetSource_Class_String,org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator_getCustomTargetSource_Class_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023921579122543335
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_client_WebSocketClientSockJsSession_getBinaryMessageSizeLimit,org_springframework_web_socket_sockjs_client_AbstractClientSockJsSession_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00024107098579406738
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_view_DefaultFragmentsRenderingBuilder_status_HttpStatusCode,org_springframework_web_servlet_view_Builder_status_HttpStatusCode)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023793382570147514
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_socket_client_JettyWebSocketClient_execute_URI_WebSocketHandler,org_springframework_web_reactive_socket_client_WebSocketClient_execute_URI_WebSocketHandler)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002512750215828419
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_weaving_AspectJWeavingEnabler_setLoadTimeWeaver_LoadTimeWeaver,org_springframework_context_weaving_LoadTimeWeaverAware_setLoadTimeWeaver_LoadTimeWeaver)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002463138662278652
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_StandardReflectionParameterNameDiscoverer_getParameterNames_Constructor,org_springframework_r2dbc_core_NamedParameterExpander_getParameterNames_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016035372391343117
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_interceptor_TransactionProxyFactoryBean_setPointcut_Pointcut,org_springframework_aop_framework_AbstractSingletonProxyFactoryBean_setBeanClassLoader_ClassLoader)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023722462356090546
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultServerRequest_exchange,org_springframework_web_reactive_function_server_ServerRequest_remoteAddress)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022650416940450668
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_RouterFunctionBuilder_GET_String_HandlerFunction,org_springframework_web_reactive_function_server_Builder_GET_RequestPredicate_HandlerFunction)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023986725136637688
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_handler_annotation_reactive_ContinuationHandlerMethodArgumentResolver_supportsParameter_MethodParameter,org_springframework_web_reactive_result_method_annotation_PathVariableMethodArgumentResolver_supportsParameter_MethodParameter)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016613630577921867
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_support_rowset_ResultSetWrappingSqlRowSet_getObject_int_Map_String_Class,org_springframework_jdbc_support_rowset_SqlRowSet_last)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023055309429764748
+    },
+    {
+      "query": "overridesMethod(org_springframework_aot_agent_RecordedInvocation_getArgumentTypes,org_springframework_expression_spel_ast_MethodReference_getArgumentTypes)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011515291407704353
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_http_server_reactive_BaseBuilder_ifUnmodifiedSince_long,org_springframework_mock_http_server_reactive_BaseBuilder_ifUnmodifiedSince_long)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002385629341006279
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_testfixture_beans_TestBean_setSpouse_ITestBean,org_springframework_beans_testfixture_beans_ITestBean_setSpouse_ITestBean)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023992499336600304
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_annotation_RepeatableContainers_hashCode,org_springframework_web_reactive_result_condition_AbstractRequestCondition_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011695269495248795
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_JdbcTemplate_getFetchSize,org_springframework_jdbc_support_JdbcAccessor_setExceptionTranslator_SQLExceptionTranslator)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022744201123714447
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_JdbcTemplate_execute_String_CallableStatementCallback,org_springframework_jdbc_core_JdbcOperations_execute_String_PreparedStatementCallback)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023749703541398048
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_async_StandardServletAsyncWebRequest_onStartAsync_AsyncEvent,org_springframework_web_context_request_async_AsyncWebRequest_isAsyncComplete)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022408179938793182
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_method_annotation_MvcSimpleAsyncTaskExecutor_execute_Runnable,org_springframework_core_task_SimpleAsyncTaskExecutor_execute_Runnable)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024019507691264153
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_core_JmsTemplate_doSendAndReceive_Session_Destination_MessageCreator,org_springframework_jms_core_JmsOperations_receiveSelected_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023669330403208733
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_FieldError_equals_Object,org_springframework_jmx_access_MethodCacheKey_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015864288434386253
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_NamedInheritableThreadLocal_toString,org_springframework_http_codec_multipart_InMemoryState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015411432832479477
+    },
+    {
+      "query": "overridesMethod(org_springframework_asm_ClassWriter_newConst_Object,org_springframework_asm_ClassVisitor_visitMethod_int_String_String_String_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022341404110193253
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_function_ThrowingSupplier_get_BiFunction,org_springframework_http_HttpHeaders_get_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001170700415968895
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_client_support_NotFoundWebClientAdapterDecorator_exchangeForBodilessEntity_HttpRequestValues,org_springframework_web_service_invoker_ReactorHttpExchangeAdapterDecorator_exchangeForBodilessEntity_HttpRequestValues)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024713994935154915
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_testfixture_http_client_MockClientHttpResponse_close,org_springframework_util_CommonsLogWriter_close)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016512395814061165
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_DataBinder_close,org_springframework_beans_TypeConverter_convertIfNecessary_Object_Class_TypeDescriptor)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023060478270053864
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_transport_session_WebSocketServerSockJsSession_isActive,org_springframework_web_socket_sockjs_transport_session_AbstractSockJsSession_isActive)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002492503263056278
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_RequestEntity_toString,org_springframework_web_util_pattern_WildcardSegmentsPathElement_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016259681433439255
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_json_JacksonJsonHttpMessageConverter_writePrefix_JsonGenerator_Object,org_springframework_http_converter_AbstractJacksonHttpMessageConverter_customizeWriter_ObjectWriter_JavaType_MediaType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023474125191569328
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_AbstractRouterFunction_toString,org_springframework_beans_factory_parsing_AbstractComponentDefinition_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001659328117966652
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_resource_EncodedResource_getURI,org_springframework_core_io_AbstractResource_isOpen)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023345882073044777
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_annotation_BeanFactoryAspectInstanceFactory_toString,org_springframework_beans_factory_xml_DelegatingEntityResolver_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016226200386881828
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_MethodInvocationProceedingJoinPoint_toString,org_springframework_web_socket_messaging_SessionDisconnectEvent_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011675199493765831
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_annotation_CachingConfigurerSupport_cacheManager,org_springframework_cache_annotation_CachingConfigurer_cacheManager)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025100912898778915
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_method_annotation_FragmentServletOutputStream_setWriteListener_WriteListener,org_springframework_web_testfixture_servlet_DelegatingServletOutputStream_setWriteListener_WriteListener)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011673616245388985
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultServerResponseBuilder_build,org_springframework_web_server_Builder_build)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016005989164113998
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_method_ParameterValidationResult_toString,org_springframework_http_codec_multipart_InitialState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011637294664978981
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_RouterFunctionBuilder_resources_Function_ServerRequest_Optional,org_springframework_web_servlet_function_Builder_resources_String_Resource)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002436409704387188
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_client_SimpleClientHttpRequestFactory_createRequest_URI_HttpMethod,org_springframework_http_client_ClientHttpRequestFactory_createRequest_URI_HttpMethod)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.000246209092438221
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_filter_ServerHttpObservationFilter_doFilterInternal_HttpServletRequest_HttpServletResponse_FilterChain,org_springframework_web_filter_OncePerRequestFilter_doFilterInternal_HttpServletRequest_HttpServletResponse_FilterChain)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002545090392231941
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_datasource_JdbcUserCredentials_toString,org_springframework_http_server_ServletResponseHeadersAdapter_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011594593524932861
+    },
+    {
+      "query": "overridesMethod(org_springframework_jndi_JndiObjectFactoryBean_getObject,org_springframework_beans_factory_FactoryBean_getObject)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025052204728126526
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_ServletRequestPath_equals_Object,org_springframework_beans_factory_support_BeanDefinitionResource_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001628170721232891
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_SupplierContextAdapter_bean_ParameterizedTypeReference,org_springframework_beans_factory_SupplierContext_bean_ParameterizedTypeReference)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.000247300136834383
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_config_CustomEditorConfigurer_getOrder,org_springframework_core_Ordered_getOrder)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002449820749461651
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_testfixture_cache_AbstractCacheTests_cacheRemove,org_springframework_cache_Cache_get_Object_Callable)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002258489839732647
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_namedparam_NamedParameterJdbcOperations_query_String_Map_ResultSetExtractor,org_springframework_jdbc_core_namedparam_NamedParameterJdbcOperations_query_String_Map_RowMapper)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011556223034858704
+    },
+    {
+      "query": "overridesMethod(org_springframework_asm_TypePath_toString,org_springframework_web_reactive_function_server_MultipleContentTypesPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011442974209785461
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_annotation_PackagesAnnotationFilter_equals_Object,org_springframework_aot_hint_JavaSerializationHint_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015960214659571648
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DelegatingServerRequest_uri,org_springframework_web_reactive_function_server_ServerRequest_uri)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002442477270960808
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_ServletRequestPath_toString,org_springframework_core_convert_support_ConvertersForPair_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015924172475934029
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_core_ParsedSql_toString,org_springframework_web_testfixture_method_LabeledPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011725816875696182
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_ReplaceOverride_equals_Object,org_springframework_scheduling_support_PeriodicTrigger_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001582559198141098
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DelegatingServerRequest_remoteAddress,org_springframework_web_reactive_function_server_ServerRequest_remoteAddress)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024001579731702805
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_core_binding_NullBinding_apply_BindTarget,org_springframework_web_reactive_function_client_Builder_apply_Consumer)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001715831458568573
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_handler_ConcurrentWebSocketSessionDecorator_sendMessage_WebSocketMessage,org_springframework_web_socket_handler_WebSocketSessionDecorator_sendMessage_WebSocketMessage)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024478044360876083
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DelegatingServerWebExchange_checkNotModified_Instant,org_springframework_web_server_ServerWebExchange_getResponse)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002294778823852539
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultServerRequest_bind_Class_Consumer,org_springframework_web_servlet_function_ServerRequest_checkNotModified_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022692931815981865
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_config_AutowiredPropertyMarker_toString,org_springframework_core_io_buffer_NettyDataBufferFactory_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011486979201436043
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_http_server_reactive_DefaultBodyBuilder_body_Publisher,org_springframework_web_client_ResponseSpec_body_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016538985073566437
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_buffer_DataBuffer_read_byte_int_int,org_springframework_context_expression_BeanExpressionContextAccessor_read_EvaluationContext_Object_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011470494791865349
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_ResponseCookie_toString,org_springframework_aop_support_annotation_AnnotationCandidateClassFilter_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001598321832716465
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_HeadersBuilder_headers_Consumer,org_springframework_web_reactive_function_server_RequestPredicates_headers_Predicate)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015776418149471283
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_service_invoker_Builder_hasFormDataContentType,org_springframework_web_service_invoker_Builder_hasFormDataContentType)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002393452450633049
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_core_ClassInfo_equals_Object,org_springframework_beans_factory_support_CglibIdentitySupport_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011646095663309097
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_multipart_support_StandardMultipartFile_getContentType,org_springframework_web_multipart_MultipartFile_getContentType)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002468600869178772
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_bind_MethodArgumentNotValidException_getDetailMessageArguments_MessageSource_Locale,org_springframework_validation_BindException_getFieldErrors_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002347961999475956
+    },
+    {
+      "query": "overridesMethod(org_springframework_oxm_xstream_XStreamMarshaller_setUseAttributeFor_Map,org_springframework_oxm_support_AbstractMarshaller_marshalStreamResult_Object_StreamResult)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022753002122044563
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_user_TransferSimpSubscription_toString,org_springframework_web_reactive_function_server_NegateRequestPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015874020755290985
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_SimpMessagingTemplate_send_Message,org_springframework_messaging_core_AbstractMessageSendingTemplate_send_Message)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025945669040083885
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_annotation_InstantiationModelAwarePointcutAdvisorImpl_toString,org_springframework_scheduling_support_ScheduledMethodRunnable_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016150390729308128
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_condition_PatternsRequestCondition_getToStringInfix,org_springframework_web_servlet_mvc_condition_AbstractRequestCondition_getToStringInfix)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002441941760480404
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_view_freemarker_FreeMarkerConfigurer_getTaglibFactory,org_springframework_web_servlet_view_freemarker_FreeMarkerConfig_getTaglibFactory)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024090707302093506
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_socket_HandshakeInfo_toString,org_springframework_resilience_retry_MethodRetryEvent_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011559901759028435
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_core_JmsTemplate_send_String_MessageCreator,org_springframework_web_servlet_mvc_method_annotation_SseEmitter_send_Object_MediaType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001715170219540596
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_AbstractNestablePropertyAccessor_processKeyedProperty_PropertyTokenHolder_PropertyValue,org_springframework_beans_AbstractPropertyAccessor_setPropertyValues_PropertyValues_boolean_boolean)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023124180734157562
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_ast_Indexer_getValueInternal_ExpressionState,org_springframework_expression_spel_ast_SpelNodeImpl_generateCodeForArguments_MethodVisitor_CodeFlow_Executable_SpelNodeImpl)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023203715682029724
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_support_NoOpTaskScheduler_scheduleAtFixedRate_Runnable_Duration,org_springframework_scheduling_TaskScheduler_getClock)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022886693477630615
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_connection_JmsResourceHolder_getConnection_Class,org_springframework_r2dbc_connection_ConnectionFactoryUtils_getConnection_ConnectionFactory)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016114674508571625
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_quartz_SchedulerFactoryBean_afterPropertiesSet,org_springframework_web_socket_config_annotation_DefaultSockJsSchedulerContainer_afterPropertiesSet)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016626669093966484
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_server_reactive_ReactorServerHttpRequest_getNativeRequest,org_springframework_http_server_reactive_AbstractServerHttpRequest_getNativeRequest)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024217786267399788
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_ConcurrentTaskScheduler_scheduleAtFixedRate_Runnable_Instant_Duration,org_springframework_scheduling_TaskScheduler_scheduleAtFixedRate_Runnable_Instant_Duration)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024489499628543854
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_support_ResourceHolderSupport_isVoid,org_springframework_transaction_support_ResourceHolder_isVoid)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024757906794548035
+    },
+    {
+      "query": "overridesMethod(org_springframework_jmx_access_MethodCacheKey_toString,org_springframework_http_codec_multipart_FormFieldState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001622689887881279
+    },
+    {
+      "query": "overridesMethod(org_springframework_cache_jcache_interceptor_JCacheOperationSourcePointcut_hashCode,org_springframework_messaging_handler_AbstractMessageCondition_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016322778537869453
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_core_namedparam_EmptySqlParameterSource_getParameterNames,org_springframework_jdbc_core_namedparam_SqlParameterSource_getParameterNames)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002413359470665455
+    },
+    {
+      "query": "overridesMethod(org_springframework_validation_Errors_toString,org_springframework_web_socket_sockjs_frame_SockJsFrame_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011685211211442947
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_method_support_CompositeUriComponentsContributor_supportsParameter_MethodParameter,org_springframework_web_method_support_UriComponentsContributor_supportsParameter_MethodParameter)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024537229910492897
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_type_classreading_SimpleMethodMetadata_isFinal,org_springframework_core_type_MethodMetadata_isFinal)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.000245547853410244
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_util_DefaultUriBuilder_queryParam_String_Collection,org_springframework_web_reactive_function_server_ToStringVisitor_queryParam_String_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016259774565696716
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_core_JmsMessagingTemplate_doSendAndReceive_Destination_Message,org_springframework_messaging_core_AbstractMessagingTemplate_convertSendAndReceive_D_Object_Map_Class)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002280212938785553
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_core_ParameterHolder_equals_Object,org_springframework_validation_SimpleErrors_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011608004570007324
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_FileSystemResource_getURL,org_springframework_core_io_VfsResource_getURL)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015743263065814972
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_annotation_AspectJAnnotationParameterNameDiscoverer_getParameterNames_Constructor,org_springframework_core_ParameterNameDiscoverer_getParameterNames_Constructor)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002519921399652958
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_xml_AbstractStaxXMLReader_toQualifiedName_QName,org_springframework_util_xml_AbstractXMLReader_getProperty_String)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002287919633090496
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_core_JmsMessagingTemplate_convertSendAndReceive_String_Object_Class,org_springframework_jms_core_JmsMessageOperations_convertSendAndReceive_String_Object_Class)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002442020922899246
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_function_server_DefaultRenderingResponseBuilder_modelAttributes_Map,org_springframework_web_reactive_function_server_Builder_modelAttributes_Collection)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024734390899538994
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_client_SubscriberInputStream_read,org_springframework_core_io_buffer_ReadCompletionHandler_read)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011500576511025429
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_config_AbstractJmsListenerEndpoint_toString,org_springframework_core_io_support_PatternVirtualFileVisitor_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001649167388677597
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_Resource_exists,org_springframework_web_servlet_resource_EncodedResource_exists)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016088830307126045
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_annotation_Ejb3TransactionAnnotationParser_hashCode,org_springframework_core_io_ClassPathResource_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001613060012459755
+    },
+    {
+      "query": "overridesMethod(org_springframework_format_support_PrinterConverter_toString,org_springframework_http_codec_multipart_InitialState_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015965290367603302
+    },
+    {
+      "query": "overridesMethod(org_springframework_expression_spel_ast_RealLiteral_getLiteralValue,org_springframework_expression_spel_ast_Literal_getLiteralValue)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002423720434308052
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_sockjs_frame_SockJsFrame_toString,org_springframework_messaging_tcp_reactor_ReactorNettyTcpConnection_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011610100045800209
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_reactive_result_method_Builder_headers,org_springframework_web_reactive_function_server_support_ServerRequestWrapper_headers)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00012197019532322884
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_UnmodifiableEntrySet_equals_Object,org_springframework_jms_support_QosSettings_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015733903273940086
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_socket_handler_LoggingWebSocketHandlerDecorator_afterConnectionClosed_WebSocketSession_CloseStatus,org_springframework_web_socket_handler_WebSocketHandlerDecorator_afterConnectionClosed_WebSocketSession_CloseStatus)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024407589808106422
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_AbstractRegexpMethodPointcut_equals_Object,org_springframework_context_support_DefaultMessageSourceResolvable_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016199331730604172
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_user_TransferSimpSession_getId,org_springframework_messaging_simp_user_SimpSession_getId)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002389177680015564
+    },
+    {
+      "query": "overridesMethod(org_springframework_asm_MethodWriter_visitTypeInsn_int_String,org_springframework_asm_MethodVisitor_visitTypeInsn_int_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024318695068359375
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_testfixture_method_Builder_toString,org_springframework_messaging_simp_broker_BrokerAvailabilityEvent_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011686328798532486
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_annotation_PerTargetInstantiationModelPointcut_equals_Object,org_springframework_web_servlet_FlashMap_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015811901539564133
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_annotation_CommonAnnotationBeanPostProcessor_setBeanFactory_BeanFactory,org_springframework_aop_support_AbstractBeanFactoryPointcutAdvisor_setBeanFactory_BeanFactory)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016740476712584496
+    },
+    {
+      "query": "overridesMethod(org_springframework_r2dbc_core_DefaultGenericExecuteSpec_map_BiFunction,org_springframework_r2dbc_core_GenericExecuteSpec_map_BiFunction)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002358737401664257
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_ConcurrentTaskScheduler_submit_Runnable,org_springframework_scheduling_concurrent_ConcurrentTaskExecutor_submit_Runnable)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025182077661156654
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_interceptor_RuleBasedTransactionAttribute_toString,org_springframework_messaging_simp_user_UserDestinationResult_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016230670735239983
+    },
+    {
+      "query": "overridesMethod(org_springframework_jdbc_support_rowset_ResultSetWrappingSqlRowSet_getDate_String_Calendar,org_springframework_jdbc_support_rowset_SqlRowSet_getDate_String_Calendar)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002374737523496151
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_LocalContainerEntityManagerFactoryBean_setValidationMode_ValidationMode,org_springframework_orm_jpa_AbstractEntityManagerFactoryBean_getJpaPropertyMap)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023099221289157867
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_support_Netty4HeadersAdapter_toString,org_springframework_core_type_classreading_ClassFileAnnotationMetadata_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001597292721271515
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_ResourceRegionHttpMessageConverter_canWrite_Class_MediaType,org_springframework_http_converter_ObjectToStringHttpMessageConverter_canWrite_Class_MediaType)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016792817041277885
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_testfixture_beans_factory_generator_factory_NumberHolderFactoryBean_getObject,org_springframework_aop_framework_AbstractSingletonProxyFactoryBean_getObject)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016651535406708717
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_method_annotation_SseEventBuilderImpl_data_Object,org_springframework_http_converter_multipart_PreambleState_data_DataBuffer)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016127293929457664
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_aspectj_annotation_PerTargetInstantiationModelPointcut_toString,org_springframework_util_backoff_FixedBackOffExecution_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016132183372974396
+    },
+    {
+      "query": "overridesMethod(org_springframework_scheduling_concurrent_ThreadPoolExecutorFactoryBean_initializeExecutor_ThreadFactory_RejectedExecutionHandler,org_springframework_scheduling_concurrent_ThreadPoolTaskScheduler_initializeExecutor_ThreadFactory_RejectedExecutionHandler)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015993323177099228
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_vendor_EclipseLinkJpaDialect_getJdbcConnection_EntityManager_boolean,org_springframework_orm_jpa_DefaultJpaDialect_getJdbcConnection_EntityManager_boolean)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002453969791531563
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_resource_AbstractLinkParser_parse_String_SortedSet,org_springframework_web_servlet_resource_LinkParser_parse_String_SortedSet)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023886188864707947
+    },
+    {
+      "query": "overridesMethod(org_springframework_transaction_interceptor_ThrowableHolderException_toString,org_springframework_aop_aspectj_AdviceExcludingMethodMatcher_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001583043485879898
+    },
+    {
+      "query": "overridesMethod(org_springframework_aot_nativex_IndentingWriter_print_String,org_springframework_web_testfixture_servlet_MockBodyContent_print_int)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011587422341108322
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_VariableResolver_getSource,org_springframework_beans_factory_parsing_ImportDefinition_getSource)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011233892291784286
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_AbstractGenericPointcutAdvisor_toString,org_springframework_validation_beanvalidation_ResolvableAttribute_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015736883506178856
+    },
+    {
+      "query": "overridesMethod(org_springframework_mock_web_reactive_function_server_MockServerRequest_uri,org_springframework_web_reactive_function_server_ServerRequest_uri)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.0002424619160592556
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_request_async_LifecyclePrintWriter_println_String,org_springframework_web_testfixture_servlet_MockJspWriter_println_long)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011302856728434563
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_ObjectFactory_getObject,org_springframework_web_servlet_config_CompositeUriComponentsContributorFactoryBean_getObject)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011047907173633575
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_testfixture_aspectj_PerTargetAspect_getOrder,org_springframework_r2dbc_connection_ConnectionSynchronization_getOrder)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015664612874388695
+    },
+    {
+      "query": "overridesMethod(org_springframework_util_SimpleRouteMatcher_parseRoute_String,org_springframework_util_RouteMatcher_parseRoute_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023584486916661263
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_client_support_BasicAuthenticationInterceptor_intercept_HttpRequest_byte_ClientHttpRequestExecution,org_springframework_http_client_ClientHttpRequestInterceptor_intercept_HttpRequest_byte_ClientHttpRequestExecution)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00025256676599383354
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_NegateClassFilter_toString,org_springframework_beans_factory_support_LookupOverride_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016097724437713623
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_io_PathResource_hashCode,org_springframework_jms_connection_ConsumerCacheKey_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001569869928061962
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_xml_XmlReaderContext_generateBeanName_BeanDefinition,org_springframework_beans_factory_parsing_ReaderContext_fireDefaultsRegistered_DefaultsDefinition)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0002267640084028244
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_support_DefaultSingletonBeanRegistry_getSingleton_String,org_springframework_beans_factory_config_SingletonBeanRegistry_getSingleton_String)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024724099785089493
+    },
+    {
+      "query": "overridesMethod(org_springframework_orm_jpa_persistenceunit_MutablePersistenceUnitInfo_toString,org_springframework_web_servlet_function_SingleAcceptPredicate_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00012204516679048538
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_util_ParallelSorter_mergeSort_int_Comparator,org_springframework_cglib_util_SorterTemplate_mergeSort_int_int)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00023884279653429985
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_handler_AbstractMessageCondition_hashCode,org_springframework_web_reactive_socket_WebSocketMessage_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015919702127575874
+    },
+    {
+      "query": "overridesMethod(org_springframework_format_number_CurrencyStyleFormatter_parse_String_Locale,org_springframework_format_datetime_standard_MonthFormatter_parse_String_Locale)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015976093709468842
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_DefaultHttpStatusCode_equals_Object,org_springframework_web_reactive_result_method_annotation_AnnotationDescriptor_equals_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00016131997108459473
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_factory_config_DependencyDescriptor_hashCode,org_springframework_util_unit_DataSize_hashCode)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00015698513016104698
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_testfixture_cache_beans_DefaultCacheableService_nullValue_Object,org_springframework_context_testfixture_cache_beans_CacheableService_customCacheManager_Object)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022679101675748825
+    },
+    {
+      "query": "overridesMethod(org_springframework_beans_testfixture_beans_TestBean_setSpouse_ITestBean,org_springframework_beans_testfixture_beans_ITestBean_getStringArray)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00022017629817128181
+    },
+    {
+      "query": "overridesMethod(org_springframework_core_convert_converter_ConvertiblePair_toString,org_springframework_scripting_groovy_GroovyScriptFactory_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011374522000551224
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_method_PartialMatch_toString,org_springframework_web_testfixture_servlet_MockHttpServletMapping_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011298013851046562
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_mvc_ServletWrappingController_setBeanName_String,org_springframework_web_servlet_mvc_AbstractController_handleRequestInternal_HttpServletRequest_HttpServletResponse)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023275427520275116
+    },
+    {
+      "query": "overridesMethod(org_springframework_http_converter_multipart_PartListener_onError_Throwable,org_springframework_context_event_EventPublicationSubscriber_onError_Throwable)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011881720274686813
+    },
+    {
+      "query": "overridesMethod(org_springframework_cglib_reflect_FastMember_toString,org_springframework_cache_support_NullValue_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011354591697454453
+    },
+    {
+      "query": "overridesMethod(org_springframework_aop_support_annotation_AnnotationClassFilter_matches_Class,org_springframework_aop_ClassFilter_matches_Class)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024146540090441704
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_context_support_GenericWebApplicationContext_postProcessBeanFactory_ConfigurableListableBeanFactory,org_springframework_context_support_GenericApplicationContext_getBeanFactory)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023056892678141594
+    },
+    {
+      "query": "overridesMethod(org_springframework_jms_listener_adapter_MessagingMessageConverterAdapter_extractPayload_Message,org_springframework_jms_support_converter_MessagingMessageConverter_extractPayload_jakarta_jms_Message)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024071987718343735
+    },
+    {
+      "query": "overridesMethod(org_springframework_web_servlet_function_DefaultRenderingResponseBuilder_headers_Consumer,org_springframework_web_servlet_function_Builder_onError_Class_BiFunction)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00024111894890666008
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_event_EventPublicationSubscriber_onNext_Object,org_springframework_core_io_buffer_SubscriberInputStream_onNext_DataBuffer)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00011451728641986847
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_tcp_reactor_ReactorNettyTcpClient_toString,org_springframework_util_UnmodifiableMultiValueMap_toString)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.0001573893241584301
+    },
+    {
+      "query": "overridesMethod(org_springframework_context_support_AbstractApplicationContext_isClosed,org_springframework_context_ConfigurableApplicationContext_isClosed)",
+      "gold": "positive",
+      "decision": "SUPPORTED",
+      "evidence_count": 1,
+      "runtime_seconds": 0.00024313479661941528
+    },
+    {
+      "query": "overridesMethod(org_springframework_messaging_simp_annotation_support_SimpAnnotationMethodMessageHandler_resolveEmbeddedValuesInDestinations_String,org_springframework_messaging_handler_invocation_AbstractMethodMessageHandler_handleNoMatch_Set_String_Message)",
+      "gold": "negative",
+      "decision": "INCONCLUSIVE",
+      "evidence_count": 0,
+      "runtime_seconds": 0.00023318501189351082
+    }
+  ]
+}

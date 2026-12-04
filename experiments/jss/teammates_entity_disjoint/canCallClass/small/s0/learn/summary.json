@@ -1,0 +1,70 @@
+{
+  "method": "nshrl",
+  "status": "ok",
+  "target": "canCallClass/2",
+  "final_rule": "canCallClass(A,B) :- containsClass(V1,A),containsClass(V1,V2),importsClass(V3,V2),importsClass(V3,B) [0.787].",
+  "metrics": {
+    "tp": 37,
+    "fp": 15,
+    "tn": 65,
+    "fn": 3,
+    "precision": 0.7115384615384616,
+    "recall": 0.925,
+    "accuracy": 0.85,
+    "f1": 0.8043478260869567
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "selected_predicates": [
+        "containsClass",
+        "importsClass",
+        "containsPackage",
+        "class",
+        "package"
+      ],
+      "ranked_predicates": [
+        "containsClass",
+        "importsClass",
+        "containsPackage",
+        "class",
+        "package"
+      ],
+      "guidance_rationale": "GraphRAG retrieved evidence paths from positive example pairs and compiled 7 graph-derived candidates. Diagnostics: {'positive_examples_used': 8, 'retrieved_path_count': 96, 'seed_retrieved_path_count': 0, 'seed_expanded_examples': 0, 'planned_query_path_count': 0, 'unique_path_signatures': 7, 'eligible_path_signatures': 7, 'min_path_support': 1, 'pair_constraint_support': {}, 'attribute_constraint_support': {}, 'common_pair_constraints': [], 'common_attribute_constraints': [], 'candidate_count': 7, 'traversal_strategy': 'bfs', 'enable_pair_constraints': True, 'constraint_mode': 'attribute', 'candidate_max_body': 8, 'focus_predicates': [], 'traversal_predicates': ['containsClass', 'containsPackage', 'importsClass'], 'excluded_constraint_predicates': [], 'pair_constraint_predicates': ['importsClass'], 'seed_max_depth': 0, 'seed_max_paths_per_example': 8, 'expand_seed_on_miss': True, 'planned_path_queries': [], 'planned_queries_only': False, 'timings_seconds': {'adjacency': 0.000317, 'constraint_index': 1.2e-05, 'retrieval': 0.006919, 'candidate_compile': 0.000445, 'total': 0.007741}, 'top_path_signatures': [{'signature': [{'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 48, 'example_support': 5}, {'signature': [{'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}], 'path_count': 5, 'example_support': 5}, {'signature': [{'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 14, 'example_support': 3}, {'signature': [{'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 10, 'example_support': 3}, {'signature': [{'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'containsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'fwd'}], 'path_count': 9, 'example_support': 3}, {'signature': [{'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 7, 'example_support': 3}, {'signature': [{'predicate': 'importsClass', 'direction': 'fwd'}], 'path_count': 3, 'example_support': 3}]}",
+      "candidate_rules": [
+        "canCallClass(A,B) :- containsClass(V1,A),containsClass(V1,V2),importsClass(V3,V2),importsClass(V3,B).",
+        "canCallClass(A,B) :- containsClass(V1,A),containsClass(V1,B).",
+        "canCallClass(A,B) :- importsClass(A,V1),importsClass(V2,V1),importsClass(V2,B).",
+        "canCallClass(A,B) :- containsClass(V1,A),containsClass(V1,V2),importsClass(V2,B).",
+        "canCallClass(A,B) :- importsClass(A,V1),containsClass(V2,V1),containsClass(V2,B).",
+        "canCallClass(A,B) :- importsClass(V1,A),importsClass(V1,B).",
+        "canCallClass(A,B) :- importsClass(A,B)."
+      ],
+      "popper": {
+        "returncode": 0,
+        "elapsed_seconds": 0.0,
+        "rules": [],
+        "error": null,
+        "stdout_tail": "SKIPPED: candidate_first accepted a verified candidate rule.",
+        "stderr_tail": ""
+      },
+      "best_rule": "canCallClass(A,B) :- containsClass(V1,A),containsClass(V1,V2),importsClass(V3,V2),importsClass(V3,B).",
+      "metrics": {
+        "tp": 37,
+        "fp": 15,
+        "tn": 65,
+        "fn": 3,
+        "precision": 0.7115384615384616,
+        "recall": 0.925,
+        "accuracy": 0.85,
+        "f1": 0.8043478260869567
+      },
+      "feedback": "mixed_errors"
+    }
+  ],
+  "outputs": {
+    "learned_rules": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/canCallClass/small/s0/learn/learned_rules.pl",
+    "graph_pattern": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/canCallClass/small/s0/learn/graph_pattern.cypher",
+    "explanation": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/canCallClass/small/s0/learn/explanation.md"
+  }
+}

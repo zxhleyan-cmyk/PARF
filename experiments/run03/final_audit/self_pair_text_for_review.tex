@@ -1,0 +1,21 @@
+The test labels also affect the comparison on \texttt{overridesMethod}.
+In seed~1, Qwen3-8B with thinking supports 140 of 150 labeled positives
+and none of the 300 negatives, giving a test $F_1$ of 0.966.
+All ten missed positives pair a method identifier with itself. The symbolic
+proofs for these pairs use explicit \texttt{inheritsClass(C,C)} facts and
+match the method name by sharing an attribute value. The thinking rule asks
+for explicit \texttt{sameMethodName} and \texttt{sameMethodArity} facts, which
+the graph lacks for these pairs. On the distinct-identifier subset, it
+supports all 140 labeled positives and none of the 300 labeled negatives.
+Inspection of the rules and proof leaves thus exposes a defect in the
+graph-derived reference labels.
+
+The archived
+\spring{} override splits also contain 10, 10, and 9 method self-pairs
+among the 150 labeled test positives in seeds 0, 1, and 2, respectively.
+In the audited seed, those pairs have explicit self-edges in both
+\texttt{extendsClass} and \texttt{inheritsClass}. Method self-pairs
+fall outside Java instance-method overriding as defined in the Java
+Language Specification (Section~8.4.8.1). The reported scores use the
+archived labels, and the distinct-identifier analysis isolates the
+effect of excluding these self-pairs.

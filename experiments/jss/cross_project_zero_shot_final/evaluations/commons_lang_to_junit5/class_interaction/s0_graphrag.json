@@ -1,0 +1,1130 @@
+{
+  "source": "commons_lang",
+  "family": "class_interaction",
+  "seed": 0,
+  "provider": "graphrag",
+  "status": "completed",
+  "directory": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/commons_lang/class_interaction/s0/graphrag",
+  "library": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/commons_lang/class_interaction/s0/graphrag/rules.json",
+  "library_sha256": "55d296b6c4be255252ad802aaa8b48eb9dafa3518174fc23d458d0322b143cbc",
+  "training_queries_sha256": "84b8b81a45bf1f47b1502cd280778ae72a7e5150af6274599d1ea021390a1133",
+  "target_project": "junit5",
+  "admitted": true,
+  "tp": 20,
+  "fp": 0,
+  "fn": 0,
+  "tn": 40,
+  "recall": 1.0,
+  "negative_non_support": 1.0,
+  "accuracy": 1.0,
+  "test_queries": 60,
+  "target_labels_used_for_learning": false,
+  "rows": [
+    {
+      "query": "relation(c_org_junit_platform_engine_TestEngine,c_PackageUtils)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_discovery_UniqueIdSelector,c_org_junit_platform_engine_UniqueId)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 18,
+        "edb_candidate_count": 25,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_DynamicTest,c_org_junit_platform_commons_util_Preconditions)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 73,
+        "edb_candidate_count": 196,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_params_provider_ValueArgumentsProvider,c_ValueSource_class)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_ExecutionListenerAdapter,c_org_junit_platform_launcher_TestExecutionListener)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 21,
+        "edb_candidate_count": 32,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_TestIdentifier,c_org_junit_platform_commons_util_CollectionUtils)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 75,
+        "edb_candidate_count": 128,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_discovery_IdentifierParser,c_Integer)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 15,
+        "edb_candidate_count": 22,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_commons_util_CollectionUtils,c_java_util_stream_LongStream)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_jfr_FlightRecordingDiscoveryListener,c_org_junit_platform_jfr_EngineDiscoveryEvent)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 6,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_tasks_ConsoleTestExecutor,c_java_nio_file_Path)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 50,
+        "edb_candidate_count": 83,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_runner_JUnitPlatform,c_org_junit_platform_launcher_Launcher)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 17,
+        "edb_candidate_count": 25,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_params_ParameterizedTestNameFormatter,c_Arrays)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 55,
+        "edb_candidate_count": 91,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_EngineExecutionOrchestrator,c_java_util_function_Consumer)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 17,
+        "edb_candidate_count": 67,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_engine_discovery_ClassSelectorResolver,c_NestedClassTestDescriptor_SEGMENT_TYPE)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_commons_util_AnnotationUtils,c_java_util_Set)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 88,
+        "edb_candidate_count": 163,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_engine_discovery_ClassSelectorResolver,c_Stream)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 102,
+        "edb_candidate_count": 180,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_engine_descriptor_DisplayNameUtils,c_java_util_Optional)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 114,
+        "edb_candidate_count": 280,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_testkit_engine_Events,c_java_io_PrintWriter)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 33,
+        "edb_candidate_count": 59,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_params_provider_FieldArgumentsProvider,c_ReflectionUtils)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 67,
+        "edb_candidate_count": 115,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_StackTracePruningEngineExecutionListener,c_org_junit_platform_commons_util_ExceptionUtils)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 23,
+        "edb_candidate_count": 43,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_Map_String_Class,c_org_junit_vintage_engine_discovery_IsPotentialJUnit4TestMethod)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Map_String_List_Description,c_java_util_Iterator)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Stream_extends_Named_T,c_ResourceUtils)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_String_class,c_org_junit_platform_launcher_listeners_discovery_AbortOnFailureLauncherDiscoveryListener)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_de_sormuras_bartholdy_tool_Maven,c_org_junit_jupiter_api_MethodName)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_java_lang_reflect_GenericArrayType,c_org_junit_vintage_engine_discovery_DefensiveJUnit4Builder)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_java_util_TreeSet,c_org_junit_vintage_engine_descriptor_VintageTestDescriptor)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_java_util_stream_Collectors_toSet,c_org_junit_vintage_engine_discovery_FilterableIgnoringRunnerDecorator)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_Standard,c_T)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 11,
+        "edb_candidate_count": 15,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_ThreadMode,c_org_junit_platform_engine_discovery_Range)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_Timeout_DEFAULT_BEFORE_EACH_METHOD_TIMEOUT_PROPERTY_NAME,c_org_opentest4j_reporting_schema_Namespace)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_condition_DisabledOnOsCondition,c_org_junit_jupiter_params_provider_Arguments)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 15,
+        "edb_candidate_count": 23,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_condition_EnabledOnJreCondition_DISABLED_ON_CURRENT_JRE,c_javax_xml_stream_XMLStreamWriter)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_api_extension_TestInstancePostProcessor,c_org_junit_jupiter_engine_extension_SeparateThreadTimeoutInvocation)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_jupiter_jmh_AssertionBenchmarks,c_org_opentest4j_reporting_events_core_CoreFactory_sources)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_commons_util_AnnotationUtils_findAnnotation,c_org_junit_platform_commons_function_Success)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_commons_util_FunctionUtils,c_org_junit_Assert_fail)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_commons_util_UnrecoverableExceptions,c_org_junit_jupiter_migrationsupport_rules_adapter_GenericBeforeAndAfterAdvice)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_options_CommandFacade,c_org_junit_jupiter_api_condition_EnabledOnJreCondition)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_options_CommandResult_SUCCESS,c_ConcurrentHashMap_Class_extends_Annotation_Boolean)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_options_DiscoverTestsCommand,c_org_junit_jupiter_api_BeforeEach)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_options_FilterOptions,c_org_junit_jupiter_params_provider_CsvFileArgumentsProvider)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 13,
+        "edb_candidate_count": 20,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_options_TestConsoleOutputOptions_DEFAULT_DETAILS,c_TestTemplateInvocationContextProvider_class)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_console_tasks_TestFeedPrintingListener,c_java_util_function_BiFunction)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_discovery_DiscoverySelectors_selectPackage,c_java_math_BigDecimal)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_discovery_ExcludeClassNameFilter,c_org_junit_platform_console_options_ClasspathResource)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 4,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_discovery_UniqueIdSelector,c_org_junit_platform_commons_support_AnnotationSupport_findAnnotation)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_support_discovery_InitializationContext,c_ApiReport)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 6,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_support_hierarchical_EngineExecutionContext,c_java_util_concurrent_Callable)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_LauncherConfig,c_org_opentest4j_reporting_events_java_JavaFactory_fileEncoding)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_LauncherDiscoveryRequestBuilder,c_org_junit_vintage_engine_execution_VintageDescriptors)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 17,
+        "edb_candidate_count": 22,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_LauncherFactory,c_java_io_PrintWriter)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 31,
+        "edb_candidate_count": 96,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_core_ParameterProvider,c_org_junit_vintage_engine_samples_junit4_JUnit4ParameterizedTestCase)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 11,
+        "edb_candidate_count": 12,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_tagexpression_ParseStatus_missingRhsOperand,c_Optional)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_launcher_tagexpression_ParseStatus_problemParsing,c_org_junit_jupiter_api_Timeout_ThreadMode_SEPARATE_THREAD)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_runner_manipulation_Filter,c_org_junit_platform_fakes_TestEngineStub)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_vintage_engine_samples_junit4_AbstractJUnit4TestCase,c_org_junit_platform_commons_util_RuntimeUtils)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_vintage_engine_samples_junit4_JUnit4SuiteWithIgnoredJUnit4TestCase,c_org_opentest4j_reporting_events_core_CoreFactory_userName)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_vintage_engine_samples_junit4_ParameterizedTimingTestCase,c_org_junit_jupiter_engine_discovery_DefaultClassDescriptor)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 12,
+        "edb_candidate_count": 15,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_junit_vintage_engine_support_String,c_org_junit_platform_launcher_LauncherDiscoveryRequest)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    }
+  ],
+  "proof_samples": [
+    {
+      "query": "relation(c_org_junit_platform_engine_TestEngine,c_PackageUtils)",
+      "proof": {
+        "binding": {
+          "A_R11": "c_org_junit_platform_engine_TestEngine",
+          "B_R11": "c_PackageUtils",
+          "V2_R11": "c_PackageUtils_getModuleOrImplementationVersion_getClass_orElse",
+          "V1_R11": "c_org_junit_platform_engine_TestEngine_getVersion"
+        },
+        "score": 1.0,
+        "trace": {
+          "kind": "derived_rule",
+          "goal": "relation(c_org_junit_platform_engine_TestEngine,c_PackageUtils)",
+          "rule": "relation(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2) [0.944].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/commons_lang/class_interaction/s0/graphrag/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_PackageUtils,c_PackageUtils_getModuleOrImplementationVersion_getClass_orElse)",
+              "fact": "containsMethod(c_PackageUtils,c_PackageUtils_getModuleOrImplementationVersion_getClass_orElse)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "callsMethod(c_org_junit_platform_engine_TestEngine_getVersion,c_PackageUtils_getModuleOrImplementationVersion_getClass_orElse)",
+              "fact": "callsMethod(c_org_junit_platform_engine_TestEngine_getVersion,c_PackageUtils_getModuleOrImplementationVersion_getClass_orElse)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_junit_platform_engine_TestEngine,c_org_junit_platform_engine_TestEngine_getVersion)",
+              "fact": "containsMethod(c_org_junit_platform_engine_TestEngine,c_org_junit_platform_engine_TestEngine_getVersion)",
+              "score": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "query": "relation(c_org_junit_platform_engine_discovery_UniqueIdSelector,c_org_junit_platform_engine_UniqueId)",
+      "proof": {
+        "binding": {
+          "A_R12": "c_org_junit_platform_engine_discovery_UniqueIdSelector",
+          "B_R12": "c_org_junit_platform_engine_UniqueId",
+          "V1_R12": "c_org_junit_platform_engine_discovery_UniqueIdSelector_hashCode",
+          "V2_R12": "c_org_junit_platform_engine_UniqueId_hashCode"
+        },
+        "score": 1.0,
+        "trace": {
+          "kind": "derived_rule",
+          "goal": "relation(c_org_junit_platform_engine_discovery_UniqueIdSelector,c_org_junit_platform_engine_UniqueId)",
+          "rule": "relation(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2) [0.944].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/commons_lang/class_interaction/s0/graphrag/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_junit_platform_engine_discovery_UniqueIdSelector,c_org_junit_platform_engine_discovery_UniqueIdSelector_hashCode)",
+              "fact": "containsMethod(c_org_junit_platform_engine_discovery_UniqueIdSelector,c_org_junit_platform_engine_discovery_UniqueIdSelector_hashCode)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "callsMethod(c_org_junit_platform_engine_discovery_UniqueIdSelector_hashCode,c_org_junit_platform_engine_UniqueId_hashCode)",
+              "fact": "callsMethod(c_org_junit_platform_engine_discovery_UniqueIdSelector_hashCode,c_org_junit_platform_engine_UniqueId_hashCode)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "containsMethod(c_org_junit_platform_engine_UniqueId,c_org_junit_platform_engine_UniqueId_hashCode)",
+              "fact": "containsMethod(c_org_junit_platform_engine_UniqueId,c_org_junit_platform_engine_UniqueId_hashCode)",
+              "score": 1.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

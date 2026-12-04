@@ -1,0 +1,17 @@
+{
+  "source": "typed_heuristic",
+  "status": "admitted",
+  "train_metrics": {
+    "tp": 3,
+    "fp": 0,
+    "tn": 95,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),notExempt(V1),moduleMember(A,Branch1),restrictedModule(Branch1),moduleMember(B,Branch2),internalModule(Branch2) [0.930].",
+  "library_sha256": "7ad3f3e2813c1db22bbfbe6a1832e9b8fc2c02915356a18c84faac6bcc525d18",
+  "seconds": 43.60852052900009
+}

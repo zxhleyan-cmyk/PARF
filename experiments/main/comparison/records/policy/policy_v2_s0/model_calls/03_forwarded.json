@@ -1,0 +1,80 @@
+{
+  "model": "qwen3-8b-local",
+  "messages": [
+    {
+      "role": "system",
+      "content": "/no_think\nYou are the Planner Agent in a multi-agent system for software-engineering rule learning. Return exactly one valid JSON object. No markdown. No prose outside JSON. Do not include <think> tags. The first character of the assistant message must be `{`."
+    },
+    {
+      "role": "user",
+      "content": "/no_think\nReturn one compact JSON action object. Use exactly output_keys; unused keys must be empty arrays. Do not repeat input keys such as target_types, feedback, available_predicates, schema, or task_evidence. neutral_format_examples teach JSON syntax only: their relation_1/relation_2 placeholders are not available predicates and must never be copied. Emit 3 to 5 structurally diverse path_queries when task_evidence.candidate_path_signatures is non-empty. Emit 0 path_queries only when direct_pair_constraint_support shows that constraints alone separate positives from negatives. Each non-empty path query must be a short array of [\"availableName\",\"fwd|rev\"] steps from target A to target B. For predicate p(T0,T1), fwd means T0 -> T1 and rev means T1 -> T0. Every query must start at target_types[0], type-check between adjacent steps, and end at target_types[1]. When task_evidence contains witness signatures, prefer candidate_path_signatures with high support_margin, high positive_support, and low negative_support. Cover distinct candidate_path_signatures when available instead of repeating one predicate family. Do not output near-duplicate prefixes; each path_query should differ by at least one structural predicate or direction. If feedback is not none, do not repeat a weak failing path when repair_hints.preferred_replacement_signatures is available. Never output a prefix of a witness signature: copy the complete steps needed to end at target_types[1]. Repeat a relation only when observed evidence or schema.path_hints supports a chain. preferred_constraint_predicates may select unary conditions and binary relations for branches. The tool adds conditions to bound variables or follows a selected binary relation to a fresh variable and checks a selected unary condition there. Both relation directions are supported, with at most two one-hop branches within task.max_body and task.max_vars; candidates are checked on training examples. Unary predicates are conditions, not fwd/rev path steps. Use schema.expected_present predicates when available. No rules, rationale, or retrieval parameters.\n{\"target_types\": [\"class\", \"class\"], \"feedback\": \"too_general\", \"available_predicates\": [\"apiClass/1:class\", \"publicClass/1:class\", \"internalUtilityClass/1:class\", \"edgeFrom/2:edge/class\", \"edgeTo/2:edge/class\", \"notExempt/1:edge\"], \"schema\": {\"semantic_intent\": null, \"expected_present\": [], \"fallback_candidates\": [], \"expressibility\": \"unknown\", \"path_hints\": []}, \"task_evidence\": {\"observer_kind\": \"label_conditioned_witness_sketch\", \"target_name_conditioned\": false, \"compiles_or_scores_rules\": false, \"deterministic_order\": true, \"positive_example_count\": 6, \"negative_example_count\": 4, \"positive_witness_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"example_support\": 6, \"path_count\": 8}], \"negative_witness_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"example_support\": 3, \"path_count\": 24}, {\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeFrom\", \"fwd\"]], \"example_support\": 1, \"path_count\": 24}], \"candidate_path_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"positive_support\": 6, \"negative_support\": 3, \"support_margin\": 3, \"path_length\": 2}], \"positive_direct_pair_constraint_support\": [], \"negative_direct_pair_constraint_support\": [], \"observer_limits\": {\"max_depth\": 3, \"max_paths_per_example\": 24, \"max_edges_per_node\": 80, \"excluded_constraint_predicates\": []}}, \"repair_hints\": {\"target_type_chain\": {\"start\": \"class\", \"end\": \"class\", \"instruction\": \"each path_query must end at this type; do not emit only a prefix\"}, \"avoid_required_predicates_when_repairing\": [], \"preferred_replacement_signatures\": [{\"steps\": [[\"edgeFrom\", \"rev\"], [\"edgeTo\", \"fwd\"]], \"positive_support\": 6, \"negative_support\": 3, \"uses_only_failed_body_predicates\": false}]}, \"neutral_format_examples\": [{\"note\": \"syntax only: one abstract forward edge\", \"output\": {\"path_queries\": [[[\"relation_1\", \"fwd\"]]]}}, {\"note\": \"syntax only: two abstract edges with a reverse traversal\", \"output\": {\"path_queries\": [[[\"relation_1\", \"fwd\"], [\"relation_2\", \"rev\"]]], \"required_predicates\": [\"relation_1\"]}}], \"output_keys\": [\"path_queries\", \"required_predicates\", \"avoid_predicates\", \"preferred_constraint_predicates\", \"strategy_presets\"]}"
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 1536,
+  "stream": false,
+  "grammar": "\nroot   ::= object\nvalue  ::= object | array | string | number | \"true\" | \"false\" | \"null\"\nobject ::= \"{\" ws (string ws \":\" ws value (\",\" ws string ws \":\" ws value)*)? \"}\" ws\narray  ::= \"[\" ws (value (\",\" ws value)*)? \"]\" ws\nstring ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* \"\\\"\"\nnumber ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ([eE] [-+]? [0-9]+)?\nws     ::= [ \\t\\n\\r]*\n",
+  "grammar_string": "\nroot   ::= object\nvalue  ::= object | array | string | number | \"true\" | \"false\" | \"null\"\nobject ::= \"{\" ws (string ws \":\" ws value (\",\" ws string ws \":\" ws value)*)? \"}\" ws\narray  ::= \"[\" ws (value (\",\" ws value)*)? \"]\" ws\nstring ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F]))* \"\\\"\"\nnumber ::= \"-\"? (\"0\" | [1-9] [0-9]*) (\".\" [0-9]+)? ([eE] [-+]? [0-9]+)?\nws     ::= [ \\t\\n\\r]*\n",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "ashrl_compact_agent_action",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path_queries",
+          "required_predicates",
+          "avoid_predicates",
+          "preferred_constraint_predicates",
+          "strategy_presets"
+        ],
+        "properties": {
+          "path_queries": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required_predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "avoid_predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "preferred_constraint_predicates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strategy_presets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

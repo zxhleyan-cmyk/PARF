@@ -1,0 +1,1506 @@
+{
+  "source": "agent",
+  "initial_candidate_rules": [],
+  "mocked": false,
+  "rounds": [
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-9ae709422c0f1c06",
+        "object": "chat.completion",
+        "created": 1796266083,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"Proposed paths check endpoint types and type checks for 'packageCallDependency' target. The first path checks for 'containsClass' and 'extendsClass' predicates, while the second path checks for 'importsClass' and 'inheritsClass' predicates.\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_c\", \"dir\": \"+\", \"next_var\": \"n3\"},\n        {\"pred\": \"rel_d\", \"dir\": \"-\", \"next_var\": \"n4\"},\n        {\"pred\": \"rel_e\", \"dir\": \"+\", \"next_var\": \"n5\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_f\", \"vars\": [\"n0\", \"n2\"] \n        , \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_g\", \"dir\": \"+\", \"next_var\": \"n6\"},\n        {\"pred\": \"rel_h\", \"dir\": \"-\", \"next_var\": \"n7\"},\n        {\"pred\": \"rel_i\", \"dir\": \"+\", \"next_var\": \"n8\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_j\", \"vars\": [\"n0\", \"n2\"] \n        , \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_k\", \"dir\": \"+\", \"next_var\": \"n9\"},\n        {\"pred\": \"rel_l\", \"dir\": \"-\", \"next_var\": \"n10\"},\n        {\"pred\": \"rel_m\", \"dir\": \"+\", \"next_var\": \"n11\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_n\", \"vars\": [\"n0\", \"n2\"] \n        , \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_o\", \"dir\": \"+\", \"next_var\": \"n12\"},\n        {\"pred\": \"rel_p\", \"dir\": \"-\", \"next_var\": \"n13\"},\n        {\"pred\": \"rel_q\", \"dir\": \"+\", \"next_var\": \"n14\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_r\", \"vars\": [\"n0\", \"n2\"] \n        , \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_s\", \"dir\": \"+\", \"next_var\": \"n15\"},\n        {\"pred\": \"rel_t\", \"dir\": \"-\", \"next_var\": \"n16\"},\n        {\"pred\": \"rel_u\", \"dir\": \"+\", \"next_var\": \"n17\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_v\", \"vars\": [\"n0\", \"n2\"] \n        , \"dir\": \"+\"}\n      ]\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 1546,
+          "total_tokens": 2498,
+          "completion_tokens": 952,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 11.363895739981672
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_f\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n3\", \"pred\": \"rel_c\"}, {\"dir\": \"-\", \"next_var\": \"n4\", \"pred\": \"rel_d\"}, {\"dir\": \"+\", \"next_var\": \"n5\", \"pred\": \"rel_e\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_j\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n6\", \"pred\": \"rel_g\"}, {\"dir\": \"-\", \"next_var\": \"n7\", \"pred\": \"rel_h\"}, {\"dir\": \"+\", \"next_var\": \"n8\", \"pred\": \"rel_i\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_n\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n9\", \"pred\": \"rel_k\"}, {\"dir\": \"-\", \"next_var\": \"n10\", \"pred\": \"rel_l\"}, {\"dir\": \"+\", \"next_var\": \"n11\", \"pred\": \"rel_m\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_r\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n12\", \"pred\": \"rel_o\"}, {\"dir\": \"-\", \"next_var\": \"n13\", \"pred\": \"rel_p\"}, {\"dir\": \"+\", \"next_var\": \"n14\", \"pred\": \"rel_q\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_v\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n15\", \"pred\": \"rel_s\"}, {\"dir\": \"-\", \"next_var\": \"n16\", \"pred\": \"rel_t\"}, {\"dir\": \"+\", \"next_var\": \"n17\", \"pred\": \"rel_u\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-9e5c5e4f72fede9e",
+        "object": "chat.completion",
+        "created": 1796266094,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"Endpoint types: package, package. Type checks: rel_a, rel_b, rel_c, rel_d, rel_e, rel_a, rel_b, rel_g, rel_h, rel_i, rel_a, rel_b, rel_k, rel_l, rel_m, rel_a, rel_b, rel_o, rel_p, rel_q, rel_a, rel_b, rel_s, rel_t, rel_u. \",\n  \"programs\": [\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_c\", \"dir\": \"+\", \"next_var\": \"n3\"},\n        {\"pred\": \"rel_d\", \"dir\": \"-\", \"next_var\": \"n4\"},\n        {\"pred\": \"rel_e\", \"dir\": \"+\", \"next_var\": \"n5\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_f\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_g\", \"dir\": \"+\", \"next_var\": \"n6\"},\n        {\"pred\": \"rel_h\", \"dir\": \"-\", \"next_var\": \"n7\"},\n        {\"pred\": \"rel_i\", \"dir\": \"+\", \"next_var\": \"n8\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_j\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_k\", \"dir\": \"+\", \"next_var\": \"n9\"},\n        {\"pred\": \"rel_l\", \"dir\": \"-\", \"next_var\": \"n10\"},\n        {\"pred\": \"rel_m\", \"dir\": \"+\", \"next_var\": \"n11\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_n\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_o\", \"dir\": \"+\", \"next_var\": \"n12\"},\n        {\"pred\": \"rel_p\", \"dir\": \"-\", \"next_var\": \"n13\"},\n        {\"pred\": \"rel_q\", \"dir\": \"+\", \"next_var\": \"n14\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_r\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_s\", \"dir\": \"+\", \"next_var\": \"n15\"},\n        {\"pred\": \"rel_t\", \"dir\": \"-\", \"next_var\": \"n16\"},\n        {\"pred\": \"rel_u\", \"dir\": \"+\", \"next_var\": \"n17\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_v\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 2471,
+          "total_tokens": 3443,
+          "completion_tokens": 972,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 10.68908125499729
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_f\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n3\", \"pred\": \"rel_c\"}, {\"dir\": \"-\", \"next_var\": \"n4\", \"pred\": \"rel_d\"}, {\"dir\": \"+\", \"next_var\": \"n5\", \"pred\": \"rel_e\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_j\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n6\", \"pred\": \"rel_g\"}, {\"dir\": \"-\", \"next_var\": \"n7\", \"pred\": \"rel_h\"}, {\"dir\": \"+\", \"next_var\": \"n8\", \"pred\": \"rel_i\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_n\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n9\", \"pred\": \"rel_k\"}, {\"dir\": \"-\", \"next_var\": \"n10\", \"pred\": \"rel_l\"}, {\"dir\": \"+\", \"next_var\": \"n11\", \"pred\": \"rel_m\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_r\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n12\", \"pred\": \"rel_o\"}, {\"dir\": \"-\", \"next_var\": \"n13\", \"pred\": \"rel_p\"}, {\"dir\": \"+\", \"next_var\": \"n14\", \"pred\": \"rel_q\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [{\"dir\": \"+\", \"kind\": \"chord\", \"pred\": \"rel_v\", \"vars\": [\"n0\", \"n2\"]}], \"head_vars\": [\"n0\", \"n1\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"rel_a\"}, {\"dir\": \"-\", \"next_var\": \"n2\", \"pred\": \"rel_b\"}, {\"dir\": \"+\", \"next_var\": \"n15\", \"pred\": \"rel_s\"}, {\"dir\": \"-\", \"next_var\": \"n16\", \"pred\": \"rel_t\"}, {\"dir\": \"+\", \"next_var\": \"n17\", \"pred\": \"rel_u\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-bbd03dc9f46053b5",
+        "object": "chat.completion",
+        "created": 1796266105,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"Endpoint types: package, package. Type checks: rel_a, rel_b, rel_c, rel_d, rel_e, rel_a, rel_b, rel_g, rel_h, rel_i, rel_a, rel_b, rel_k, rel_l, rel_m, rel_a, rel_b, rel_o, rel_p, rel_q, rel_a, rel_b, rel_s, rel_t, rel_u. \",\n  \"programs\": [\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_c\", \"dir\": \"+\", \"next_var\": \"n3\"},\n        {\"pred\": \"rel_d\", \"dir\": \"-\", \"next_var\": \"n4\"},\n        {\"pred\": \"rel_e\", \"dir\": \"+\", \"next_var\": \"n5\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_f\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_g\", \"dir\": \"+\", \"next_var\": \"n6\"},\n        {\"pred\": \"rel_h\", \"dir\": \"-\", \"next_var\": \"n7\"},\n        {\"pred\": \"rel_i\", \"dir\": \"+\", \"next_var\": \"n8\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_j\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_k\", \"dir\": \"+\", \"next_var\": \"n9\"},\n        {\"pred\": \"rel_l\", \"dir\": \"-\", \"next_var\": \"n10\"},\n        {\"pred\": \"rel_m\", \"dir\": \"+\", \"next_var\": \"n11\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_n\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_o\", \"dir\": \"+\", \"next_var\": \"n12\"},\n        {\"pred\": \"rel_p\", \"dir\": \"-\", \"next_var\": \"n13\"},\n        {\"pred\": \"rel_q\", \"dir\": \"+\", \"next_var\": \"n14\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_r\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    },\n    {\n      \"head_vars\": [\"n0\", \"n1\"],\n      \"start_var\": \"n0\",\n      \"steps\": [\n        {\"pred\": \"rel_a\", \"dir\": \"+\", \"next_var\": \"n1\"},\n        {\"pred\": \"rel_b\", \"dir\": \"-\", \"next_var\": \"n2\"},\n        {\"pred\": \"rel_s\", \"dir\": \"+\", \"next_var\": \"n15\"},\n        {\"pred\": \"rel_t\", \"dir\": \"-\", \"next_var\": \"n16\"},\n        {\"pred\": \"rel_u\", \"dir\": \"+\", \"next_var\": \"n17\"}\n      ],\n      \"guards\": [\n        {\"kind\": \"chord\", \"pred\": \"rel_v\", \"vars\": [\"n0\", \"n2\"], \"dir\": \"+\"}\n      ]\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-nohash",
+        "usage": {
+          "prompt_tokens": 2471,
+          "total_tokens": 3443,
+          "completion_tokens": 972,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 11.092806811997434
+    }
+  ],
+  "timing": {
+    "load_s": 79.84127398999408,
+    "index_s": 4.280796232982539,
+    "first_admitted_s": null,
+    "graph_build_s": 0.0,
+    "retrieval_s": 0.0,
+    "candidate_generation_s": 0.0,
+    "scoring_s": 0.0,
+    "search_s": 33.1480674049817,
+    "hit_search_budget": false
+  },
+  "trace": [
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_c",
+            "dir": "+",
+            "next_var": "n3"
+          },
+          {
+            "pred": "rel_d",
+            "dir": "-",
+            "next_var": "n4"
+          },
+          {
+            "pred": "rel_e",
+            "dir": "+",
+            "next_var": "n5"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_f",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_g",
+            "dir": "+",
+            "next_var": "n6"
+          },
+          {
+            "pred": "rel_h",
+            "dir": "-",
+            "next_var": "n7"
+          },
+          {
+            "pred": "rel_i",
+            "dir": "+",
+            "next_var": "n8"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_j",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_k",
+            "dir": "+",
+            "next_var": "n9"
+          },
+          {
+            "pred": "rel_l",
+            "dir": "-",
+            "next_var": "n10"
+          },
+          {
+            "pred": "rel_m",
+            "dir": "+",
+            "next_var": "n11"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_n",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_o",
+            "dir": "+",
+            "next_var": "n12"
+          },
+          {
+            "pred": "rel_p",
+            "dir": "-",
+            "next_var": "n13"
+          },
+          {
+            "pred": "rel_q",
+            "dir": "+",
+            "next_var": "n14"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_r",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_s",
+            "dir": "+",
+            "next_var": "n15"
+          },
+          {
+            "pred": "rel_t",
+            "dir": "-",
+            "next_var": "n16"
+          },
+          {
+            "pred": "rel_u",
+            "dir": "+",
+            "next_var": "n17"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_v",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_c",
+            "dir": "+",
+            "next_var": "n3"
+          },
+          {
+            "pred": "rel_d",
+            "dir": "-",
+            "next_var": "n4"
+          },
+          {
+            "pred": "rel_e",
+            "dir": "+",
+            "next_var": "n5"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_f",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_g",
+            "dir": "+",
+            "next_var": "n6"
+          },
+          {
+            "pred": "rel_h",
+            "dir": "-",
+            "next_var": "n7"
+          },
+          {
+            "pred": "rel_i",
+            "dir": "+",
+            "next_var": "n8"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_j",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_k",
+            "dir": "+",
+            "next_var": "n9"
+          },
+          {
+            "pred": "rel_l",
+            "dir": "-",
+            "next_var": "n10"
+          },
+          {
+            "pred": "rel_m",
+            "dir": "+",
+            "next_var": "n11"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_n",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_o",
+            "dir": "+",
+            "next_var": "n12"
+          },
+          {
+            "pred": "rel_p",
+            "dir": "-",
+            "next_var": "n13"
+          },
+          {
+            "pred": "rel_q",
+            "dir": "+",
+            "next_var": "n14"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_r",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_s",
+            "dir": "+",
+            "next_var": "n15"
+          },
+          {
+            "pred": "rel_t",
+            "dir": "-",
+            "next_var": "n16"
+          },
+          {
+            "pred": "rel_u",
+            "dir": "+",
+            "next_var": "n17"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_v",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_c",
+            "dir": "+",
+            "next_var": "n3"
+          },
+          {
+            "pred": "rel_d",
+            "dir": "-",
+            "next_var": "n4"
+          },
+          {
+            "pred": "rel_e",
+            "dir": "+",
+            "next_var": "n5"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_f",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_g",
+            "dir": "+",
+            "next_var": "n6"
+          },
+          {
+            "pred": "rel_h",
+            "dir": "-",
+            "next_var": "n7"
+          },
+          {
+            "pred": "rel_i",
+            "dir": "+",
+            "next_var": "n8"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_j",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_k",
+            "dir": "+",
+            "next_var": "n9"
+          },
+          {
+            "pred": "rel_l",
+            "dir": "-",
+            "next_var": "n10"
+          },
+          {
+            "pred": "rel_m",
+            "dir": "+",
+            "next_var": "n11"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_n",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_o",
+            "dir": "+",
+            "next_var": "n12"
+          },
+          {
+            "pred": "rel_p",
+            "dir": "-",
+            "next_var": "n13"
+          },
+          {
+            "pred": "rel_q",
+            "dir": "+",
+            "next_var": "n14"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_r",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n1"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "rel_a",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "rel_b",
+            "dir": "-",
+            "next_var": "n2"
+          },
+          {
+            "pred": "rel_s",
+            "dir": "+",
+            "next_var": "n15"
+          },
+          {
+            "pred": "rel_t",
+            "dir": "-",
+            "next_var": "n16"
+          },
+          {
+            "pred": "rel_u",
+            "dir": "+",
+            "next_var": "n17"
+          }
+        ],
+        "guards": [
+          {
+            "kind": "chord",
+            "pred": "rel_v",
+            "vars": [
+              "n0",
+              "n2"
+            ],
+            "dir": "+"
+          }
+        ]
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    }
+  ],
+  "rule": null
+}

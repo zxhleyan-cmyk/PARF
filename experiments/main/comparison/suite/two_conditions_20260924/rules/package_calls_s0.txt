@@ -1,0 +1,8 @@
+Target definition (given-rule condition, not a learned result):
+
+learnedRelation(X,Y) :- inPackage(C,X), owns(C,M), calls(M,N), owns(D,N), inPackage(D,Y).
+
+X and Y are packages; C and D are classes; M and N are methods. All five facts
+must hold with consistent bindings. Calls inside the same package are allowed.
+Return SUPPORTED when such a witness exists, otherwise INCONCLUSIVE. Cite the
+witness facts. Imports or general dependencies alone do not establish this rule.

@@ -1,0 +1,1131 @@
+{
+  "source": "agent",
+  "initial_candidate_rules": [],
+  "mocked": false,
+  "rounds": [
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageInheritanceCall\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_framework\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_core_convert_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_aot\", \"org_springframework_context_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging_support\", \"org_springframework_asm\"], \"positive\": false}, {\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_interceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_quartz\", \"org_springframework_beans_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_buffer\", \"org_springframework_jms\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_format\", \"org_springframework_core_convert_converter\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_concurrent\", \"org_springframework_util\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_method\", \"org_springframework_core_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_transaction_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_socket_server_support\", \"org_springframework_http_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_ui\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_function\", \"org_springframework_http\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_jmx\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_simple\", \"org_springframework_beans\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_aot\", \"org_springframework_beans_factory_aot\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_predicate\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_web_reactive_result_method\"], \"positive\": true}, {\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_framework_autoproxy\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_scope\", \"org_springframework_aop\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_orm\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_support\", \"org_springframework_messaging_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_config\", \"org_springframework_beans_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_validation_beanvalidation\", \"org_springframework_validation_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_xml\", \"org_springframework_beans_factory\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_xml\", \"org_springframework_util_xml\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_util_pattern\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_format_number_money\", \"org_springframework_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_parsing\", \"org_springframework_beans\"], \"positive\": false}, {\"pair\": [\"org_springframework_ejb_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa_vendor\", \"org_springframework_orm_jpa\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_framework_autoproxy\", \"org_springframework_aop_framework\"], \"positive\": true}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_jmx_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_cache_concurrent\", \"org_springframework_cache_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation\", \"org_springframework_web_method_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_server\", \"org_springframework_cglib_core_internal\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_annotation\", \"org_springframework_context_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_orm_jpa\"], \"positive\": true}, {\"pair\": [\"org_springframework_validation\", \"org_springframework_context_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation\", \"org_springframework_core_io\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor\", \"org_springframework_messaging_rsocket_annotation_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_adapter_jetty\", \"org_springframework_web_socket_adapter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_result_method\", \"org_springframework_context_i18n\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_method_support\", \"org_springframework_web_method\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_transform_impl\", \"org_springframework_cglib_transform\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_filter\", \"org_springframework_web_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_support\", \"org_springframework_scheduling\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server\", \"org_springframework_cglib_core_internal\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_config_annotation\", \"org_springframework_messaging_simp_config\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_support_xml\", \"org_springframework_dao\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_support\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_datasource_init\", \"org_springframework_dao\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server_adapter\", \"org_springframework_core_log\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_annotation\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_handler\", \"org_springframework_web_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket\", \"org_springframework_http\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_framework\", \"org_springframework_beans_factory\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_caffeine\", \"org_springframework_cache_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_transaction_annotation\", \"org_springframework_context_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_jdbc_datasource\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_accept\", \"org_springframework_web_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_scripting\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler\", \"org_springframework_core_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_aop_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client\", \"org_springframework_http_client_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_support\", \"org_springframework_web_filter\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_converter\", \"org_springframework_core_convert\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind\", \"org_springframework_validation\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_config_annotation\", \"org_springframework_web_servlet_view\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result\", \"org_springframework_web_bind_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_messaging\", \"org_springframework_messaging_simp_stomp\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_server_support\", \"org_springframework_web_reactive_handler\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_resource\", \"org_springframework_http_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_resource\", \"org_springframework_web_filter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_resource\", \"org_springframework_web_servlet_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_transaction_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_client\", \"org_springframework_core_io_buffer\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_multipart\", \"org_springframework_core_io_buffer\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_stomp\", \"org_springframework_messaging_simp_broker\"], \"positive\": true}, {\"pair\": [\"org_springframework_jdbc_support\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_http_server_reactive\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_document\", \"org_springframework_web_servlet_view\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_view_freemarker\", \"org_springframework_ui_freemarker\"], \"positive\": true}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-a57e8270df46e2c8",
+        "object": "chat.completion",
+        "created": 1796262442,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"Target is a package-to-package call. Paths must start and end with package types, using is_attribute for matching. Varied paths to cover different inheritance and implementation relationships.\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-7e547a2b",
+        "usage": {
+          "prompt_tokens": 3082,
+          "total_tokens": 3528,
+          "completion_tokens": 446,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 8.809548816003371
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageInheritanceCall\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_framework\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_core_convert_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_aot\", \"org_springframework_context_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging_support\", \"org_springframework_asm\"], \"positive\": false}, {\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_interceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_quartz\", \"org_springframework_beans_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_buffer\", \"org_springframework_jms\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_format\", \"org_springframework_core_convert_converter\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_concurrent\", \"org_springframework_util\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_method\", \"org_springframework_core_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_transaction_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_socket_server_support\", \"org_springframework_http_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_ui\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_function\", \"org_springframework_http\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_jmx\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_simple\", \"org_springframework_beans\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_aot\", \"org_springframework_beans_factory_aot\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_predicate\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_web_reactive_result_method\"], \"positive\": true}, {\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_framework_autoproxy\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_scope\", \"org_springframework_aop\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_orm\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_support\", \"org_springframework_messaging_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_config\", \"org_springframework_beans_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_validation_beanvalidation\", \"org_springframework_validation_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_xml\", \"org_springframework_beans_factory\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_xml\", \"org_springframework_util_xml\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_util_pattern\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_format_number_money\", \"org_springframework_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_parsing\", \"org_springframework_beans\"], \"positive\": false}, {\"pair\": [\"org_springframework_ejb_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa_vendor\", \"org_springframework_orm_jpa\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_framework_autoproxy\", \"org_springframework_aop_framework\"], \"positive\": true}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_jmx_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_cache_concurrent\", \"org_springframework_cache_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation\", \"org_springframework_web_method_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_server\", \"org_springframework_cglib_core_internal\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_annotation\", \"org_springframework_context_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_orm_jpa\"], \"positive\": true}, {\"pair\": [\"org_springframework_validation\", \"org_springframework_context_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation\", \"org_springframework_core_io\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor\", \"org_springframework_messaging_rsocket_annotation_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_adapter_jetty\", \"org_springframework_web_socket_adapter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_result_method\", \"org_springframework_context_i18n\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_method_support\", \"org_springframework_web_method\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_transform_impl\", \"org_springframework_cglib_transform\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_filter\", \"org_springframework_web_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_support\", \"org_springframework_scheduling\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server\", \"org_springframework_cglib_core_internal\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_config_annotation\", \"org_springframework_messaging_simp_config\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_support_xml\", \"org_springframework_dao\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_support\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_datasource_init\", \"org_springframework_dao\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server_adapter\", \"org_springframework_core_log\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_annotation\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_handler\", \"org_springframework_web_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket\", \"org_springframework_http\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_framework\", \"org_springframework_beans_factory\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_caffeine\", \"org_springframework_cache_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_transaction_annotation\", \"org_springframework_context_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_jdbc_datasource\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_accept\", \"org_springframework_web_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_scripting\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler\", \"org_springframework_core_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_aop_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client\", \"org_springframework_http_client_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_support\", \"org_springframework_web_filter\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_converter\", \"org_springframework_core_convert\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind\", \"org_springframework_validation\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_config_annotation\", \"org_springframework_web_servlet_view\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result\", \"org_springframework_web_bind_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_messaging\", \"org_springframework_messaging_simp_stomp\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_server_support\", \"org_springframework_web_reactive_handler\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_resource\", \"org_springframework_http_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_resource\", \"org_springframework_web_filter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_resource\", \"org_springframework_web_servlet_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_transaction_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_client\", \"org_springframework_core_io_buffer\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_multipart\", \"org_springframework_core_io_buffer\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_stomp\", \"org_springframework_messaging_simp_broker\"], \"positive\": true}, {\"pair\": [\"org_springframework_jdbc_support\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_http_server_reactive\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_document\", \"org_springframework_web_servlet_view\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_view_freemarker\", \"org_springframework_ui_freemarker\"], \"positive\": true}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-ab2451b086974284",
+        "object": "chat.completion",
+        "created": 1796262450,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"Target is a binary predicate with types [package, package]. Paths must start and end with package types, using is_attribute for matching. Unary guards are not used.\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-7e547a2b",
+        "usage": {
+          "prompt_tokens": 3562,
+          "total_tokens": 4007,
+          "completion_tokens": 445,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 7.874441321007907
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 1536,
+        "seed": 0,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"message\": \"steps[0]: expected typed 2-ary pred\"}, \"program\": {\"guards\": [], \"head_vars\": [\"p0\", \"p2\"], \"start_var\": \"p0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"p1\", \"pred\": \"is_attribute\"}, {\"dir\": \"-\", \"next_var\": \"p2\", \"pred\": \"is_attribute\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageInheritanceCall\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_framework\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_core_convert_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_aot\", \"org_springframework_context_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging_support\", \"org_springframework_asm\"], \"positive\": false}, {\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_interceptor\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_quartz\", \"org_springframework_beans_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_core_io_buffer\", \"org_springframework_jms\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_sockjs\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_format\", \"org_springframework_core_convert_converter\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_concurrent\", \"org_springframework_util\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_method\", \"org_springframework_core_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_transaction_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_socket_server_support\", \"org_springframework_http_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_ui\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_function\", \"org_springframework_http\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_jmx\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_simple\", \"org_springframework_beans\"], \"positive\": false}, {\"pair\": [\"org_springframework_context_aot\", \"org_springframework_beans_factory_aot\"], \"positive\": false}, {\"pair\": [\"org_springframework_aot_hint_predicate\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_web_reactive_result_method\"], \"positive\": true}, {\"pair\": [\"org_springframework_resilience_annotation\", \"org_springframework_aop_framework_autoproxy\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_scope\", \"org_springframework_aop\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_orm\"], \"positive\": false}, {\"pair\": [\"org_springframework_jms_support\", \"org_springframework_messaging_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_beans_factory_config\", \"org_springframework_beans_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_validation_beanvalidation\", \"org_springframework_validation_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_xml\", \"org_springframework_beans_factory\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_xml\", \"org_springframework_util_xml\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_util_pattern\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_format_number_money\", \"org_springframework_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_beans_factory_parsing\", \"org_springframework_beans\"], \"positive\": false}, {\"pair\": [\"org_springframework_ejb_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa_vendor\", \"org_springframework_orm_jpa\"], \"positive\": false}, {\"pair\": [\"org_springframework_aop_framework_autoproxy\", \"org_springframework_aop_framework\"], \"positive\": true}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_jmx_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_cache_concurrent\", \"org_springframework_cache_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation\", \"org_springframework_web_method_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_server\", \"org_springframework_cglib_core_internal\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_annotation\", \"org_springframework_context_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_orm_jpa\"], \"positive\": true}, {\"pair\": [\"org_springframework_validation\", \"org_springframework_context_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_mvc_method_annotation\", \"org_springframework_core_io\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_interceptor\", \"org_springframework_messaging_rsocket_annotation_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_adapter_jetty\", \"org_springframework_web_socket_adapter\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_result_method\", \"org_springframework_context_i18n\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_method_support\", \"org_springframework_web_method\"], \"positive\": true}, {\"pair\": [\"org_springframework_cglib_transform_impl\", \"org_springframework_cglib_transform\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_filter\", \"org_springframework_web_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_scheduling_support\", \"org_springframework_scheduling\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server\", \"org_springframework_cglib_core_internal\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_config_annotation\", \"org_springframework_messaging_simp_config\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_support_xml\", \"org_springframework_dao\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_hibernate\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_core_support\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_datasource_init\", \"org_springframework_dao\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_server_adapter\", \"org_springframework_core_log\"], \"positive\": false}, {\"pair\": [\"org_springframework_transaction_annotation\", \"org_springframework_util\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_handler\", \"org_springframework_web_context_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket\", \"org_springframework_http\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jdbc_config\", \"org_springframework_beans_factory_xml\"], \"positive\": true}, {\"pair\": [\"org_springframework_aop_framework\", \"org_springframework_beans_factory\"], \"positive\": false}, {\"pair\": [\"org_springframework_cache_caffeine\", \"org_springframework_cache_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_transaction_annotation\", \"org_springframework_context_annotation\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_jdbc_datasource\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_accept\", \"org_springframework_web_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_scripting\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_handler\", \"org_springframework_core_annotation\"], \"positive\": true}, {\"pair\": [\"org_springframework_messaging\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_jmx_export\", \"org_springframework_aop_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_client\", \"org_springframework_http_client_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_orm_jpa_support\", \"org_springframework_web_filter\"], \"positive\": true}, {\"pair\": [\"org_springframework_http_converter\", \"org_springframework_core_convert\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_bind\", \"org_springframework_validation\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_config_annotation\", \"org_springframework_web_servlet_view\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result\", \"org_springframework_web_bind_support\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_socket_messaging\", \"org_springframework_messaging_simp_stomp\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_server_support\", \"org_springframework_web_reactive_handler\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_resource\", \"org_springframework_http_server\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_resource\", \"org_springframework_web_filter\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_resource\", \"org_springframework_web_servlet_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_orm_jpa\", \"org_springframework_transaction_support\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_reactive_function_client\", \"org_springframework_core_io_buffer\"], \"positive\": false}, {\"pair\": [\"org_springframework_http_codec_multipart\", \"org_springframework_core_io_buffer\"], \"positive\": false}, {\"pair\": [\"org_springframework_messaging_simp_stomp\", \"org_springframework_messaging_simp_broker\"], \"positive\": true}, {\"pair\": [\"org_springframework_jdbc_support\", \"org_springframework_core\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_reactive_result_method_annotation\", \"org_springframework_http_server_reactive\"], \"positive\": false}, {\"pair\": [\"org_springframework_web_servlet_view_document\", \"org_springframework_web_servlet_view\"], \"positive\": true}, {\"pair\": [\"org_springframework_web_servlet_view_freemarker\", \"org_springframework_ui_freemarker\"], \"positive\": true}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-a99bbc467a9939fb",
+        "object": "chat.completion",
+        "created": 1796262458,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"rationale\": \"Target is a package-to-package relationship. Paths must start and end with package types, using is_attribute to match package names.\",\n  \"programs\": [\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    },\n    {\n      \"head_vars\": [\"p0\", \"p2\"],\n      \"start_var\": \"p0\",\n      \"steps\": [\n        {\"pred\": \"is_attribute\", \"dir\": \"+\", \"next_var\": \"p1\"},\n        {\"pred\": \"is_attribute\", \"dir\": \"-\", \"next_var\": \"p2\"}\n      ],\n      \"guards\": []\n    }\n  ]\n}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-7e547a2b",
+        "usage": {
+          "prompt_tokens": 3562,
+          "total_tokens": 3999,
+          "completion_tokens": 437,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 0,
+      "elapsed_s": 7.514840774005279
+    }
+  ],
+  "timing": {
+    "load_s": 77.89279479900142,
+    "index_s": 3.3338555459922645,
+    "first_admitted_s": null,
+    "graph_build_s": 0.0,
+    "retrieval_s": 0.0,
+    "candidate_generation_s": 0.0,
+    "scoring_s": 0.0,
+    "search_s": 24.201571315992624,
+    "hit_search_budget": false
+  },
+  "trace": [
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p2"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "is_attribute",
+            "dir": "+",
+            "next_var": "p1"
+          },
+          {
+            "pred": "is_attribute",
+            "dir": "-",
+            "next_var": "p2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[0]: expected typed 2-ary pred"
+      }
+    }
+  ],
+  "rule": null
+}

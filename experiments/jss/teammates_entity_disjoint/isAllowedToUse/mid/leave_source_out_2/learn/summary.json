@@ -1,0 +1,65 @@
+{
+  "method": "nshrl",
+  "status": "ok",
+  "target": "isAllowedToUse/2",
+  "final_rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2) [0.944].",
+  "metrics": {
+    "tp": 2,
+    "fp": 0,
+    "tn": 2,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "accuracy": 1.0,
+    "f1": 1.0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "selected_predicates": [
+        "containsClass",
+        "importsClass",
+        "containsPackage",
+        "package",
+        "class"
+      ],
+      "ranked_predicates": [
+        "containsClass",
+        "importsClass",
+        "containsPackage",
+        "package",
+        "class"
+      ],
+      "guidance_rationale": "GraphRAG retrieved evidence paths from positive example pairs and compiled 2 graph-derived candidates. Diagnostics: {'positive_examples_used': 2, 'retrieved_path_count': 24, 'seed_retrieved_path_count': 0, 'seed_expanded_examples': 0, 'planned_query_path_count': 0, 'unique_path_signatures': 2, 'eligible_path_signatures': 2, 'min_path_support': 1, 'pair_constraint_support': {}, 'attribute_constraint_support': {}, 'common_pair_constraints': [], 'common_attribute_constraints': [], 'candidate_count': 2, 'traversal_strategy': 'bfs', 'enable_pair_constraints': True, 'constraint_mode': 'attribute', 'candidate_max_body': 6, 'focus_predicates': [], 'traversal_predicates': ['containsClass', 'containsPackage', 'importsClass'], 'excluded_constraint_predicates': [], 'pair_constraint_predicates': ['containsPackage'], 'seed_max_depth': 0, 'seed_max_paths_per_example': 8, 'expand_seed_on_miss': True, 'planned_path_queries': [], 'planned_queries_only': False, 'timings_seconds': {'adjacency': 0.000415, 'constraint_index': 1.7e-05, 'retrieval': 0.001102, 'candidate_compile': 0.000334, 'total': 0.00191}, 'top_path_signatures': [{'signature': [{'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'containsClass', 'direction': 'rev'}], 'path_count': 13, 'example_support': 2}, {'signature': [{'predicate': 'containsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'fwd'}, {'predicate': 'importsClass', 'direction': 'rev'}, {'predicate': 'containsClass', 'direction': 'rev'}], 'path_count': 11, 'example_support': 1}]}",
+      "candidate_rules": [
+        "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+        "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),importsClass(V2,V3),importsClass(V4,V3),containsClass(B,V4)."
+      ],
+      "popper": {
+        "returncode": 0,
+        "elapsed_seconds": 0.0,
+        "rules": [],
+        "error": null,
+        "stdout_tail": "SKIPPED: candidate_first accepted a verified candidate rule.",
+        "stderr_tail": ""
+      },
+      "best_rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+      "metrics": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 2,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0,
+        "f1": 1.0
+      },
+      "feedback": "consistent"
+    }
+  ],
+  "outputs": {
+    "learned_rules": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/isAllowedToUse/mid/leave_source_out_2/learn/learned_rules.pl",
+    "graph_pattern": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/isAllowedToUse/mid/leave_source_out_2/learn/graph_pattern.cypher",
+    "explanation": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/isAllowedToUse/mid/leave_source_out_2/learn/explanation.md"
+  }
+}

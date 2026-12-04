@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a22cc9-c983-7860-8474-aa5d5eb65be1"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll create the requested file and verify its contents."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/usr/bin/bash -lc \"printf 'ok\\\\n' > smoke.txt && test \\\"\"'$(cat smoke.txt)\" = ok'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/usr/bin/bash -lc \"printf 'ok\\\\n' > smoke.txt && test \\\"\"'$(cat smoke.txt)\" = ok'","aggregated_output":"","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"OK"}}
+{"type":"turn.completed","usage":{"input_tokens":20155,"cached_input_tokens":9984,"cache_write_input_tokens":0,"output_tokens":105,"reasoning_output_tokens":0}}

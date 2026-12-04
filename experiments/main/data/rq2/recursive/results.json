@@ -1,0 +1,2269 @@
+{
+  "experiment": "bounded_recursive_idb_execution",
+  "claim_boundary": {
+    "validated": [
+      "multi-rule IDB composition",
+      "recursive backward chaining",
+      "depth-bounded termination",
+      "cycle pruning",
+      "nested proof traces"
+    ],
+    "not_validated": "autonomous recursive-rule learning by the LLM Planner"
+  },
+  "rules": [
+    {
+      "target": "inheritsTransitively/2",
+      "target_types": [
+        "class",
+        "class"
+      ],
+      "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+      "path_programs": [],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.8,
+      "source_summary": "recursive_idb_evaluation#recursive_base",
+      "source_method": "supplied_recursive_rule",
+      "status": "ok"
+    },
+    {
+      "target": "inheritsTransitively/2",
+      "target_types": [
+        "class",
+        "class"
+      ],
+      "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+      "path_programs": [],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.8,
+      "source_summary": "recursive_idb_evaluation#recursive_step",
+      "source_method": "supplied_recursive_rule",
+      "status": "ok"
+    },
+    {
+      "target": "architectureAncestor/2",
+      "target_types": [
+        "class",
+        "class"
+      ],
+      "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+      "path_programs": [],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.8,
+      "source_summary": "recursive_idb_evaluation#idb_composition",
+      "source_method": "supplied_recursive_rule",
+      "status": "ok"
+    }
+  ],
+  "controlled_edge_count": 14,
+  "controlled": [
+    {
+      "max_depth": 1,
+      "positive_queries": 34,
+      "supported_positive": 0,
+      "supported_recall": 0.0,
+      "negative_queries": 80,
+      "false_supported": 0,
+      "negative_non_support": 1.0,
+      "by_distance": {
+        "1": {
+          "queries": 14,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "2": {
+          "queries": 10,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "3": {
+          "queries": 4,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "4": {
+          "queries": 3,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "5": {
+          "queries": 2,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "6": {
+          "queries": 1,
+          "supported": 0,
+          "recall": 0.0
+        }
+      },
+      "cycle_prunes": 0,
+      "depth_limit_hits": 228,
+      "mean_query_seconds": 5.223945992296202e-05,
+      "maximum_proof_depth": 0,
+      "maximum_idb_applications": 0,
+      "recursive_rule_applications": 0,
+      "proof_audit": {
+        "audited_trees": 0,
+        "edb_fact_mentions": 0,
+        "idb_rule_applications": 0,
+        "error_count": 0,
+        "errors": []
+      },
+      "proof_samples": [],
+      "dependency_graph": {
+        "idb_predicates": [
+          "architectureAncestor/2",
+          "inheritsTransitively/2"
+        ],
+        "edb_predicates": [
+          "inheritsClass/2"
+        ],
+        "dependencies": {
+          "architectureAncestor/2": [
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ],
+          "inheritsTransitively/2": [
+            {
+              "predicate": "inheritsClass/2",
+              "kind": "EDB"
+            },
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ]
+        },
+        "recursive_predicates": [
+          "inheritsTransitively/2"
+        ]
+      }
+    },
+    {
+      "max_depth": 2,
+      "positive_queries": 34,
+      "supported_positive": 14,
+      "supported_recall": 0.4117647058823529,
+      "negative_queries": 80,
+      "false_supported": 0,
+      "negative_non_support": 1.0,
+      "by_distance": {
+        "1": {
+          "queries": 14,
+          "supported": 14,
+          "recall": 1.0
+        },
+        "2": {
+          "queries": 10,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "3": {
+          "queries": 4,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "4": {
+          "queries": 3,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "5": {
+          "queries": 2,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "6": {
+          "queries": 1,
+          "supported": 0,
+          "recall": 0.0
+        }
+      },
+      "cycle_prunes": 0,
+      "depth_limit_hits": 160,
+      "mean_query_seconds": 0.00011337044640656626,
+      "maximum_proof_depth": 2,
+      "maximum_idb_applications": 2,
+      "recursive_rule_applications": 0,
+      "proof_audit": {
+        "audited_trees": 14,
+        "edb_fact_mentions": 14,
+        "idb_rule_applications": 28,
+        "error_count": 0,
+        "errors": []
+      },
+      "proof_samples": [
+        {
+          "distance": 1,
+          "source": "branch_left",
+          "target": "branch_leaf_a",
+          "proof_stats": {
+            "edb": 1,
+            "idb": 2,
+            "recursive": 0,
+            "max_depth": 2
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_left,branch_leaf_a)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_left,branch_leaf_a)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_base",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_left,branch_leaf_a)",
+                    "fact": "inheritsClass(branch_left,branch_leaf_a)",
+                    "score": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dependency_graph": {
+        "idb_predicates": [
+          "architectureAncestor/2",
+          "inheritsTransitively/2"
+        ],
+        "edb_predicates": [
+          "inheritsClass/2"
+        ],
+        "dependencies": {
+          "architectureAncestor/2": [
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ],
+          "inheritsTransitively/2": [
+            {
+              "predicate": "inheritsClass/2",
+              "kind": "EDB"
+            },
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ]
+        },
+        "recursive_predicates": [
+          "inheritsTransitively/2"
+        ]
+      }
+    },
+    {
+      "max_depth": 3,
+      "positive_queries": 34,
+      "supported_positive": 24,
+      "supported_recall": 0.7058823529411765,
+      "negative_queries": 80,
+      "false_supported": 0,
+      "negative_non_support": 1.0,
+      "by_distance": {
+        "1": {
+          "queries": 14,
+          "supported": 14,
+          "recall": 1.0
+        },
+        "2": {
+          "queries": 10,
+          "supported": 10,
+          "recall": 1.0
+        },
+        "3": {
+          "queries": 4,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "4": {
+          "queries": 3,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "5": {
+          "queries": 2,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "6": {
+          "queries": 1,
+          "supported": 0,
+          "recall": 0.0
+        }
+      },
+      "cycle_prunes": 0,
+      "depth_limit_hits": 98,
+      "mean_query_seconds": 0.00014526998673222567,
+      "maximum_proof_depth": 3,
+      "maximum_idb_applications": 3,
+      "recursive_rule_applications": 10,
+      "proof_audit": {
+        "audited_trees": 24,
+        "edb_fact_mentions": 34,
+        "idb_rule_applications": 58,
+        "error_count": 0,
+        "errors": []
+      },
+      "proof_samples": [
+        {
+          "distance": 1,
+          "source": "branch_left",
+          "target": "branch_leaf_a",
+          "proof_stats": {
+            "edb": 1,
+            "idb": 2,
+            "recursive": 0,
+            "max_depth": 2
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_left,branch_leaf_a)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_left,branch_leaf_a)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_base",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_left,branch_leaf_a)",
+                    "fact": "inheritsClass(branch_left,branch_leaf_a)",
+                    "score": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 2,
+          "source": "branch_root",
+          "target": "branch_leaf_b",
+          "proof_stats": {
+            "edb": 2,
+            "idb": 3,
+            "recursive": 1,
+            "max_depth": 3
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_root,branch_leaf_b)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_root,branch_leaf_b)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_root,branch_right)",
+                    "fact": "inheritsClass(branch_root,branch_right)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(branch_right,branch_leaf_b)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_base",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(branch_right,branch_leaf_b)",
+                        "fact": "inheritsClass(branch_right,branch_leaf_b)",
+                        "score": 1.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dependency_graph": {
+        "idb_predicates": [
+          "architectureAncestor/2",
+          "inheritsTransitively/2"
+        ],
+        "edb_predicates": [
+          "inheritsClass/2"
+        ],
+        "dependencies": {
+          "architectureAncestor/2": [
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ],
+          "inheritsTransitively/2": [
+            {
+              "predicate": "inheritsClass/2",
+              "kind": "EDB"
+            },
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ]
+        },
+        "recursive_predicates": [
+          "inheritsTransitively/2"
+        ]
+      }
+    },
+    {
+      "max_depth": 4,
+      "positive_queries": 34,
+      "supported_positive": 28,
+      "supported_recall": 0.8235294117647058,
+      "negative_queries": 80,
+      "false_supported": 0,
+      "negative_non_support": 1.0,
+      "by_distance": {
+        "1": {
+          "queries": 14,
+          "supported": 14,
+          "recall": 1.0
+        },
+        "2": {
+          "queries": 10,
+          "supported": 10,
+          "recall": 1.0
+        },
+        "3": {
+          "queries": 4,
+          "supported": 4,
+          "recall": 1.0
+        },
+        "4": {
+          "queries": 3,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "5": {
+          "queries": 2,
+          "supported": 0,
+          "recall": 0.0
+        },
+        "6": {
+          "queries": 1,
+          "supported": 0,
+          "recall": 0.0
+        }
+      },
+      "cycle_prunes": 16,
+      "depth_limit_hits": 38,
+      "mean_query_seconds": 0.00016258749702389826,
+      "maximum_proof_depth": 4,
+      "maximum_idb_applications": 4,
+      "recursive_rule_applications": 18,
+      "proof_audit": {
+        "audited_trees": 28,
+        "edb_fact_mentions": 46,
+        "idb_rule_applications": 74,
+        "error_count": 0,
+        "errors": []
+      },
+      "proof_samples": [
+        {
+          "distance": 1,
+          "source": "branch_left",
+          "target": "branch_leaf_a",
+          "proof_stats": {
+            "edb": 1,
+            "idb": 2,
+            "recursive": 0,
+            "max_depth": 2
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_left,branch_leaf_a)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_left,branch_leaf_a)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_base",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_left,branch_leaf_a)",
+                    "fact": "inheritsClass(branch_left,branch_leaf_a)",
+                    "score": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 2,
+          "source": "branch_root",
+          "target": "branch_leaf_b",
+          "proof_stats": {
+            "edb": 2,
+            "idb": 3,
+            "recursive": 1,
+            "max_depth": 3
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_root,branch_leaf_b)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_root,branch_leaf_b)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_root,branch_right)",
+                    "fact": "inheritsClass(branch_root,branch_right)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(branch_right,branch_leaf_b)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_base",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(branch_right,branch_leaf_b)",
+                        "fact": "inheritsClass(branch_right,branch_leaf_b)",
+                        "score": 1.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 3,
+          "source": "chain_0",
+          "target": "chain_3",
+          "proof_stats": {
+            "edb": 3,
+            "idb": 4,
+            "recursive": 2,
+            "max_depth": 4
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_3)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_3)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_3)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_3)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_base",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dependency_graph": {
+        "idb_predicates": [
+          "architectureAncestor/2",
+          "inheritsTransitively/2"
+        ],
+        "edb_predicates": [
+          "inheritsClass/2"
+        ],
+        "dependencies": {
+          "architectureAncestor/2": [
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ],
+          "inheritsTransitively/2": [
+            {
+              "predicate": "inheritsClass/2",
+              "kind": "EDB"
+            },
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ]
+        },
+        "recursive_predicates": [
+          "inheritsTransitively/2"
+        ]
+      }
+    },
+    {
+      "max_depth": 6,
+      "positive_queries": 34,
+      "supported_positive": 33,
+      "supported_recall": 0.9705882352941176,
+      "negative_queries": 80,
+      "false_supported": 0,
+      "negative_non_support": 1.0,
+      "by_distance": {
+        "1": {
+          "queries": 14,
+          "supported": 14,
+          "recall": 1.0
+        },
+        "2": {
+          "queries": 10,
+          "supported": 10,
+          "recall": 1.0
+        },
+        "3": {
+          "queries": 4,
+          "supported": 4,
+          "recall": 1.0
+        },
+        "4": {
+          "queries": 3,
+          "supported": 3,
+          "recall": 1.0
+        },
+        "5": {
+          "queries": 2,
+          "supported": 2,
+          "recall": 1.0
+        },
+        "6": {
+          "queries": 1,
+          "supported": 0,
+          "recall": 0.0
+        }
+      },
+      "cycle_prunes": 16,
+      "depth_limit_hits": 14,
+      "mean_query_seconds": 0.00017916295767287936,
+      "maximum_proof_depth": 6,
+      "maximum_idb_applications": 6,
+      "recursive_rule_applications": 35,
+      "proof_audit": {
+        "audited_trees": 33,
+        "edb_fact_mentions": 68,
+        "idb_rule_applications": 101,
+        "error_count": 0,
+        "errors": []
+      },
+      "proof_samples": [
+        {
+          "distance": 1,
+          "source": "branch_left",
+          "target": "branch_leaf_a",
+          "proof_stats": {
+            "edb": 1,
+            "idb": 2,
+            "recursive": 0,
+            "max_depth": 2
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_left,branch_leaf_a)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_left,branch_leaf_a)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_base",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_left,branch_leaf_a)",
+                    "fact": "inheritsClass(branch_left,branch_leaf_a)",
+                    "score": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 2,
+          "source": "branch_root",
+          "target": "branch_leaf_b",
+          "proof_stats": {
+            "edb": 2,
+            "idb": 3,
+            "recursive": 1,
+            "max_depth": 3
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_root,branch_leaf_b)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_root,branch_leaf_b)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_root,branch_right)",
+                    "fact": "inheritsClass(branch_root,branch_right)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(branch_right,branch_leaf_b)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_base",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(branch_right,branch_leaf_b)",
+                        "fact": "inheritsClass(branch_right,branch_leaf_b)",
+                        "score": 1.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 3,
+          "source": "chain_0",
+          "target": "chain_3",
+          "proof_stats": {
+            "edb": 3,
+            "idb": 4,
+            "recursive": 2,
+            "max_depth": 4
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_3)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_3)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_3)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_3)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_base",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 4,
+          "source": "chain_0",
+          "target": "chain_4",
+          "proof_stats": {
+            "edb": 4,
+            "idb": 5,
+            "recursive": 3,
+            "max_depth": 5
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_4)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_4)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_4)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_4)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_step",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          },
+                          {
+                            "kind": "derived_rule",
+                            "goal": "inheritsTransitively(chain_3,chain_4)",
+                            "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                            "rule_f1": 1.0,
+                            "score": 1.0,
+                            "confidence_aggregation": "min",
+                            "depth": 4,
+                            "source_summary": "recursive_idb_evaluation#recursive_base",
+                            "subproofs": [
+                              {
+                                "kind": "edb_fact",
+                                "goal": "inheritsClass(chain_3,chain_4)",
+                                "fact": "inheritsClass(chain_3,chain_4)",
+                                "score": 1.0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 5,
+          "source": "chain_0",
+          "target": "chain_5",
+          "proof_stats": {
+            "edb": 5,
+            "idb": 6,
+            "recursive": 4,
+            "max_depth": 6
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_5)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_5)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_5)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_5)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_step",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          },
+                          {
+                            "kind": "derived_rule",
+                            "goal": "inheritsTransitively(chain_3,chain_5)",
+                            "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                            "rule_f1": 1.0,
+                            "score": 1.0,
+                            "confidence_aggregation": "min",
+                            "depth": 4,
+                            "source_summary": "recursive_idb_evaluation#recursive_step",
+                            "subproofs": [
+                              {
+                                "kind": "edb_fact",
+                                "goal": "inheritsClass(chain_3,chain_4)",
+                                "fact": "inheritsClass(chain_3,chain_4)",
+                                "score": 1.0
+                              },
+                              {
+                                "kind": "derived_rule",
+                                "goal": "inheritsTransitively(chain_4,chain_5)",
+                                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                                "rule_f1": 1.0,
+                                "score": 1.0,
+                                "confidence_aggregation": "min",
+                                "depth": 5,
+                                "source_summary": "recursive_idb_evaluation#recursive_base",
+                                "subproofs": [
+                                  {
+                                    "kind": "edb_fact",
+                                    "goal": "inheritsClass(chain_4,chain_5)",
+                                    "fact": "inheritsClass(chain_4,chain_5)",
+                                    "score": 1.0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dependency_graph": {
+        "idb_predicates": [
+          "architectureAncestor/2",
+          "inheritsTransitively/2"
+        ],
+        "edb_predicates": [
+          "inheritsClass/2"
+        ],
+        "dependencies": {
+          "architectureAncestor/2": [
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ],
+          "inheritsTransitively/2": [
+            {
+              "predicate": "inheritsClass/2",
+              "kind": "EDB"
+            },
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ]
+        },
+        "recursive_predicates": [
+          "inheritsTransitively/2"
+        ]
+      }
+    },
+    {
+      "max_depth": 8,
+      "positive_queries": 34,
+      "supported_positive": 34,
+      "supported_recall": 1.0,
+      "negative_queries": 80,
+      "false_supported": 0,
+      "negative_non_support": 1.0,
+      "by_distance": {
+        "1": {
+          "queries": 14,
+          "supported": 14,
+          "recall": 1.0
+        },
+        "2": {
+          "queries": 10,
+          "supported": 10,
+          "recall": 1.0
+        },
+        "3": {
+          "queries": 4,
+          "supported": 4,
+          "recall": 1.0
+        },
+        "4": {
+          "queries": 3,
+          "supported": 3,
+          "recall": 1.0
+        },
+        "5": {
+          "queries": 2,
+          "supported": 2,
+          "recall": 1.0
+        },
+        "6": {
+          "queries": 1,
+          "supported": 1,
+          "recall": 1.0
+        }
+      },
+      "cycle_prunes": 16,
+      "depth_limit_hits": 0,
+      "mean_query_seconds": 0.0001823662539225137,
+      "maximum_proof_depth": 7,
+      "maximum_idb_applications": 7,
+      "recursive_rule_applications": 40,
+      "proof_audit": {
+        "audited_trees": 34,
+        "edb_fact_mentions": 74,
+        "idb_rule_applications": 108,
+        "error_count": 0,
+        "errors": []
+      },
+      "proof_samples": [
+        {
+          "distance": 1,
+          "source": "branch_left",
+          "target": "branch_leaf_a",
+          "proof_stats": {
+            "edb": 1,
+            "idb": 2,
+            "recursive": 0,
+            "max_depth": 2
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_left,branch_leaf_a)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_left,branch_leaf_a)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_base",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_left,branch_leaf_a)",
+                    "fact": "inheritsClass(branch_left,branch_leaf_a)",
+                    "score": 1.0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 2,
+          "source": "branch_root",
+          "target": "branch_leaf_b",
+          "proof_stats": {
+            "edb": 2,
+            "idb": 3,
+            "recursive": 1,
+            "max_depth": 3
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(branch_root,branch_leaf_b)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(branch_root,branch_leaf_b)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(branch_root,branch_right)",
+                    "fact": "inheritsClass(branch_root,branch_right)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(branch_right,branch_leaf_b)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_base",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(branch_right,branch_leaf_b)",
+                        "fact": "inheritsClass(branch_right,branch_leaf_b)",
+                        "score": 1.0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 3,
+          "source": "chain_0",
+          "target": "chain_3",
+          "proof_stats": {
+            "edb": 3,
+            "idb": 4,
+            "recursive": 2,
+            "max_depth": 4
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_3)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_3)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_3)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_3)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_base",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 4,
+          "source": "chain_0",
+          "target": "chain_4",
+          "proof_stats": {
+            "edb": 4,
+            "idb": 5,
+            "recursive": 3,
+            "max_depth": 5
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_4)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_4)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_4)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_4)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_step",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          },
+                          {
+                            "kind": "derived_rule",
+                            "goal": "inheritsTransitively(chain_3,chain_4)",
+                            "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                            "rule_f1": 1.0,
+                            "score": 1.0,
+                            "confidence_aggregation": "min",
+                            "depth": 4,
+                            "source_summary": "recursive_idb_evaluation#recursive_base",
+                            "subproofs": [
+                              {
+                                "kind": "edb_fact",
+                                "goal": "inheritsClass(chain_3,chain_4)",
+                                "fact": "inheritsClass(chain_3,chain_4)",
+                                "score": 1.0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 5,
+          "source": "chain_0",
+          "target": "chain_5",
+          "proof_stats": {
+            "edb": 5,
+            "idb": 6,
+            "recursive": 4,
+            "max_depth": 6
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_5)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_5)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_5)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_5)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_step",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          },
+                          {
+                            "kind": "derived_rule",
+                            "goal": "inheritsTransitively(chain_3,chain_5)",
+                            "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                            "rule_f1": 1.0,
+                            "score": 1.0,
+                            "confidence_aggregation": "min",
+                            "depth": 4,
+                            "source_summary": "recursive_idb_evaluation#recursive_step",
+                            "subproofs": [
+                              {
+                                "kind": "edb_fact",
+                                "goal": "inheritsClass(chain_3,chain_4)",
+                                "fact": "inheritsClass(chain_3,chain_4)",
+                                "score": 1.0
+                              },
+                              {
+                                "kind": "derived_rule",
+                                "goal": "inheritsTransitively(chain_4,chain_5)",
+                                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                                "rule_f1": 1.0,
+                                "score": 1.0,
+                                "confidence_aggregation": "min",
+                                "depth": 5,
+                                "source_summary": "recursive_idb_evaluation#recursive_base",
+                                "subproofs": [
+                                  {
+                                    "kind": "edb_fact",
+                                    "goal": "inheritsClass(chain_4,chain_5)",
+                                    "fact": "inheritsClass(chain_4,chain_5)",
+                                    "score": 1.0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "distance": 6,
+          "source": "chain_0",
+          "target": "chain_6",
+          "proof_stats": {
+            "edb": 6,
+            "idb": 7,
+            "recursive": 5,
+            "max_depth": 7
+          },
+          "proof_trace": {
+            "kind": "derived_rule",
+            "goal": "architectureAncestor(chain_0,chain_6)",
+            "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+            "rule_f1": 1.0,
+            "score": 1.0,
+            "confidence_aggregation": "min",
+            "depth": 0,
+            "source_summary": "recursive_idb_evaluation#idb_composition",
+            "subproofs": [
+              {
+                "kind": "derived_rule",
+                "goal": "inheritsTransitively(chain_0,chain_6)",
+                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                "rule_f1": 1.0,
+                "score": 1.0,
+                "confidence_aggregation": "min",
+                "depth": 1,
+                "source_summary": "recursive_idb_evaluation#recursive_step",
+                "subproofs": [
+                  {
+                    "kind": "edb_fact",
+                    "goal": "inheritsClass(chain_0,chain_1)",
+                    "fact": "inheritsClass(chain_0,chain_1)",
+                    "score": 1.0
+                  },
+                  {
+                    "kind": "derived_rule",
+                    "goal": "inheritsTransitively(chain_1,chain_6)",
+                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                    "rule_f1": 1.0,
+                    "score": 1.0,
+                    "confidence_aggregation": "min",
+                    "depth": 2,
+                    "source_summary": "recursive_idb_evaluation#recursive_step",
+                    "subproofs": [
+                      {
+                        "kind": "edb_fact",
+                        "goal": "inheritsClass(chain_1,chain_2)",
+                        "fact": "inheritsClass(chain_1,chain_2)",
+                        "score": 1.0
+                      },
+                      {
+                        "kind": "derived_rule",
+                        "goal": "inheritsTransitively(chain_2,chain_6)",
+                        "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                        "rule_f1": 1.0,
+                        "score": 1.0,
+                        "confidence_aggregation": "min",
+                        "depth": 3,
+                        "source_summary": "recursive_idb_evaluation#recursive_step",
+                        "subproofs": [
+                          {
+                            "kind": "edb_fact",
+                            "goal": "inheritsClass(chain_2,chain_3)",
+                            "fact": "inheritsClass(chain_2,chain_3)",
+                            "score": 1.0
+                          },
+                          {
+                            "kind": "derived_rule",
+                            "goal": "inheritsTransitively(chain_3,chain_6)",
+                            "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                            "rule_f1": 1.0,
+                            "score": 1.0,
+                            "confidence_aggregation": "min",
+                            "depth": 4,
+                            "source_summary": "recursive_idb_evaluation#recursive_step",
+                            "subproofs": [
+                              {
+                                "kind": "edb_fact",
+                                "goal": "inheritsClass(chain_3,chain_4)",
+                                "fact": "inheritsClass(chain_3,chain_4)",
+                                "score": 1.0
+                              },
+                              {
+                                "kind": "derived_rule",
+                                "goal": "inheritsTransitively(chain_4,chain_6)",
+                                "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                                "rule_f1": 1.0,
+                                "score": 1.0,
+                                "confidence_aggregation": "min",
+                                "depth": 5,
+                                "source_summary": "recursive_idb_evaluation#recursive_step",
+                                "subproofs": [
+                                  {
+                                    "kind": "edb_fact",
+                                    "goal": "inheritsClass(chain_4,chain_5)",
+                                    "fact": "inheritsClass(chain_4,chain_5)",
+                                    "score": 1.0
+                                  },
+                                  {
+                                    "kind": "derived_rule",
+                                    "goal": "inheritsTransitively(chain_5,chain_6)",
+                                    "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                                    "rule_f1": 1.0,
+                                    "score": 1.0,
+                                    "confidence_aggregation": "min",
+                                    "depth": 6,
+                                    "source_summary": "recursive_idb_evaluation#recursive_base",
+                                    "subproofs": [
+                                      {
+                                        "kind": "edb_fact",
+                                        "goal": "inheritsClass(chain_5,chain_6)",
+                                        "fact": "inheritsClass(chain_5,chain_6)",
+                                        "score": 1.0
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "dependency_graph": {
+        "idb_predicates": [
+          "architectureAncestor/2",
+          "inheritsTransitively/2"
+        ],
+        "edb_predicates": [
+          "inheritsClass/2"
+        ],
+        "dependencies": {
+          "architectureAncestor/2": [
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ],
+          "inheritsTransitively/2": [
+            {
+              "predicate": "inheritsClass/2",
+              "kind": "EDB"
+            },
+            {
+              "predicate": "inheritsTransitively/2",
+              "kind": "IDB"
+            }
+          ]
+        },
+        "recursive_predicates": [
+          "inheritsTransitively/2"
+        ]
+      }
+    }
+  ],
+  "spring_task_dir": "<workspace>/Agent‑Symbolic_Hybrid_Rule_Learning/paper_reasoning/results/icse_revision_20260620/e2_portfolio_k/k5/splits/spring_overridesMethod_train50_100_seed0_agent_strict_qwen27b_k5/test_task",
+  "spring_edge_count": 4769,
+  "spring": {
+    "max_depth": 8,
+    "positive_queries": 250,
+    "supported_positive": 250,
+    "supported_recall": 1.0,
+    "negative_queries": 250,
+    "false_supported": 0,
+    "negative_non_support": 1.0,
+    "by_distance": {
+      "1": {
+        "queries": 50,
+        "supported": 50,
+        "recall": 1.0
+      },
+      "2": {
+        "queries": 50,
+        "supported": 50,
+        "recall": 1.0
+      },
+      "3": {
+        "queries": 50,
+        "supported": 50,
+        "recall": 1.0
+      },
+      "4": {
+        "queries": 50,
+        "supported": 50,
+        "recall": 1.0
+      },
+      "5": {
+        "queries": 50,
+        "supported": 50,
+        "recall": 1.0
+      }
+    },
+    "cycle_prunes": 5,
+    "depth_limit_hits": 4,
+    "mean_query_seconds": 0.00022955139400437474,
+    "maximum_proof_depth": 8,
+    "maximum_idb_applications": 8,
+    "recursive_rule_applications": 506,
+    "proof_audit": {
+      "audited_trees": 250,
+      "edb_fact_mentions": 756,
+      "idb_rule_applications": 1006,
+      "error_count": 0,
+      "errors": []
+    },
+    "proof_samples": [
+      {
+        "distance": 1,
+        "source": "org_springframework_web_servlet_mvc_method_annotation_ExceptionHandlerExceptionResolver",
+        "target": "org_springframework_web_servlet_handler_AbstractHandlerMethodExceptionResolver",
+        "proof_stats": {
+          "edb": 1,
+          "idb": 2,
+          "recursive": 0,
+          "max_depth": 2
+        },
+        "proof_trace": {
+          "kind": "derived_rule",
+          "goal": "architectureAncestor(org_springframework_web_servlet_mvc_method_annotation_ExceptionHandlerExceptionResolver,org_springframework_web_servlet_handler_AbstractHandlerMethodExceptionResolver)",
+          "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "recursive_idb_evaluation#idb_composition",
+          "subproofs": [
+            {
+              "kind": "derived_rule",
+              "goal": "inheritsTransitively(org_springframework_web_servlet_mvc_method_annotation_ExceptionHandlerExceptionResolver,org_springframework_web_servlet_handler_AbstractHandlerMethodExceptionResolver)",
+              "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+              "rule_f1": 1.0,
+              "score": 1.0,
+              "confidence_aggregation": "min",
+              "depth": 1,
+              "source_summary": "recursive_idb_evaluation#recursive_base",
+              "subproofs": [
+                {
+                  "kind": "edb_fact",
+                  "goal": "inheritsClass(org_springframework_web_servlet_mvc_method_annotation_ExceptionHandlerExceptionResolver,org_springframework_web_servlet_handler_AbstractHandlerMethodExceptionResolver)",
+                  "fact": "inheritsClass(org_springframework_web_servlet_mvc_method_annotation_ExceptionHandlerExceptionResolver,org_springframework_web_servlet_handler_AbstractHandlerMethodExceptionResolver)",
+                  "score": 1.0
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "distance": 2,
+        "source": "org_springframework_core_convert_support_CollectionToCollectionConverter",
+        "target": "org_springframework_core_convert_converter_GenericConverter",
+        "proof_stats": {
+          "edb": 2,
+          "idb": 3,
+          "recursive": 1,
+          "max_depth": 3
+        },
+        "proof_trace": {
+          "kind": "derived_rule",
+          "goal": "architectureAncestor(org_springframework_core_convert_support_CollectionToCollectionConverter,org_springframework_core_convert_converter_GenericConverter)",
+          "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "recursive_idb_evaluation#idb_composition",
+          "subproofs": [
+            {
+              "kind": "derived_rule",
+              "goal": "inheritsTransitively(org_springframework_core_convert_support_CollectionToCollectionConverter,org_springframework_core_convert_converter_GenericConverter)",
+              "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+              "rule_f1": 1.0,
+              "score": 1.0,
+              "confidence_aggregation": "min",
+              "depth": 1,
+              "source_summary": "recursive_idb_evaluation#recursive_step",
+              "subproofs": [
+                {
+                  "kind": "edb_fact",
+                  "goal": "inheritsClass(org_springframework_core_convert_support_CollectionToCollectionConverter,org_springframework_core_convert_converter_ConditionalGenericConverter)",
+                  "fact": "inheritsClass(org_springframework_core_convert_support_CollectionToCollectionConverter,org_springframework_core_convert_converter_ConditionalGenericConverter)",
+                  "score": 1.0
+                },
+                {
+                  "kind": "derived_rule",
+                  "goal": "inheritsTransitively(org_springframework_core_convert_converter_ConditionalGenericConverter,org_springframework_core_convert_converter_GenericConverter)",
+                  "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                  "rule_f1": 1.0,
+                  "score": 1.0,
+                  "confidence_aggregation": "min",
+                  "depth": 2,
+                  "source_summary": "recursive_idb_evaluation#recursive_base",
+                  "subproofs": [
+                    {
+                      "kind": "edb_fact",
+                      "goal": "inheritsClass(org_springframework_core_convert_converter_ConditionalGenericConverter,org_springframework_core_convert_converter_GenericConverter)",
+                      "fact": "inheritsClass(org_springframework_core_convert_converter_ConditionalGenericConverter,org_springframework_core_convert_converter_GenericConverter)",
+                      "score": 1.0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "distance": 3,
+        "source": "org_springframework_aop_framework_autoproxy_InfrastructureAdvisorAutoProxyCreator",
+        "target": "org_springframework_aop_framework_ProxyProcessorSupport",
+        "proof_stats": {
+          "edb": 3,
+          "idb": 4,
+          "recursive": 2,
+          "max_depth": 4
+        },
+        "proof_trace": {
+          "kind": "derived_rule",
+          "goal": "architectureAncestor(org_springframework_aop_framework_autoproxy_InfrastructureAdvisorAutoProxyCreator,org_springframework_aop_framework_ProxyProcessorSupport)",
+          "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "recursive_idb_evaluation#idb_composition",
+          "subproofs": [
+            {
+              "kind": "derived_rule",
+              "goal": "inheritsTransitively(org_springframework_aop_framework_autoproxy_InfrastructureAdvisorAutoProxyCreator,org_springframework_aop_framework_ProxyProcessorSupport)",
+              "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+              "rule_f1": 1.0,
+              "score": 1.0,
+              "confidence_aggregation": "min",
+              "depth": 1,
+              "source_summary": "recursive_idb_evaluation#recursive_step",
+              "subproofs": [
+                {
+                  "kind": "edb_fact",
+                  "goal": "inheritsClass(org_springframework_aop_framework_autoproxy_InfrastructureAdvisorAutoProxyCreator,org_springframework_aop_framework_autoproxy_AbstractAdvisorAutoProxyCreator)",
+                  "fact": "inheritsClass(org_springframework_aop_framework_autoproxy_InfrastructureAdvisorAutoProxyCreator,org_springframework_aop_framework_autoproxy_AbstractAdvisorAutoProxyCreator)",
+                  "score": 1.0
+                },
+                {
+                  "kind": "derived_rule",
+                  "goal": "inheritsTransitively(org_springframework_aop_framework_autoproxy_AbstractAdvisorAutoProxyCreator,org_springframework_aop_framework_ProxyProcessorSupport)",
+                  "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                  "rule_f1": 1.0,
+                  "score": 1.0,
+                  "confidence_aggregation": "min",
+                  "depth": 2,
+                  "source_summary": "recursive_idb_evaluation#recursive_step",
+                  "subproofs": [
+                    {
+                      "kind": "edb_fact",
+                      "goal": "inheritsClass(org_springframework_aop_framework_autoproxy_AbstractAdvisorAutoProxyCreator,org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator)",
+                      "fact": "inheritsClass(org_springframework_aop_framework_autoproxy_AbstractAdvisorAutoProxyCreator,org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator)",
+                      "score": 1.0
+                    },
+                    {
+                      "kind": "derived_rule",
+                      "goal": "inheritsTransitively(org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator,org_springframework_aop_framework_ProxyProcessorSupport)",
+                      "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                      "rule_f1": 1.0,
+                      "score": 1.0,
+                      "confidence_aggregation": "min",
+                      "depth": 3,
+                      "source_summary": "recursive_idb_evaluation#recursive_base",
+                      "subproofs": [
+                        {
+                          "kind": "edb_fact",
+                          "goal": "inheritsClass(org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator,org_springframework_aop_framework_ProxyProcessorSupport)",
+                          "fact": "inheritsClass(org_springframework_aop_framework_autoproxy_AbstractAutoProxyCreator,org_springframework_aop_framework_ProxyProcessorSupport)",
+                          "score": 1.0
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "distance": 4,
+        "source": "org_springframework_web_servlet_view_AbstractUrlBasedView",
+        "target": "org_springframework_context_ApplicationContextAware",
+        "proof_stats": {
+          "edb": 4,
+          "idb": 5,
+          "recursive": 3,
+          "max_depth": 5
+        },
+        "proof_trace": {
+          "kind": "derived_rule",
+          "goal": "architectureAncestor(org_springframework_web_servlet_view_AbstractUrlBasedView,org_springframework_context_ApplicationContextAware)",
+          "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "recursive_idb_evaluation#idb_composition",
+          "subproofs": [
+            {
+              "kind": "derived_rule",
+              "goal": "inheritsTransitively(org_springframework_web_servlet_view_AbstractUrlBasedView,org_springframework_context_ApplicationContextAware)",
+              "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+              "rule_f1": 1.0,
+              "score": 1.0,
+              "confidence_aggregation": "min",
+              "depth": 1,
+              "source_summary": "recursive_idb_evaluation#recursive_step",
+              "subproofs": [
+                {
+                  "kind": "edb_fact",
+                  "goal": "inheritsClass(org_springframework_web_servlet_view_AbstractUrlBasedView,org_springframework_web_servlet_view_AbstractView)",
+                  "fact": "inheritsClass(org_springframework_web_servlet_view_AbstractUrlBasedView,org_springframework_web_servlet_view_AbstractView)",
+                  "score": 1.0
+                },
+                {
+                  "kind": "derived_rule",
+                  "goal": "inheritsTransitively(org_springframework_web_servlet_view_AbstractView,org_springframework_context_ApplicationContextAware)",
+                  "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                  "rule_f1": 1.0,
+                  "score": 1.0,
+                  "confidence_aggregation": "min",
+                  "depth": 2,
+                  "source_summary": "recursive_idb_evaluation#recursive_step",
+                  "subproofs": [
+                    {
+                      "kind": "edb_fact",
+                      "goal": "inheritsClass(org_springframework_web_servlet_view_AbstractView,org_springframework_web_context_support_WebApplicationObjectSupport)",
+                      "fact": "inheritsClass(org_springframework_web_servlet_view_AbstractView,org_springframework_web_context_support_WebApplicationObjectSupport)",
+                      "score": 1.0
+                    },
+                    {
+                      "kind": "derived_rule",
+                      "goal": "inheritsTransitively(org_springframework_web_context_support_WebApplicationObjectSupport,org_springframework_context_ApplicationContextAware)",
+                      "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                      "rule_f1": 1.0,
+                      "score": 1.0,
+                      "confidence_aggregation": "min",
+                      "depth": 3,
+                      "source_summary": "recursive_idb_evaluation#recursive_step",
+                      "subproofs": [
+                        {
+                          "kind": "edb_fact",
+                          "goal": "inheritsClass(org_springframework_web_context_support_WebApplicationObjectSupport,org_springframework_context_support_ApplicationObjectSupport)",
+                          "fact": "inheritsClass(org_springframework_web_context_support_WebApplicationObjectSupport,org_springframework_context_support_ApplicationObjectSupport)",
+                          "score": 1.0
+                        },
+                        {
+                          "kind": "derived_rule",
+                          "goal": "inheritsTransitively(org_springframework_context_support_ApplicationObjectSupport,org_springframework_context_ApplicationContextAware)",
+                          "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                          "rule_f1": 1.0,
+                          "score": 1.0,
+                          "confidence_aggregation": "min",
+                          "depth": 4,
+                          "source_summary": "recursive_idb_evaluation#recursive_base",
+                          "subproofs": [
+                            {
+                              "kind": "edb_fact",
+                              "goal": "inheritsClass(org_springframework_context_support_ApplicationObjectSupport,org_springframework_context_ApplicationContextAware)",
+                              "fact": "inheritsClass(org_springframework_context_support_ApplicationObjectSupport,org_springframework_context_ApplicationContextAware)",
+                              "score": 1.0
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "distance": 5,
+        "source": "org_springframework_jms_listener_AbstractPollingMessageListenerContainer",
+        "target": "org_springframework_beans_factory_InitializingBean",
+        "proof_stats": {
+          "edb": 5,
+          "idb": 6,
+          "recursive": 4,
+          "max_depth": 6
+        },
+        "proof_trace": {
+          "kind": "derived_rule",
+          "goal": "architectureAncestor(org_springframework_jms_listener_AbstractPollingMessageListenerContainer,org_springframework_beans_factory_InitializingBean)",
+          "rule": "architectureAncestor(X,Y) :- inheritsTransitively(X,Y) [1.000].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "recursive_idb_evaluation#idb_composition",
+          "subproofs": [
+            {
+              "kind": "derived_rule",
+              "goal": "inheritsTransitively(org_springframework_jms_listener_AbstractPollingMessageListenerContainer,org_springframework_beans_factory_InitializingBean)",
+              "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+              "rule_f1": 1.0,
+              "score": 1.0,
+              "confidence_aggregation": "min",
+              "depth": 1,
+              "source_summary": "recursive_idb_evaluation#recursive_step",
+              "subproofs": [
+                {
+                  "kind": "edb_fact",
+                  "goal": "inheritsClass(org_springframework_jms_listener_AbstractPollingMessageListenerContainer,org_springframework_jms_listener_AbstractMessageListenerContainer)",
+                  "fact": "inheritsClass(org_springframework_jms_listener_AbstractPollingMessageListenerContainer,org_springframework_jms_listener_AbstractMessageListenerContainer)",
+                  "score": 1.0
+                },
+                {
+                  "kind": "derived_rule",
+                  "goal": "inheritsTransitively(org_springframework_jms_listener_AbstractMessageListenerContainer,org_springframework_beans_factory_InitializingBean)",
+                  "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                  "rule_f1": 1.0,
+                  "score": 1.0,
+                  "confidence_aggregation": "min",
+                  "depth": 2,
+                  "source_summary": "recursive_idb_evaluation#recursive_step",
+                  "subproofs": [
+                    {
+                      "kind": "edb_fact",
+                      "goal": "inheritsClass(org_springframework_jms_listener_AbstractMessageListenerContainer,org_springframework_jms_listener_AbstractJmsListeningContainer)",
+                      "fact": "inheritsClass(org_springframework_jms_listener_AbstractMessageListenerContainer,org_springframework_jms_listener_AbstractJmsListeningContainer)",
+                      "score": 1.0
+                    },
+                    {
+                      "kind": "derived_rule",
+                      "goal": "inheritsTransitively(org_springframework_jms_listener_AbstractJmsListeningContainer,org_springframework_beans_factory_InitializingBean)",
+                      "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                      "rule_f1": 1.0,
+                      "score": 1.0,
+                      "confidence_aggregation": "min",
+                      "depth": 3,
+                      "source_summary": "recursive_idb_evaluation#recursive_step",
+                      "subproofs": [
+                        {
+                          "kind": "edb_fact",
+                          "goal": "inheritsClass(org_springframework_jms_listener_AbstractJmsListeningContainer,org_springframework_jms_support_destination_JmsDestinationAccessor)",
+                          "fact": "inheritsClass(org_springframework_jms_listener_AbstractJmsListeningContainer,org_springframework_jms_support_destination_JmsDestinationAccessor)",
+                          "score": 1.0
+                        },
+                        {
+                          "kind": "derived_rule",
+                          "goal": "inheritsTransitively(org_springframework_jms_support_destination_JmsDestinationAccessor,org_springframework_beans_factory_InitializingBean)",
+                          "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Z),inheritsTransitively(Z,Y) [1.000].",
+                          "rule_f1": 1.0,
+                          "score": 1.0,
+                          "confidence_aggregation": "min",
+                          "depth": 4,
+                          "source_summary": "recursive_idb_evaluation#recursive_step",
+                          "subproofs": [
+                            {
+                              "kind": "edb_fact",
+                              "goal": "inheritsClass(org_springframework_jms_support_destination_JmsDestinationAccessor,org_springframework_jms_support_JmsAccessor)",
+                              "fact": "inheritsClass(org_springframework_jms_support_destination_JmsDestinationAccessor,org_springframework_jms_support_JmsAccessor)",
+                              "score": 1.0
+                            },
+                            {
+                              "kind": "derived_rule",
+                              "goal": "inheritsTransitively(org_springframework_jms_support_JmsAccessor,org_springframework_beans_factory_InitializingBean)",
+                              "rule": "inheritsTransitively(X,Y) :- inheritsClass(X,Y) [1.000].",
+                              "rule_f1": 1.0,
+                              "score": 1.0,
+                              "confidence_aggregation": "min",
+                              "depth": 5,
+                              "source_summary": "recursive_idb_evaluation#recursive_base",
+                              "subproofs": [
+                                {
+                                  "kind": "edb_fact",
+                                  "goal": "inheritsClass(org_springframework_jms_support_JmsAccessor,org_springframework_beans_factory_InitializingBean)",
+                                  "fact": "inheritsClass(org_springframework_jms_support_JmsAccessor,org_springframework_beans_factory_InitializingBean)",
+                                  "score": 1.0
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "dependency_graph": {
+      "idb_predicates": [
+        "architectureAncestor/2",
+        "inheritsTransitively/2"
+      ],
+      "edb_predicates": [
+        "inheritsClass/2"
+      ],
+      "dependencies": {
+        "architectureAncestor/2": [
+          {
+            "predicate": "inheritsTransitively/2",
+            "kind": "IDB"
+          }
+        ],
+        "inheritsTransitively/2": [
+          {
+            "predicate": "inheritsClass/2",
+            "kind": "EDB"
+          },
+          {
+            "predicate": "inheritsTransitively/2",
+            "kind": "IDB"
+          }
+        ]
+      },
+      "recursive_predicates": [
+        "inheritsTransitively/2"
+      ]
+    }
+  },
+  "generated_at_unix": 1782040390.6159682
+}

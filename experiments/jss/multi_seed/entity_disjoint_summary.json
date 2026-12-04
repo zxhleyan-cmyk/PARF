@@ -1,0 +1,44 @@
+{
+  "experiment": "spring_source_entity_disjoint",
+  "queries_per_seed": {
+    "train_positive": 50,
+    "train_negative": 100,
+    "test_positive": 150,
+    "test_negative": 300
+  },
+  "fixed_rule_replay_mean": {
+    "canCallClass": {
+      "supported_recall": 1.0,
+      "negative_non_support": 1.0,
+      "accuracy": 1.0
+    },
+    "isAllowedToUse": {
+      "supported_recall": 0.8311111111,
+      "negative_non_support": 1.0,
+      "accuracy": 0.9437037037
+    },
+    "overridesMethod": {
+      "supported_recall": 1.0,
+      "negative_non_support": 0.9977777778,
+      "accuracy": 0.9985185185
+    }
+  },
+  "agent_discovery_mean": {
+    "canCallClass": {
+      "supported_recall": 1.0,
+      "negative_non_support": 1.0,
+      "accuracy": 1.0
+    },
+    "isAllowedToUse": {
+      "supported_recall": 0.8311111111,
+      "negative_non_support": 1.0,
+      "accuracy": 0.9437037037
+    },
+    "overridesMethod": {
+      "supported_recall": 1.0,
+      "negative_non_support": 0.8211111111,
+      "accuracy": 0.8807407407
+    }
+  },
+  "interpretation": "The labels and facts share the archived task construction, so this is an entity-disjoint generalization check rather than an independent semantic-oracle evaluation."
+}

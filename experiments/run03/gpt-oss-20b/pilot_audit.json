@@ -1,0 +1,68 @@
+{
+  "canCallClass": {
+    "rounds": [
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 5976,
+          "total_tokens": 6763,
+          "completion_tokens": 787,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 674
+      }
+    ],
+    "candidates": {
+      "compiler_rejected": 4,
+      "duplicate": 0,
+      "f1_zero": 0,
+      "below_threshold": 0,
+      "admitted": 1,
+      "scoring_timeout": 0
+    },
+    "selected_rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2)."
+  },
+  "packageCallDependency": {
+    "rounds": [
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4860,
+          "total_tokens": 5473,
+          "completion_tokens": 613,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 384
+      },
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 6004,
+          "total_tokens": 7037,
+          "completion_tokens": 1033,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 573
+      },
+      {
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 6317,
+          "total_tokens": 6803,
+          "completion_tokens": 486,
+          "prompt_tokens_details": null
+        },
+        "reasoning_chars": 449
+      }
+    ],
+    "candidates": {
+      "compiler_rejected": 13,
+      "duplicate": 0,
+      "f1_zero": 0,
+      "below_threshold": 0,
+      "admitted": 0,
+      "scoring_timeout": 0
+    },
+    "selected_rule": null
+  }
+}

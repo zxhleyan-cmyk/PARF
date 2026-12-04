@@ -1,0 +1,8 @@
+Target definition (given-rule condition, not a learned result):
+
+learnedRelation(X,Y) :- owns(X,M), calls(M,N), owns(Y,N).
+
+X and Y are classes. M and N are methods. All three facts must hold with the
+same variable bindings. A self-call relation is allowed. Return SUPPORTED when
+such a witness exists, otherwise INCONCLUSIVE. Cite the witness facts.
+Use the supplied static facts; do not infer runtime dispatch semantics.

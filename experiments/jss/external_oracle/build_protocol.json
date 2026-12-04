@@ -1,0 +1,28 @@
+{
+  "spring_rebuild": {
+    "environment": {
+      "LGTM_INDEX_XML_MODE": "none",
+      "LGTM_INDEX_PROPERTIES_FILES": "false"
+    },
+    "command": [
+      "/workspace/parf_rebuttal_20260924/tools/codeql/codeql",
+      "database",
+      "create",
+      "<new-output-directory>",
+      "--language=java",
+      "--build-mode=none",
+      "--source-root=/workspace/IRL/PARF_JSS_supplementary_20261126/external_oracle/spring_source",
+      "--threads=4",
+      "--ram=8192"
+    ],
+    "scope": "Java source extraction. Build dependencies could not be resolved. XML/property files are outside this query scope."
+  },
+  "checkstyle_databases": {
+    "original_root": "/workspace/parf_rebuttal_20260924",
+    "source_build_command": "mvn -o -B -ntp -DskipTests compile",
+    "original_database_origin": "2026-09-24 independent source builds",
+    "new_execution": "All selected queries were re-executed on byte-identical copied databases."
+  },
+  "query_replay_script": "/workspace/IRL/PARF_JSS_supplementary_20261126/replay_codeql_queries.sh",
+  "source_identity_warning": "The archived Spring task construction does not identify its source commit. Current source hashes are retained separately."
+}

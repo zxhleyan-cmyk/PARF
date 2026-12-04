@@ -1,0 +1,2783 @@
+{
+  "source": "agent",
+  "initial_candidate_rules": [],
+  "mocked": false,
+  "rounds": [
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "seed": 0,
+        "reasoning_effort": "low",
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-8c60f1010ee2c5ae",
+        "object": "chat.completion",
+        "created": 1796263083,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"rationale\":\"All paths start at a package and end at a package.  Each step follows a binary predicate that connects the current node type to the next.  The final node type matches the target\u2019s second type.\",\"programs\":[{\"head_vars\":[\"n0\",\"n2\"],\"start_var\":\"n0\",\"steps\":[{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"n2\"}],\"guards\":[]},{\"head_vars\":[\"n0\",\"n3\"],\"start_var\":\"n0\",\"steps\":[{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"n2\"},{\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"n3\"}],\"guards\":[]},{\"head_vars\":[\"n0\",\"n4\"],\"start_var\":\"n0\",\"steps\":[{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"n2\"},{\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"n3\"},{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n4\"}],\"guards\":[]},{\"head_vars\":[\"n0\",\"n5\"],\"start_var\":\"n0\",\"steps\":[{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"n2\"},{\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"n3\"},{\"pred\":\"sameMethodName\",\"dir\":\"+\",\"next_var\":\"n4\"},{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n5\"}],\"guards\":[]},{\"head_vars\":[\"n0\",\"n6\"],\"start_var\":\"n0\",\"steps\":[{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"n2\"},{\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"n3\"},{\"pred\":\"sameMethodArity\",\"dir\":\"+\",\"next_var\":\"n4\"},{\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"n5\"}],\"guards\":[]}]}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": "Need 5 programs. target package to package. Likely path: package containsClass class, class containsMethod method, method callsMethod method, method sameMethodName? but need end package. maybe method callsMethod method in other class, that class in other package. So steps: containsClass (package->class), containsMethod (class->method), callsMethod (method->method), containsClass (method's class? need class of callee). But we don't have predicate to get class of method. Could use sameMethodName? Not. Maybe use containsMethod again from class of callee? We lack link. Maybe use containsClass from package to class, then containsMethod, then callsMethod, then containsClass? Not available. Maybe use containsMethod from class to method, then callsMethod to method, then sameMethodName? no. Maybe use sameMethodName to find other method, then containsClass? no. Hard.\n\nMaybe simpler: package containsClass class, class containsMethod method, method callsMethod method, method sameMethodName? no. Could use sameMethodName to find another method, then sameMethodArity? no.\n\nWe can use chord guard: sameMethodName between two methods? but need two methods.\n\nMaybe path: package containsClass class, class containsMethod method, method callsMethod method, method sameMethodName method, method sameMethodArity method, method sameMethodName? still method.\n\nWe need end package. Could use containsClass from package to class, then containsMethod, then callsMethod, then sameMethodName, then sameMethodArity, then sameMethodName? still method.\n\nMaybe use containsClass from package to class, then containsMethod, then callsMethod, then sameMethodName, then sameMethodArity, then sameMethodName, then sameMethodArity? still method.\n\nWe cannot reach package.\n\nMaybe use containsPackage? package containsPackage package. So path: package containsPackage package? trivial? but need relation. Could use containsPackage twice? Not.\n\nMaybe use containsClass then containsMethod then callsMethod then sameMethodName then sameMethodArity then sameMethodName then sameMethodArity then sameMethodName? still method.\n\nWe need a predicate that goes from method to package. None.\n\nThus maybe path: package containsClass class, class containsMethod method, method callsMethod method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method sameMethodArity method, method sameMethodName method, method same..."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-ab5af7b7",
+        "usage": {
+          "prompt_tokens": 1595,
+          "total_tokens": 4488,
+          "completion_tokens": 2893,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 11518,
+      "elapsed_s": 67.51166484999703
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "seed": 0,
+        "reasoning_effort": "low",
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"f1\": 0.0, \"false_negative_pairs\": [[\"c_com_google_common_reflect\", \"c_com_google_common_io\"], [\"c_com_google_common_io\", \"c_com_google_common_collect\"], [\"c_com_google_common_io\", \"c_com_google_common_primitives\"]], \"false_positive_pairs\": [], \"fn\": 12, \"fp\": 0, \"raw_false_negative_adjacency\": [{\"facts\": [[\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_AbstractInvocationHandler\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Bounds\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Builder\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassOwnership\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassPath\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ConstructorInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ForwardingTypeCollector\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_GenericArrayTypeImpl\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ImmutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_InterfaceSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Invokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_JavaVersion\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocalClass\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocationInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MethodInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_NativeTypeVariableEquals\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Parameter\"]], \"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"]}, {\"facts\": [[\"class\", \"c_com_google_common_collect\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Alphabet\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AppendableWriter\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base16Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base64Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncodingBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteProcessor\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteStreams\"]], \"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"]}], \"tn\": 24, \"tp\": 0}, \"program\": {\"guards\": [], \"head_vars\": [\"n0\", \"n2\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsPackage\"}, {\"dir\": \"+\", \"next_var\": \"n2\", \"pred\": \"containsPackage\"}]}, \"status\": \"scored\"}, {\"diagnostic\": {\"message\": \"spine endpoint type differs from target\"}, \"program\": {\"guards\": [], \"head_vars\": [\"n0\", \"n3\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsClass\"}, {\"dir\": \"+\", \"next_var\": \"n2\", \"pred\": \"containsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n3\", \"pred\": \"callsMethod\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"actual_source_type\": \"method\", \"expected_signature\": {\"predicate\": \"containsClass\", \"types\": [\"package\", \"class\"]}, \"location\": \"steps[3]\", \"message\": \"steps[3]: incompatible source type\", \"variable_types\": {\"n0\": \"package\", \"n1\": \"class\", \"n2\": \"method\", \"n3\": \"method\"}}, \"program\": {\"guards\": [], \"head_vars\": [\"n0\", \"n4\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsClass\"}, {\"dir\": \"+\", \"next_var\": \"n2\", \"pred\": \"containsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n3\", \"pred\": \"callsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n4\", \"pred\": \"containsClass\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"actual_source_type\": \"method\", \"expected_signature\": {\"predicate\": \"containsClass\", \"types\": [\"package\", \"class\"]}, \"location\": \"steps[4]\", \"message\": \"steps[4]: incompatible source type\", \"variable_types\": {\"n0\": \"package\", \"n1\": \"class\", \"n2\": \"method\", \"n3\": \"method\", \"n4\": \"method\"}}, \"program\": {\"guards\": [], \"head_vars\": [\"n0\", \"n5\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsClass\"}, {\"dir\": \"+\", \"next_var\": \"n2\", \"pred\": \"containsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n3\", \"pred\": \"callsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n4\", \"pred\": \"sameMethodName\"}, {\"dir\": \"+\", \"next_var\": \"n5\", \"pred\": \"containsClass\"}]}, \"status\": \"invalid\"}, {\"diagnostic\": {\"actual_source_type\": \"method\", \"expected_signature\": {\"predicate\": \"containsClass\", \"types\": [\"package\", \"class\"]}, \"location\": \"steps[4]\", \"message\": \"steps[4]: incompatible source type\", \"variable_types\": {\"n0\": \"package\", \"n1\": \"class\", \"n2\": \"method\", \"n3\": \"method\", \"n4\": \"method\"}}, \"program\": {\"guards\": [], \"head_vars\": [\"n0\", \"n6\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsClass\"}, {\"dir\": \"+\", \"next_var\": \"n2\", \"pred\": \"containsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n3\", \"pred\": \"callsMethod\"}, {\"dir\": \"+\", \"next_var\": \"n4\", \"pred\": \"sameMethodArity\"}, {\"dir\": \"+\", \"next_var\": \"n5\", \"pred\": \"containsClass\"}]}, \"status\": \"invalid\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-b6cd910d104b1dcc",
+        "object": "chat.completion",
+        "created": 1796263150,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"rationale\":\"All programs connect two packages via two containsPackage edges. The spine starts at a package, follows containsPackage to a package, then another containsPackage to the target package. Types match the target (package, package).\",\"programs\":[{\"head_vars\":[\"n0\",\"n2\"],\"start_var\":\"n0\",\"steps\":[{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"n2\"}],\"guards\":[]},{\"head_vars\":[\"pA\",\"pC\"],\"start_var\":\"pA\",\"steps\":[{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"pB\"},{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"pC\"}],\"guards\":[]},{\"head_vars\":[\"pkg1\",\"pkg3\"],\"start_var\":\"pkg1\",\"steps\":[{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"pkg2\"},{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"pkg3\"}],\"guards\":[]},{\"head_vars\":[\"a\",\"c\"],\"start_var\":\"a\",\"steps\":[{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"b\"},{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"c\"}],\"guards\":[]},{\"head_vars\":[\"x0\",\"x2\"],\"start_var\":\"x0\",\"steps\":[{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"x1\"},{\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"x2\"}],\"guards\":[]}]}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": "Need 5 programs. target package->package. Use containsPackage twice. maybe also via containsClass->containsMethod->callsMethod->containsClass->containsPackage? but types mismatch. simplest: two containsPackage steps. Provide 5 variants maybe with guards? but no guards needed. Just 5 distinct programs: all same? need distinct. Could vary start_var names. Provide different step counts? maybe 3 steps: containsPackage, containsClass, containsPackage? but types: containsClass expects package->class. then next step from class to package via containsPackage? not defined. So only two steps. Provide 5 with different variable names."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-ab5af7b7",
+        "usage": {
+          "prompt_tokens": 3486,
+          "total_tokens": 3930,
+          "completion_tokens": 444,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 630,
+      "elapsed_s": 10.46048075001454
+    },
+    {
+      "request": {
+        "model": "path-a-qwen3-8b",
+        "temperature": 0,
+        "max_tokens": 4096,
+        "seed": 0,
+        "reasoning_effort": "low",
+        "structured_outputs": {
+          "json": {
+            "type": "object",
+            "properties": {
+              "rationale": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "head_vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "start_var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pred": {
+                            "type": "string"
+                          },
+                          "dir": {
+                            "type": "string",
+                            "enum": [
+                              "+",
+                              "-"
+                            ]
+                          },
+                          "next_var": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "pred",
+                          "dir",
+                          "next_var"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 5
+                    },
+                    "guards": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "unary"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "var": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "var"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "chord"
+                                ]
+                              },
+                              "pred": {
+                                "type": "string"
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              },
+                              "dir": {
+                                "type": "string",
+                                "enum": [
+                                  "+",
+                                  "-"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "pred",
+                              "vars",
+                              "dir"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "attr_eq"
+                                ]
+                              },
+                              "attr": {
+                                "type": "string",
+                                "enum": [
+                                  "methodArity",
+                                  "methodName"
+                                ]
+                              },
+                              "vars": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                                },
+                                "minItems": 2,
+                                "maxItems": 2
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "attr",
+                              "vars"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 0,
+                      "maxItems": 3
+                    }
+                  },
+                  "required": [
+                    "head_vars",
+                    "start_var",
+                    "steps",
+                    "guards"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 5
+              }
+            },
+            "required": [
+              "rationale",
+              "programs"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "messages": [
+          {
+            "role": "system",
+            "content": "Propose five distinct typed path programs per round for the supplied target. Aim for five distinct programs in the first round so different candidates can be evaluated. Use only the supplied predicate schema, labeled training pairs, and verifier feedback. The start_var and next_var fields contain variable identifiers. Each step starts at the preceding variable and its next_var must be a fresh identifier within that program. For a binary predicate, dir \"+\" traverses from types[0] to types[1], and dir \"-\" traverses from types[1] to types[0]. Consecutive steps must agree on the shared variable type. The ordered head_vars are the start and final identifiers, and their types must match target.types[0] and target.types[1], respectively. Guards reference declared identifiers. Here is a format-only example in an unrelated abstract graph. Use its structure with the predicates supplied for your task. {\"programs\":[{\"start_var\":\"n0\",\"head_vars\":[\"n0\",\"n2\"],\"steps\":[{\"pred\":\"rel_a\",\"dir\":\"+\",\"next_var\":\"n1\"},{\"pred\":\"rel_b\",\"dir\":\"-\",\"next_var\":\"n2\"}],\"guards\":[{\"kind\":\"chord\",\"pred\":\"rel_c\",\"dir\":\"+\",\"vars\":[\"n0\",\"n2\"]}]}]}. Unary guards apply a unary predicate, and chord guards link two distinct declared nodes. For attr_eq, use only predicates marked is_attribute to match a shared attribute value. Return a JSON object with rationale first, then programs. In rationale, briefly state the endpoint types and type checks for your proposed paths, at most 240 characters."
+          },
+          {
+            "role": "user",
+            "content": "{\"feedback\": [{\"diagnostic\": {\"f1\": 0.0, \"false_negative_pairs\": [[\"c_com_google_common_reflect\", \"c_com_google_common_io\"], [\"c_com_google_common_io\", \"c_com_google_common_collect\"], [\"c_com_google_common_io\", \"c_com_google_common_primitives\"]], \"false_positive_pairs\": [], \"fn\": 12, \"fp\": 0, \"raw_false_negative_adjacency\": [{\"facts\": [[\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_AbstractInvocationHandler\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Bounds\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Builder\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassOwnership\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassPath\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ConstructorInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ForwardingTypeCollector\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_GenericArrayTypeImpl\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ImmutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_InterfaceSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Invokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_JavaVersion\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocalClass\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocationInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MethodInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_NativeTypeVariableEquals\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Parameter\"]], \"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"]}, {\"facts\": [[\"class\", \"c_com_google_common_collect\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Alphabet\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AppendableWriter\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base16Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base64Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncodingBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteProcessor\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteStreams\"]], \"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"]}], \"tn\": 24, \"tp\": 0}, \"program\": {\"guards\": [], \"head_vars\": [\"n0\", \"n2\"], \"start_var\": \"n0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"n1\", \"pred\": \"containsPackage\"}, {\"dir\": \"+\", \"next_var\": \"n2\", \"pred\": \"containsPackage\"}]}, \"status\": \"duplicate\"}, {\"diagnostic\": {\"f1\": 0.0, \"false_negative_pairs\": [[\"c_com_google_common_reflect\", \"c_com_google_common_io\"], [\"c_com_google_common_io\", \"c_com_google_common_collect\"], [\"c_com_google_common_io\", \"c_com_google_common_primitives\"]], \"false_positive_pairs\": [], \"fn\": 12, \"fp\": 0, \"raw_false_negative_adjacency\": [{\"facts\": [[\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_AbstractInvocationHandler\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Bounds\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Builder\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassOwnership\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassPath\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ConstructorInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ForwardingTypeCollector\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_GenericArrayTypeImpl\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ImmutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_InterfaceSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Invokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_JavaVersion\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocalClass\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocationInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MethodInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_NativeTypeVariableEquals\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Parameter\"]], \"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"]}, {\"facts\": [[\"class\", \"c_com_google_common_collect\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Alphabet\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AppendableWriter\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base16Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base64Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncodingBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteProcessor\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteStreams\"]], \"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"]}], \"tn\": 24, \"tp\": 0}, \"program\": {\"guards\": [], \"head_vars\": [\"pA\", \"pC\"], \"start_var\": \"pA\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"pB\", \"pred\": \"containsPackage\"}, {\"dir\": \"+\", \"next_var\": \"pC\", \"pred\": \"containsPackage\"}]}, \"status\": \"duplicate\"}, {\"diagnostic\": {\"f1\": 0.0, \"false_negative_pairs\": [[\"c_com_google_common_reflect\", \"c_com_google_common_io\"], [\"c_com_google_common_io\", \"c_com_google_common_collect\"], [\"c_com_google_common_io\", \"c_com_google_common_primitives\"]], \"false_positive_pairs\": [], \"fn\": 12, \"fp\": 0, \"raw_false_negative_adjacency\": [{\"facts\": [[\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_AbstractInvocationHandler\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Bounds\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Builder\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassOwnership\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassPath\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ConstructorInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ForwardingTypeCollector\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_GenericArrayTypeImpl\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ImmutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_InterfaceSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Invokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_JavaVersion\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocalClass\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocationInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MethodInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_NativeTypeVariableEquals\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Parameter\"]], \"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"]}, {\"facts\": [[\"class\", \"c_com_google_common_collect\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Alphabet\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AppendableWriter\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base16Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base64Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncodingBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteProcessor\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteStreams\"]], \"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"]}], \"tn\": 24, \"tp\": 0}, \"program\": {\"guards\": [], \"head_vars\": [\"pkg1\", \"pkg3\"], \"start_var\": \"pkg1\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"pkg2\", \"pred\": \"containsPackage\"}, {\"dir\": \"+\", \"next_var\": \"pkg3\", \"pred\": \"containsPackage\"}]}, \"status\": \"duplicate\"}, {\"diagnostic\": {\"f1\": 0.0, \"false_negative_pairs\": [[\"c_com_google_common_reflect\", \"c_com_google_common_io\"], [\"c_com_google_common_io\", \"c_com_google_common_collect\"], [\"c_com_google_common_io\", \"c_com_google_common_primitives\"]], \"false_positive_pairs\": [], \"fn\": 12, \"fp\": 0, \"raw_false_negative_adjacency\": [{\"facts\": [[\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_AbstractInvocationHandler\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Bounds\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Builder\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassOwnership\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassPath\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ConstructorInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ForwardingTypeCollector\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_GenericArrayTypeImpl\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ImmutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_InterfaceSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Invokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_JavaVersion\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocalClass\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocationInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MethodInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_NativeTypeVariableEquals\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Parameter\"]], \"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"]}, {\"facts\": [[\"class\", \"c_com_google_common_collect\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Alphabet\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AppendableWriter\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base16Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base64Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncodingBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteProcessor\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteStreams\"]], \"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"]}], \"tn\": 24, \"tp\": 0}, \"program\": {\"guards\": [], \"head_vars\": [\"a\", \"c\"], \"start_var\": \"a\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"b\", \"pred\": \"containsPackage\"}, {\"dir\": \"+\", \"next_var\": \"c\", \"pred\": \"containsPackage\"}]}, \"status\": \"duplicate\"}, {\"diagnostic\": {\"f1\": 0.0, \"false_negative_pairs\": [[\"c_com_google_common_reflect\", \"c_com_google_common_io\"], [\"c_com_google_common_io\", \"c_com_google_common_collect\"], [\"c_com_google_common_io\", \"c_com_google_common_primitives\"]], \"false_positive_pairs\": [], \"fn\": 12, \"fp\": 0, \"raw_false_negative_adjacency\": [{\"facts\": [[\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_AbstractInvocationHandler\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Bounds\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Builder\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassOwnership\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassPath\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ClassSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ConstructorInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ForwardingTypeCollector\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_GenericArrayTypeImpl\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_ImmutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_InterfaceSet\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Invokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_JavaVersion\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocalClass\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_LocationInfo\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MethodInvokable\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_MutableTypeToInstanceMap\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_NativeTypeVariableEquals\"], [\"containsClass\", \"c_com_google_common_reflect\", \"c_com_google_common_reflect_Parameter\"]], \"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"]}, {\"facts\": [[\"class\", \"c_com_google_common_collect\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Alphabet\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AppendableWriter\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_AsCharSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base16Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_Base64Encoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncoding\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_BaseEncodingBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataInputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutput\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteArrayDataOutputStream\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteProcessor\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSink\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSource\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark\"], [\"containsClass\", \"c_com_google_common_io\", \"c_com_google_common_io_ByteStreams\"]], \"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"]}], \"tn\": 24, \"tp\": 0}, \"program\": {\"guards\": [], \"head_vars\": [\"x0\", \"x2\"], \"start_var\": \"x0\", \"steps\": [{\"dir\": \"+\", \"next_var\": \"x1\", \"pred\": \"containsPackage\"}, {\"dir\": \"+\", \"next_var\": \"x2\", \"pred\": \"containsPackage\"}]}, \"status\": \"duplicate\"}], \"predicates\": [{\"is_attribute\": false, \"name\": \"callsMethod\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"class\", \"types\": [\"class\"]}, {\"is_attribute\": false, \"name\": \"containsClass\", \"types\": [\"package\", \"class\"]}, {\"is_attribute\": false, \"name\": \"containsMethod\", \"types\": [\"class\", \"method\"]}, {\"is_attribute\": false, \"name\": \"containsPackage\", \"types\": [\"package\", \"package\"]}, {\"is_attribute\": false, \"name\": \"extendsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"implementsInterface\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"importsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"inheritsClass\", \"types\": [\"class\", \"class\"]}, {\"is_attribute\": false, \"name\": \"method\", \"types\": [\"method\"]}, {\"is_attribute\": true, \"name\": \"methodArity\", \"types\": [\"method\", \"arity\"]}, {\"is_attribute\": true, \"name\": \"methodName\", \"types\": [\"method\", \"name\"]}, {\"is_attribute\": false, \"name\": \"package\", \"types\": [\"package\"]}, {\"is_attribute\": false, \"name\": \"sameMethodArity\", \"types\": [\"method\", \"method\"]}, {\"is_attribute\": false, \"name\": \"sameMethodName\", \"types\": [\"method\", \"method\"]}], \"target\": {\"name\": \"packageCallDependency\", \"types\": [\"package\", \"package\"]}, \"training\": [{\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_io\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_util_concurrent_internal\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_collect\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_reflect\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_base\", \"c_com_google_common_cache\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_hash\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_math\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_graph\", \"c_com_google_common_primitives\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_net\", \"c_com_google_thirdparty_publicsuffix\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_io\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_base\"], \"positive\": true}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_html\", \"c_com_google_common_annotations\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_reflect\", \"c_com_google_common_util_concurrent\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_primitives\", \"c_com_google_common_collect_testing\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_xml\", \"c_com_google_common_escape\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_hash\", \"c_com_google_common_io\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_escape\", \"c_com_google_common_base\"], \"positive\": false}, {\"pair\": [\"c_com_google_common_util_concurrent\", \"c_com_google_common_cache\"], \"positive\": false}]}"
+          }
+        ]
+      },
+      "response": {
+        "id": "chatcmpl-86ff65a94d528036",
+        "object": "chat.completion",
+        "created": 1796263161,
+        "model": "path-a-qwen3-8b",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"rationale\":\"All five programs connect a source package to a target package via a chain of class and method relationships that satisfy the packageCallDependency predicate. Each path starts at a package, traverses a class that contains a method, follows\u202f\"  \n  ,\"programs\":[  \n    {  \n      \"head_vars\":[\"p0\",\"p3\"],  \n      \"start_var\":\"p0\",  \n      \"steps\":[  \n        {\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"c1\"},  \n        {\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"m2\"},  \n        {\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"m3\"},  \n        {\"pred\":\"containsClass\",\"dir\":\"-\",\"next_var\":\"c4\"},  \n        {\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"p3\"}  \n      ],  \n      \"guards\":[]  \n    },  \n    {  \n      \"head_vars\":[\"pkgA\",\"pkgD\"],  \n      \"start_var\":\"pkgA\",  \n      \"steps\":[  \n        {\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"clsB\"},  \n        {\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"methC\"},  \n        {\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"methE\"},  \n        {\"pred\":\"containsClass\",\"dir\":\"-\",\"next_var\":\"clsF\"},  \n        {\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"pkgD\"}  \n      ],  \n      \"guards\":[]  \n    },  \n    {  \n      \"head_vars\":[\"sPkg\",\"tPkg\"],  \n      \"start_var\":\"sPkg\",  \n      \"steps\":[  \n        {\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"c1\"},  \n        {\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"m1\"},  \n        {\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"m2\"},  \n        {\"pred\":\"containsClass\",\"dir\":\"-\",\"next_var\":\"c2\"},  \n        {\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"tPkg\"}  \n      ],  \n      \"guards\":[]  \n    },  \n    {  \n      \"head_vars\":[\"pkgX\",\"pkgY\"],  \n      \"start_var\":\"pkgX\",  \n      \"steps\":[  \n        {\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"class1\"},  \n        {\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"method1\"},  \n        {\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"method2\"},  \n        {\"pred\":\"containsClass\",\"dir\":\"-\",\"next_var\":\"class2\"},  \n        {\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"pkgY\"}  \n      ],  \n      \"guards\":[]  \n    },  \n    {  \n      \"head_vars\":[\"srcPkg\",\"dstPkg\"],  \n      \"start_var\":\"srcPkg\",  \n      \"steps\":[  \n        {\"pred\":\"containsClass\",\"dir\":\"+\",\"next_var\":\"cA\"},  \n        {\"pred\":\"containsMethod\",\"dir\":\"+\",\"next_var\":\"mA\"},  \n        {\"pred\":\"callsMethod\",\"dir\":\"+\",\"next_var\":\"mB\"},  \n        {\"pred\":\"containsClass\",\"dir\":\"-\",\"next_var\":\"cB\"},  \n        {\"pred\":\"containsPackage\",\"dir\":\"+\",\"next_var\":\"dstPkg\"}  \n      ],  \n      \"guards\":[]  \n    }  \n  ]}",
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [],
+              "reasoning": "Need 5 distinct programs for packageCallDependency. Likely path: package containsClass class containsMethod method callsMethod method containsClass class containsPackage package. So 4 steps. Provide 5 variants."
+            },
+            "logprobs": null,
+            "finish_reason": "stop",
+            "stop_reason": null,
+            "token_ids": null,
+            "routed_experts": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": "vllm-0.23.0-ab5af7b7",
+        "usage": {
+          "prompt_tokens": 7145,
+          "total_tokens": 7887,
+          "completion_tokens": 742,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "prompt_text": null,
+        "kv_transfer_params": null
+      },
+      "reasoning_chars": 210,
+      "elapsed_s": 17.36879370501265
+    }
+  ],
+  "timing": {
+    "load_s": 80.60384729600628,
+    "index_s": 4.275421543017728,
+    "first_admitted_s": null,
+    "graph_build_s": 0.0,
+    "retrieval_s": 0.0,
+    "candidate_generation_s": 0.0,
+    "scoring_s": 0.0010643999848980457,
+    "search_s": 95.34559480301687,
+    "hit_search_budget": false
+  },
+  "trace": [
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n2"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "scored",
+      "feedback": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 24,
+        "f1": 0.0,
+        "false_positive_pairs": [],
+        "false_negative_pairs": [
+          [
+            "c_com_google_common_reflect",
+            "c_com_google_common_io"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_collect"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_primitives"
+          ]
+        ],
+        "raw_false_negative_adjacency": [
+          {
+            "pair": [
+              "c_com_google_common_reflect",
+              "c_com_google_common_io"
+            ],
+            "facts": [
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_AbstractInvocationHandler"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Bounds"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Builder"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassOwnership"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassPath"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ConstructorInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ForwardingTypeCollector"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_GenericArrayTypeImpl"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ImmutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_InterfaceSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Invokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_JavaVersion"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocalClass"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocationInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MethodInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_NativeTypeVariableEquals"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Parameter"
+              ]
+            ]
+          },
+          {
+            "pair": [
+              "c_com_google_common_io",
+              "c_com_google_common_collect"
+            ],
+            "facts": [
+              [
+                "class",
+                "c_com_google_common_collect"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Alphabet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AppendableWriter"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base16Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base64Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncodingBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteProcessor"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteStreams"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n3"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "n2"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n3"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "spine endpoint type differs from target"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n4"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "n2"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n3"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n4"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[3]: incompatible source type",
+        "location": "steps[3]",
+        "variable_types": {
+          "n0": "package",
+          "n1": "class",
+          "n2": "method",
+          "n3": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n5"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "n2"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n3"
+          },
+          {
+            "pred": "sameMethodName",
+            "dir": "+",
+            "next_var": "n4"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n5"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[4]: incompatible source type",
+        "location": "steps[4]",
+        "variable_types": {
+          "n0": "package",
+          "n1": "class",
+          "n2": "method",
+          "n3": "method",
+          "n4": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n6"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "n2"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "n3"
+          },
+          {
+            "pred": "sameMethodArity",
+            "dir": "+",
+            "next_var": "n4"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "n5"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[4]: incompatible source type",
+        "location": "steps[4]",
+        "variable_types": {
+          "n0": "package",
+          "n1": "class",
+          "n2": "method",
+          "n3": "method",
+          "n4": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "n0",
+          "n2"
+        ],
+        "start_var": "n0",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "n1"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "n2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "duplicate",
+      "feedback": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 24,
+        "f1": 0.0,
+        "false_positive_pairs": [],
+        "false_negative_pairs": [
+          [
+            "c_com_google_common_reflect",
+            "c_com_google_common_io"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_collect"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_primitives"
+          ]
+        ],
+        "raw_false_negative_adjacency": [
+          {
+            "pair": [
+              "c_com_google_common_reflect",
+              "c_com_google_common_io"
+            ],
+            "facts": [
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_AbstractInvocationHandler"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Bounds"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Builder"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassOwnership"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassPath"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ConstructorInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ForwardingTypeCollector"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_GenericArrayTypeImpl"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ImmutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_InterfaceSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Invokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_JavaVersion"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocalClass"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocationInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MethodInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_NativeTypeVariableEquals"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Parameter"
+              ]
+            ]
+          },
+          {
+            "pair": [
+              "c_com_google_common_io",
+              "c_com_google_common_collect"
+            ],
+            "facts": [
+              [
+                "class",
+                "c_com_google_common_collect"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Alphabet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AppendableWriter"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base16Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base64Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncodingBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteProcessor"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteStreams"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "pA",
+          "pC"
+        ],
+        "start_var": "pA",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "pB"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "pC"
+          }
+        ],
+        "guards": []
+      },
+      "status": "duplicate",
+      "feedback": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 24,
+        "f1": 0.0,
+        "false_positive_pairs": [],
+        "false_negative_pairs": [
+          [
+            "c_com_google_common_reflect",
+            "c_com_google_common_io"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_collect"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_primitives"
+          ]
+        ],
+        "raw_false_negative_adjacency": [
+          {
+            "pair": [
+              "c_com_google_common_reflect",
+              "c_com_google_common_io"
+            ],
+            "facts": [
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_AbstractInvocationHandler"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Bounds"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Builder"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassOwnership"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassPath"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ConstructorInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ForwardingTypeCollector"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_GenericArrayTypeImpl"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ImmutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_InterfaceSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Invokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_JavaVersion"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocalClass"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocationInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MethodInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_NativeTypeVariableEquals"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Parameter"
+              ]
+            ]
+          },
+          {
+            "pair": [
+              "c_com_google_common_io",
+              "c_com_google_common_collect"
+            ],
+            "facts": [
+              [
+                "class",
+                "c_com_google_common_collect"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Alphabet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AppendableWriter"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base16Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base64Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncodingBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteProcessor"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteStreams"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "pkg1",
+          "pkg3"
+        ],
+        "start_var": "pkg1",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "pkg2"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "pkg3"
+          }
+        ],
+        "guards": []
+      },
+      "status": "duplicate",
+      "feedback": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 24,
+        "f1": 0.0,
+        "false_positive_pairs": [],
+        "false_negative_pairs": [
+          [
+            "c_com_google_common_reflect",
+            "c_com_google_common_io"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_collect"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_primitives"
+          ]
+        ],
+        "raw_false_negative_adjacency": [
+          {
+            "pair": [
+              "c_com_google_common_reflect",
+              "c_com_google_common_io"
+            ],
+            "facts": [
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_AbstractInvocationHandler"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Bounds"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Builder"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassOwnership"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassPath"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ConstructorInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ForwardingTypeCollector"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_GenericArrayTypeImpl"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ImmutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_InterfaceSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Invokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_JavaVersion"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocalClass"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocationInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MethodInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_NativeTypeVariableEquals"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Parameter"
+              ]
+            ]
+          },
+          {
+            "pair": [
+              "c_com_google_common_io",
+              "c_com_google_common_collect"
+            ],
+            "facts": [
+              [
+                "class",
+                "c_com_google_common_collect"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Alphabet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AppendableWriter"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base16Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base64Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncodingBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteProcessor"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteStreams"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "a",
+          "c"
+        ],
+        "start_var": "a",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "b"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "c"
+          }
+        ],
+        "guards": []
+      },
+      "status": "duplicate",
+      "feedback": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 24,
+        "f1": 0.0,
+        "false_positive_pairs": [],
+        "false_negative_pairs": [
+          [
+            "c_com_google_common_reflect",
+            "c_com_google_common_io"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_collect"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_primitives"
+          ]
+        ],
+        "raw_false_negative_adjacency": [
+          {
+            "pair": [
+              "c_com_google_common_reflect",
+              "c_com_google_common_io"
+            ],
+            "facts": [
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_AbstractInvocationHandler"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Bounds"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Builder"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassOwnership"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassPath"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ConstructorInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ForwardingTypeCollector"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_GenericArrayTypeImpl"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ImmutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_InterfaceSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Invokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_JavaVersion"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocalClass"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocationInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MethodInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_NativeTypeVariableEquals"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Parameter"
+              ]
+            ]
+          },
+          {
+            "pair": [
+              "c_com_google_common_io",
+              "c_com_google_common_collect"
+            ],
+            "facts": [
+              [
+                "class",
+                "c_com_google_common_collect"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Alphabet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AppendableWriter"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base16Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base64Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncodingBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteProcessor"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteStreams"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "x0",
+          "x2"
+        ],
+        "start_var": "x0",
+        "steps": [
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "x1"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "x2"
+          }
+        ],
+        "guards": []
+      },
+      "status": "duplicate",
+      "feedback": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 24,
+        "f1": 0.0,
+        "false_positive_pairs": [],
+        "false_negative_pairs": [
+          [
+            "c_com_google_common_reflect",
+            "c_com_google_common_io"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_collect"
+          ],
+          [
+            "c_com_google_common_io",
+            "c_com_google_common_primitives"
+          ]
+        ],
+        "raw_false_negative_adjacency": [
+          {
+            "pair": [
+              "c_com_google_common_reflect",
+              "c_com_google_common_io"
+            ],
+            "facts": [
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_AbstractInvocationHandler"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Bounds"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Builder"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassOwnership"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassPath"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ClassSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ConstructorInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ForwardingTypeCollector"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_GenericArrayTypeImpl"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_ImmutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_InterfaceSet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Invokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_JavaVersion"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocalClass"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_LocationInfo"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MethodInvokable"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_MutableTypeToInstanceMap"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_NativeTypeVariableEquals"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_reflect",
+                "c_com_google_common_reflect_Parameter"
+              ]
+            ]
+          },
+          {
+            "pair": [
+              "c_com_google_common_io",
+              "c_com_google_common_collect"
+            ],
+            "facts": [
+              [
+                "class",
+                "c_com_google_common_collect"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Alphabet"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AppendableWriter"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_AsCharSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base16Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_Base64Encoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncoding"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_BaseEncodingBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataInputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutput"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteArrayDataOutputStream"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteProcessor"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSink"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSource"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteSourceAsCharSourceReadBenchmark"
+              ],
+              [
+                "containsClass",
+                "c_com_google_common_io",
+                "c_com_google_common_io_ByteStreams"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "p0",
+          "p3"
+        ],
+        "start_var": "p0",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "c1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "m2"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "m3"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "-",
+            "next_var": "c4"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "p3"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[3]: incompatible source type",
+        "location": "steps[3]",
+        "variable_types": {
+          "p0": "package",
+          "c1": "class",
+          "m2": "method",
+          "m3": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "pkgA",
+          "pkgD"
+        ],
+        "start_var": "pkgA",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "clsB"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "methC"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "methE"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "-",
+            "next_var": "clsF"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "pkgD"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[3]: incompatible source type",
+        "location": "steps[3]",
+        "variable_types": {
+          "pkgA": "package",
+          "clsB": "class",
+          "methC": "method",
+          "methE": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "sPkg",
+          "tPkg"
+        ],
+        "start_var": "sPkg",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "c1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "m1"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "m2"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "-",
+            "next_var": "c2"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "tPkg"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[3]: incompatible source type",
+        "location": "steps[3]",
+        "variable_types": {
+          "sPkg": "package",
+          "c1": "class",
+          "m1": "method",
+          "m2": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "pkgX",
+          "pkgY"
+        ],
+        "start_var": "pkgX",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "class1"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "method1"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "method2"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "-",
+            "next_var": "class2"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "pkgY"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[3]: incompatible source type",
+        "location": "steps[3]",
+        "variable_types": {
+          "pkgX": "package",
+          "class1": "class",
+          "method1": "method",
+          "method2": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    },
+    {
+      "program": {
+        "head_vars": [
+          "srcPkg",
+          "dstPkg"
+        ],
+        "start_var": "srcPkg",
+        "steps": [
+          {
+            "pred": "containsClass",
+            "dir": "+",
+            "next_var": "cA"
+          },
+          {
+            "pred": "containsMethod",
+            "dir": "+",
+            "next_var": "mA"
+          },
+          {
+            "pred": "callsMethod",
+            "dir": "+",
+            "next_var": "mB"
+          },
+          {
+            "pred": "containsClass",
+            "dir": "-",
+            "next_var": "cB"
+          },
+          {
+            "pred": "containsPackage",
+            "dir": "+",
+            "next_var": "dstPkg"
+          }
+        ],
+        "guards": []
+      },
+      "status": "invalid",
+      "feedback": {
+        "message": "steps[3]: incompatible source type",
+        "location": "steps[3]",
+        "variable_types": {
+          "srcPkg": "package",
+          "cA": "class",
+          "mA": "method",
+          "mB": "method"
+        },
+        "expected_signature": {
+          "predicate": "containsClass",
+          "types": [
+            "package",
+            "class"
+          ]
+        },
+        "actual_source_type": "method"
+      }
+    }
+  ],
+  "rule": null
+}

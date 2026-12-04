@@ -1,0 +1,1794 @@
+{
+  "summary": [
+    {
+      "cell": "class_calls_s0",
+      "primary": {
+        "queries": 48,
+        "tp": 14,
+        "fp": 2,
+        "fn": 2,
+        "tn": 30,
+        "disagreement_rate": 0.08333333333333333
+      },
+      "receiver_diagnostic": {
+        "queries": 48,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "tn": 32,
+        "disagreement_rate": 0.0
+      },
+      "parf_vs_primary_oracle": {
+        "queries": 48,
+        "tp": 14,
+        "fp": 2,
+        "fn": 2,
+        "tn": 30,
+        "disagreement_rate": 0.08333333333333333
+      }
+    },
+    {
+      "cell": "package_calls_s0",
+      "primary": {
+        "queries": 45,
+        "tp": 16,
+        "fp": 2,
+        "fn": 0,
+        "tn": 27,
+        "disagreement_rate": 0.044444444444444446
+      },
+      "receiver_diagnostic": {
+        "queries": 45,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "tn": 29,
+        "disagreement_rate": 0.0
+      },
+      "parf_vs_primary_oracle": {
+        "queries": 45,
+        "tp": 16,
+        "fp": 0,
+        "fn": 2,
+        "tn": 27,
+        "disagreement_rate": 0.044444444444444446
+      }
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "primary": {
+        "queries": 8,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "disagreement_rate": 0.0
+      },
+      "receiver_diagnostic": {
+        "queries": 8,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "disagreement_rate": 0.0
+      },
+      "parf_vs_primary_oracle": {
+        "queries": 8,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "disagreement_rate": 0.0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "cell": "class_calls_s0",
+      "id": "q000",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.DetailNodeTreeStringPrinter",
+        "com.puppycrawl.tools.checkstyle.site.ViolationMessagesMacro"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q001",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.JavaParser",
+        "com.puppycrawl.tools.checkstyle.api.DetailAST"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q002",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.JavaAstVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SingleSemiImportContext"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q003",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding.OneStatementPerLineCheck",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$ProvidesTagContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q004",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$ParameterTypeListContext",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParserVisitor"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q005",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserBaseVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$InterfaceBodyContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q006",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$TypeParameterContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q007",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserBaseVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$BracketsWithExpContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q008",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserBaseVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$EnumDeclarationContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q009",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$BreakStatContext",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserVisitor"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q010",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$AnnotationTypeContext",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$AnnotationTypeElementRestContext"
+      ],
+      "gold": false,
+      "oracle": true,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q011",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$JavadocContext",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$JavadocContext"
+      ],
+      "gold": true,
+      "oracle": false,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q012",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.gui.ParseTreeTableModel",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$QualifiedNameContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q013",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$TypeArgumentContext",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$CaseConstantContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q014",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$MultiLambdaParamContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q015",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.JavaAstVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SyncStatContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q016",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SuperSuffixDotContext",
+        "com.puppycrawl.tools.checkstyle.checks.coding.UnusedLambdaParameterShouldBeUnnamedCheck"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q017",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.AbstractAutomaticBean",
+        "com.puppycrawl.tools.checkstyle.api.SeverityLevel"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q018",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.design.VisibilityModifierCheck",
+        "com.puppycrawl.tools.checkstyle.api.FullIdent"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q019",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$CatchParameterContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q020",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$ReferenceContext",
+        "com.puppycrawl.tools.checkstyle.checks.javadoc.NonEmptyAtclauseDescriptionCheck"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q021",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SwitchLabeledExpressionContext",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SwitchLabeledExpressionContext"
+      ],
+      "gold": true,
+      "oracle": false,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q022",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.JavaAstVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SwitchExpressionOrStatementContext"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q023",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryNullCheckWithInstanceOfCheck",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$TypeArgumentsContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q024",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.indentation.AnnotationArrayInitHandler",
+        "com.puppycrawl.tools.checkstyle.checks.blocks.LeftCurlyCheck"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q025",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParserBaseVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$SnippetBodyContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q026",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.imports.ImportControlCheck",
+        "com.puppycrawl.tools.checkstyle.checks.regexp.MatchSuppressor"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q027",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.design.InterfaceIsTypeCheck",
+        "com.puppycrawl.tools.checkstyle.api.AbstractCheck"
+      ],
+      "gold": false,
+      "oracle": true,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q028",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$InterfaceMethodDeclarationContext",
+        "com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck$MethodFrame"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q029",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$MethodBodyContext",
+        "com.puppycrawl.tools.checkstyle.SarifLogger$RuleKey"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q030",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.SarifLogger",
+        "com.puppycrawl.tools.checkstyle.SarifLogger"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q031",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.AbstractAutomaticBean",
+        "com.puppycrawl.tools.checkstyle.api.Configuration"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q032",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.indentation.DetailAstSet",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$ExprContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q033",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryParenthesesCheck",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q034",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTag",
+        "com.puppycrawl.tools.checkstyle.filters.SuppressionXpathSingleFilter"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q035",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding.SimplifyBooleanExpressionCheck",
+        "com.puppycrawl.tools.checkstyle.utils.TokenUtil"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q036",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.whitespace.AbstractParenPadCheck",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q037",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$ContinueStatContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q038",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.ConfigurationLoader$IgnoredModulesOptions",
+        "com.puppycrawl.tools.checkstyle.gui.TreeTable$2"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q039",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$ClassDefContext",
+        "com.puppycrawl.tools.checkstyle.XpathFileGeneratorAuditListener"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q040",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$VariableAccessContext",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserVisitor"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q041",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserBaseVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$ArgumentsContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q042",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.JavaParser$Options",
+        "com.puppycrawl.tools.checkstyle.checks.imports.AbstractImportRule"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q043",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParserBaseVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsParser$SerialDataTagContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q044",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.utils.XpathUtil",
+        "com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q045",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.JavaAstVisitor",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$SimpleTypeArgumentContext"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q046",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.blocks.EmptyCatchBlockCheck",
+        "com.puppycrawl.tools.checkstyle.api.DetailAST"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "class_calls_s0",
+      "id": "q047",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$ClassDeclarationContext",
+        "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$TypeParametersContext"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q000",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q001",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.annotation",
+        "com.puppycrawl.tools.checkstyle.checks.imports"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q002",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.imports",
+        "com.puppycrawl.tools.checkstyle.checks.metrics"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q003",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q004",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.header",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": true,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q005",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.header",
+        "com.puppycrawl.tools.checkstyle.checks.sizes"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q006",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.whitespace",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q007",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.ant",
+        "com.puppycrawl.tools.checkstyle.checks.design"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q008",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.meta",
+        "com.puppycrawl.tools.checkstyle.utils"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q009",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.regexp",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q010",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.imports",
+        "com.puppycrawl.tools.checkstyle.checks.blocks"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q011",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.annotation",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q012",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath.iterators",
+        "com.puppycrawl.tools.checkstyle.grammar"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q013",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.grammar.java",
+        "com.puppycrawl.tools.checkstyle.utils"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q014",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q015",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding",
+        "com.puppycrawl.tools.checkstyle.checks.naming"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q016",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.naming",
+        "com.puppycrawl.tools.checkstyle.checks.naming"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q017",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.annotation",
+        "com.puppycrawl.tools.checkstyle.checks.annotation"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q018",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.annotation",
+        "com.puppycrawl.tools.checkstyle.checks.coding"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q019",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc",
+        "com.puppycrawl.tools.checkstyle.checks.javadoc"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q020",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath.iterators",
+        "com.puppycrawl.tools.checkstyle.xpath.iterators"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q021",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.naming",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q022",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.metrics",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q023",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.header",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q024",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.annotation",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q025",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath",
+        "com.puppycrawl.tools.checkstyle.utils"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q026",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.regexp",
+        "com.puppycrawl.tools.checkstyle.checks.regexp"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q027",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.imports",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": true,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q028",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc.utils",
+        "com.puppycrawl.tools.checkstyle.filters"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q029",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.ant",
+        "com.puppycrawl.tools.checkstyle.ant"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q030",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.naming",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q031",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc",
+        "com.puppycrawl.tools.checkstyle.checks.naming"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q032",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.imports",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q033",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath",
+        "com.puppycrawl.tools.checkstyle.site"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q034",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc.utils",
+        "com.puppycrawl.tools.checkstyle.api"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q035",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.naming",
+        "com.puppycrawl.tools.checkstyle.grammar"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q036",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath.iterators",
+        "com.puppycrawl.tools.checkstyle.checks.javadoc"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q037",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath",
+        "com.puppycrawl.tools.checkstyle.xpath.iterators"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q038",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.header",
+        "com.puppycrawl.tools.checkstyle.xpath.iterators"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q039",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.regexp",
+        "com.puppycrawl.tools.checkstyle.checks.naming"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q040",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.xpath.iterators",
+        "com.puppycrawl.tools.checkstyle.checks.annotation"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q041",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.regexp",
+        "com.puppycrawl.tools.checkstyle.utils"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q042",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.metrics",
+        "com.puppycrawl.tools.checkstyle.grammar.javadoc"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q043",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.javadoc",
+        "com.puppycrawl.tools.checkstyle.internal.annotation"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "package_calls_s0",
+      "id": "q044",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.checks.coding",
+        "com.puppycrawl.tools.checkstyle"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q000",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.AuditListener",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q001",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q002",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.Context",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q003",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.Filter",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": true,
+      "oracle": true,
+      "receiver_diagnostic": true,
+      "parf": true
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q004",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.FileContents",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q005",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.FileText",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q006",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck$FileContext",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    },
+    {
+      "cell": "policy_exemptions_s0",
+      "id": "q007",
+      "pair": [
+        "com.puppycrawl.tools.checkstyle.api.AbstractViolationReporter",
+        "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+      ],
+      "gold": false,
+      "oracle": false,
+      "receiver_diagnostic": false,
+      "parf": false
+    }
+  ],
+  "domain_differences": {
+    "class": {
+      "archived_pairs": 2139,
+      "codeql_receiver_pairs": 2039,
+      "only_archived": [
+        [
+          "com.puppycrawl.tools.checkstyle.AbstractAutomaticBean$OutputStreamOptions",
+          "com.puppycrawl.tools.checkstyle.AbstractAutomaticBean$OutputStreamOptions"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.Checker",
+          "com.puppycrawl.tools.checkstyle.api.ExternalResourceHolder"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.ConfigurationLoader$IgnoredModulesOptions",
+          "com.puppycrawl.tools.checkstyle.ConfigurationLoader$IgnoredModulesOptions"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.JavaAstVisitor",
+          "com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser$FieldAccessNoIdentContext"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.JavaParser$Options",
+          "com.puppycrawl.tools.checkstyle.JavaParser$Options"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.JavadocCommentsAstVisitor$TextAccumulator",
+          "com.puppycrawl.tools.checkstyle.JavadocCommentsAstVisitor"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.PackageObjectFactory$ModuleLoadOption",
+          "com.puppycrawl.tools.checkstyle.PackageObjectFactory$ModuleLoadOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.PropertyType",
+          "com.puppycrawl.tools.checkstyle.PropertyType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.SarifLogger",
+          "com.puppycrawl.tools.checkstyle.api.SeverityLevel"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.SarifLogger$1",
+          "com.puppycrawl.tools.checkstyle.api.SeverityLevel"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.TreeWalker",
+          "com.puppycrawl.tools.checkstyle.api.ExternalResourceHolder"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.TreeWalker$AstState",
+          "com.puppycrawl.tools.checkstyle.TreeWalker$AstState"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.api.AutomaticBean$OutputStreamOptions",
+          "com.puppycrawl.tools.checkstyle.api.AutomaticBean$OutputStreamOptions"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.LineEndingOption",
+          "com.puppycrawl.tools.checkstyle.checks.LineEndingOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck$ClosingParensOption",
+          "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck$ClosingParensOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck$ElementStyleOption",
+          "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck$ElementStyleOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck$TrailingArrayCommaOption",
+          "com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck$TrailingArrayCommaOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.blocks.BlockOption",
+          "com.puppycrawl.tools.checkstyle.checks.blocks.BlockOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.blocks.LeftCurlyOption",
+          "com.puppycrawl.tools.checkstyle.checks.blocks.LeftCurlyOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.blocks.RightCurlyOption",
+          "com.puppycrawl.tools.checkstyle.checks.blocks.RightCurlyOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.FinalLocalVariableCheck$ScopeData",
+          "com.puppycrawl.tools.checkstyle.checks.coding.FinalLocalVariableCheck"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.MatchXpathCheck",
+          "com.puppycrawl.tools.checkstyle.xpath.AbstractNode"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck$ClassFrame",
+          "com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck$FrameType",
+          "com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck$FrameType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheck$Context",
+          "com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheck"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.UnusedCatchParameterShouldBeUnnamedCheck",
+          "com.puppycrawl.tools.checkstyle.checks.coding.UnusedCatchParameterShouldBeUnnamedCheck$CatchParameterDetails"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.UnusedLambdaParameterShouldBeUnnamedCheck",
+          "com.puppycrawl.tools.checkstyle.checks.coding.UnusedLambdaParameterShouldBeUnnamedCheck$LambdaParameterDetails"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck$TypeDeclDesc",
+          "com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck$VariableDesc"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck",
+          "com.puppycrawl.tools.checkstyle.api.Scope"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheck",
+          "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheck$HeaderFileMetadata",
+          "com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheck"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.imports.AccessResult",
+          "com.puppycrawl.tools.checkstyle.checks.imports.AccessResult"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.imports.ImportOrderOption",
+          "com.puppycrawl.tools.checkstyle.checks.imports.ImportOrderOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.imports.MismatchStrategy",
+          "com.puppycrawl.tools.checkstyle.checks.imports.MismatchStrategy"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.indentation.LineWrappingHandler$LineWrappingOptions",
+          "com.puppycrawl.tools.checkstyle.checks.indentation.LineWrappingHandler$LineWrappingOptions"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck",
+          "com.puppycrawl.tools.checkstyle.JavadocDetailNodeParser"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocContentLocationOption",
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocContentLocationOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocStyleCheck",
+          "com.puppycrawl.tools.checkstyle.api.Scope"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$1",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$1",
+          "com.puppycrawl.tools.checkstyle.utils.TokenUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$10",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$11",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$12",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$12",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$13",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$13",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$14",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$15",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$16",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$16",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$17",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$18",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$18",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$19",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$19",
+          "com.puppycrawl.tools.checkstyle.utils.TokenUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$2",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$2",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$3",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$3",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$4",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$4",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$5",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$6",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$6",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$7",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$7",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$8",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$8",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$9",
+          "com.puppycrawl.tools.checkstyle.api.DetailAST"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$9",
+          "com.puppycrawl.tools.checkstyle.utils.ScopeUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$Type",
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$Type"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTypeCheck",
+          "com.puppycrawl.tools.checkstyle.api.Scope"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTypeCheck",
+          "com.puppycrawl.tools.checkstyle.utils.AnnotationUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocMethodCheck",
+          "com.puppycrawl.tools.checkstyle.api.Scope"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocTypeCheck",
+          "com.puppycrawl.tools.checkstyle.api.Scope"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocTypeCheck",
+          "com.puppycrawl.tools.checkstyle.utils.AnnotationUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.metrics.AbstractClassCouplingCheck$ClassContext",
+          "com.puppycrawl.tools.checkstyle.checks.metrics.AbstractClassCouplingCheck"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck$Context",
+          "com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.whitespace.PadOption",
+          "com.puppycrawl.tools.checkstyle.checks.whitespace.PadOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.whitespace.WrapOption",
+          "com.puppycrawl.tools.checkstyle.checks.whitespace.WrapOption"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.filters.SuppressWithNearbyTextFilter",
+          "com.puppycrawl.tools.checkstyle.filters.SuppressWithNearbyTextFilter$Suppression"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.filters.SuppressWithPlainTextCommentFilter",
+          "com.puppycrawl.tools.checkstyle.filters.SuppressWithPlainTextCommentFilter$Suppression"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.filters.SuppressWithPlainTextCommentFilter$SuppressionType",
+          "com.puppycrawl.tools.checkstyle.filters.SuppressWithPlainTextCommentFilter$SuppressionType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.filters.SuppressionCommentFilter$TagType",
+          "com.puppycrawl.tools.checkstyle.filters.SuppressionCommentFilter$TagType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.Main",
+          "com.puppycrawl.tools.checkstyle.gui.Main"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame$FileSelectionAction",
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame$ReloadAction",
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.MainFrameModel$ParseMode",
+          "com.puppycrawl.tools.checkstyle.gui.MainFrameModel$ParseMode"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable$1",
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable$2",
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable$TreeTableCellEditor",
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.TreeTableModelAdapter$UpdatingTreeExpansionListener",
+          "com.puppycrawl.tools.checkstyle.gui.TreeTableModelAdapter"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.meta.ModuleType",
+          "com.puppycrawl.tools.checkstyle.meta.ModuleType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries$1",
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries$1",
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries$1"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries$2",
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries$2",
+          "com.puppycrawl.tools.checkstyle.site.AllCheckSummaries$2"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.PropertyDetails$TokenPropertyType",
+          "com.puppycrawl.tools.checkstyle.site.PropertyDetails$TokenPropertyType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.SiteUtil",
+          "com.puppycrawl.tools.checkstyle.PropertyType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.site.SiteUtil",
+          "com.puppycrawl.tools.checkstyle.XdocsPropertyType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.utils.CheckUtil",
+          "com.puppycrawl.tools.checkstyle.utils.CommonUtil"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.utils.JavadocUtil$JavadocTagType",
+          "com.puppycrawl.tools.checkstyle.utils.JavadocUtil$JavadocTagType"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.utils.XpathUtil",
+          "com.puppycrawl.tools.checkstyle.xpath.ElementNode"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.xpath.RootNode",
+          "com.puppycrawl.tools.checkstyle.xpath.RootNode"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.DescendantIterator",
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.DescendantIterator"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.DescendantIterator$StartWith",
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.DescendantIterator$StartWith"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.FollowingIterator",
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.FollowingIterator"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.PrecedingIterator",
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.PrecedingIterator"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.ReverseListIterator",
+          "com.puppycrawl.tools.checkstyle.xpath.iterators.ReverseListIterator"
+        ]
+      ],
+      "only_codeql": [
+        [
+          "com.puppycrawl.tools.checkstyle.JavadocCommentsAstVisitor$TextAccumulator",
+          "com.puppycrawl.tools.checkstyle.JavadocCommentsAstVisitor$TextAccumulator"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.FinalLocalVariableCheck$ScopeData",
+          "com.puppycrawl.tools.checkstyle.checks.coding.FinalLocalVariableCheck$ScopeData"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheck$Context",
+          "com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheck$Context"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck$Context",
+          "com.puppycrawl.tools.checkstyle.checks.metrics.BooleanExpressionComplexityCheck$Context"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.filters.SuppressionXpathFilter",
+          "com.puppycrawl.tools.checkstyle.filters.SuppressionXpathFilter"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame$FileSelectionAction",
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame$FileSelectionAction"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame$ReloadAction",
+          "com.puppycrawl.tools.checkstyle.gui.MainFrame$ReloadAction"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable$TreeTableCellEditor",
+          "com.puppycrawl.tools.checkstyle.gui.TreeTable$TreeTableCellEditor"
+        ],
+        [
+          "com.puppycrawl.tools.checkstyle.gui.TreeTableModelAdapter$UpdatingTreeExpansionListener",
+          "com.puppycrawl.tools.checkstyle.gui.TreeTableModelAdapter$UpdatingTreeExpansionListener"
+        ]
+      ]
+    },
+    "package": {
+      "archived_pairs": 104,
+      "codeql_receiver_pairs": 103,
+      "only_archived": [
+        [
+          "com.puppycrawl.tools.checkstyle.checks.coding",
+          "com.puppycrawl.tools.checkstyle.xpath"
+        ]
+      ],
+      "only_codeql": []
+    }
+  },
+  "scope": "Re-executed CodeQL queries on retained independently extracted base/mutated databases",
+  "receiver_scope": "Previously defined post-hoc frontend diagnostic retained with primary declaration semantics"
+}

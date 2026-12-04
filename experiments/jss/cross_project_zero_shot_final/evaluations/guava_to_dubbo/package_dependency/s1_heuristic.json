@@ -1,0 +1,1130 @@
+{
+  "source": "guava",
+  "family": "package_dependency",
+  "seed": 1,
+  "provider": "heuristic",
+  "status": "completed",
+  "directory": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/guava/package_dependency/s1/heuristic",
+  "library": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/guava/package_dependency/s1/heuristic/rules.json",
+  "library_sha256": "3137fb77a2e839415367d61c9448418eb330f5950554f2f7777c085963d5a97f",
+  "training_queries_sha256": "f01c27450c0d5756f674f2ee2b87bdb7aa12b12c02f07eb9e694f811af5ecec8",
+  "target_project": "dubbo",
+  "admitted": true,
+  "tp": 20,
+  "fp": 0,
+  "fn": 0,
+  "tn": 40,
+  "recall": 1.0,
+  "negative_non_support": 1.0,
+  "accuracy": 1.0,
+  "test_queries": 60,
+  "target_labels_used_for_learning": false,
+  "rows": [
+    {
+      "query": "relation(c_org_apache_dubbo_config_spring6_beans_factory_aot,c_org_apache_dubbo_config_spring6_beans_factory_annotation)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 22,
+        "edb_candidate_count": 28,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring,c_org_springframework_context)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 101,
+        "edb_candidate_count": 465,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_common_lang,c_org_apache_dubbo_common_function_ThrowableAction)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 7,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_metrics_prometheus,c_org_apache_dubbo_rpc_model)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 54,
+        "edb_candidate_count": 100,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_config_context,c_org_apache_dubbo_common_utils)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 117,
+        "edb_candidate_count": 224,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_protocol_dubbo_pu,c_java_lang_Math)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 41,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_cluster_router_file,c_java_io)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 15,
+        "edb_candidate_count": 25,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_cluster_support_wrapper,c_org_apache_dubbo_common_constants)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 97,
+        "edb_candidate_count": 606,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_validation_filter,c_org_apache_dubbo_validation)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 15,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_remoting_http3_netty4,c_io_netty_handler_codec_http2)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 81,
+        "edb_candidate_count": 152,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_metadata_annotation_processing_util,c_org_apache_dubbo_common_logger)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 79,
+        "edb_candidate_count": 630,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_common_timer,c_org_apache_dubbo_common_logger)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 54,
+        "edb_candidate_count": 464,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_protocol,c_org_apache_dubbo_rpc_listener)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 15,
+        "edb_candidate_count": 19,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_common,c_org_apache_dubbo_common_serialization)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 9,
+        "edb_candidate_count": 12,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_remoting_transport,c_org_apache_dubbo_remoting_utils_UrlUtils)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 9,
+        "edb_candidate_count": 11,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_cluster_governance,c_org_apache_dubbo_common_extension_ExtensionScope)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 10,
+        "edb_candidate_count": 14,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_spring_boot_actuate_health,c_org_springframework_boot_actuate_health)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 14,
+        "edb_candidate_count": 30,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 2,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 3,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_com_alibaba_dubbo_common_extension,c_org_apache_dubbo_common_extension)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_cluster_router_condition_matcher_argument,c_org_apache_dubbo_rpc_cluster)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 20,
+        "edb_candidate_count": 34,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 1,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_monitor_support,c_org_apache_dubbo_rpc_Constants)",
+      "gold": true,
+      "supported": true,
+      "search_stats": {
+        "goal_calls": 46,
+        "edb_candidate_count": 86,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 2,
+        "termination_reason": "proof_found"
+      }
+    },
+    {
+      "query": "relation(c_DubboConfigApplicationListener,c_org_springframework_boot_web_client)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_EchoService,c_org_apache_dubbo_rpc_executor)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_ElementKind,c_org_apache_dubbo_registry_nacos_NacosServiceName)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Enum,c_DefaultHttp11ServerTransportListenerFactory)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_HttpVersion,c_org_apache_dubbo_auth_exception)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_RegistryProtocol,c_org_apache_dubbo_metrics_model)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_Temporal,c_org_apache_dubbo_common_beans)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_URLConnectionSender,c_com_alibaba_nacos_shaded_com_google_common)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_com_google_gson_reflect,c_org_springframework_aot)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_io_netty_handler_codec,c_org_apache_dubbo_metadata_definition_model_TypeDefinition)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 6,
+        "edb_candidate_count": 6,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_io_netty_handler_codec_http2_Http2Exception,c_org_apache_dubbo_registry_Constants)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_io_netty_handler_codec_http_multipart,c_org_apache_dubbo_metrics_metadata_collector)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 7,
+        "edb_candidate_count": 9,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_io_netty_util_concurrent,c_org_apache_dubbo_validation_support_jvalidation)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 7,
+        "edb_candidate_count": 5,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_io_opentelemetry,c_org_yaml_snakeyaml)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_io_opentelemetry_context_propagation,c_org_apache_dubbo_common_profiler)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_javax_ws_rs_container,c_DeadlineFuture)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_commons_compress_compressors_bzip2,c_com_alibaba_dubbo_cache_support)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_curator_x,c_javax_servlet)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_common_deploy_DeployState,c_org_apache_dubbo_remoting_zookeeper)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_common_utils_MethodUtils,c_org_apache_dubbo_rpc_protocol_tri_rest_support)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_common_utils_StringConstantFieldValuePredicate,c_org_apache_dubbo_remoting_http3)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_config_spring6_beans_factory_annotation,c_zipkin2_codec)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 9,
+        "edb_candidate_count": 44,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_demo_rest_api_config,c_org_apache_dubbo_metadata_annotation)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_metadata_annotation_processing_util,c_org_apache_dubbo_rpc_proxy_javassist)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_metadata_definition_model_TypeDefinition,c_org_apache_dubbo_rpc_cluster_configurator_parser_model_ConfiguratorConfig)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 5,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_remoting_exchange_codec,c_java_beans)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 9,
+        "edb_candidate_count": 47,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_remoting_transport_dispatcher_execution,c_org_apache_dubbo_rpc_protocol_tri_service)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 12,
+        "edb_candidate_count": 14,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_cluster_configurator,c_org_apache_dubbo_config_spring_util_DubboBeanUtils)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_cluster_router_mesh_rule_virtualservice_destination,c_org_apache_dubbo_config_spring_util_DubboBeanUtils)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_protocol_tri_h3_grpc,c_Call)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_spring_security_model,c_org_apache_dubbo_config_spring_util_EnvironmentUtils)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 3,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_tracing_tracer_otel,c_org_apache_dubbo_remoting_transport_netty4_ssl)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 13,
+        "edb_candidate_count": 19,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_tracing_utils_ObservationSupportUtil,c_Filter)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_codehaus_plexus_util_xml,c_org_apache_logging_log4j_core)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_springframework_boot_autoconfigure,c_StreamByteDistributor)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 4,
+        "edb_candidate_count": 2,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_springframework_boot_context_properties_bind_handler,c_com_alibaba_nacos_shaded_io_grpc_netty_shaded_io_netty_channel_socket)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_springframework_security_jackson2,c_org_apache_dubbo_rpc_cluster_filter)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 3,
+        "edb_candidate_count": 1,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_springframework_util,c_com_ctrip)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_springframework_web_bind_annotation,c_com_google_rpc)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 11,
+        "edb_candidate_count": 15,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    },
+    {
+      "query": "relation(c_org_w3c,c_org_apache_dubbo_config_bootstrap)",
+      "gold": false,
+      "supported": false,
+      "search_stats": {
+        "goal_calls": 2,
+        "edb_candidate_count": 0,
+        "depth_limit_hits": 0,
+        "cycle_prunes": 0,
+        "state_limit_hits": 0,
+        "proof_limit_hits": 0,
+        "max_depth_observed": 1,
+        "normal_completion": true,
+        "proofs_found": 0,
+        "termination_reason": "exhausted_no_proof"
+      }
+    }
+  ],
+  "proof_samples": [
+    {
+      "query": "relation(c_org_apache_dubbo_config_spring6_beans_factory_aot,c_org_apache_dubbo_config_spring6_beans_factory_annotation)",
+      "proof": {
+        "binding": {
+          "A_R1": "c_org_apache_dubbo_config_spring6_beans_factory_aot",
+          "B_R1": "c_org_apache_dubbo_config_spring6_beans_factory_annotation",
+          "V1_R1": "c_org_apache_dubbo_config_spring6_beans_factory_aot_ReferencedFieldValueResolver",
+          "V2_R1": "c_org_apache_dubbo_config_spring6_beans_factory_annotation_ReferenceAnnotationWithAotBeanPostProcessor"
+        },
+        "score": 1.0,
+        "trace": {
+          "kind": "derived_rule",
+          "goal": "relation(c_org_apache_dubbo_config_spring6_beans_factory_aot,c_org_apache_dubbo_config_spring6_beans_factory_annotation)",
+          "rule": "relation(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/guava/package_dependency/s1/heuristic/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "containsClass(c_org_apache_dubbo_config_spring6_beans_factory_aot,c_org_apache_dubbo_config_spring6_beans_factory_aot_ReferencedFieldValueResolver)",
+              "fact": "containsClass(c_org_apache_dubbo_config_spring6_beans_factory_aot,c_org_apache_dubbo_config_spring6_beans_factory_aot_ReferencedFieldValueResolver)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "containsClass(c_org_apache_dubbo_config_spring6_beans_factory_annotation,c_org_apache_dubbo_config_spring6_beans_factory_annotation_ReferenceAnnotationWithAotBeanPostProcessor)",
+              "fact": "containsClass(c_org_apache_dubbo_config_spring6_beans_factory_annotation,c_org_apache_dubbo_config_spring6_beans_factory_annotation_ReferenceAnnotationWithAotBeanPostProcessor)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "importsClass(c_org_apache_dubbo_config_spring6_beans_factory_aot_ReferencedFieldValueResolver,c_org_apache_dubbo_config_spring6_beans_factory_annotation_ReferenceAnnotationWithAotBeanPostProcessor)",
+              "fact": "importsClass(c_org_apache_dubbo_config_spring6_beans_factory_aot_ReferencedFieldValueResolver,c_org_apache_dubbo_config_spring6_beans_factory_annotation_ReferenceAnnotationWithAotBeanPostProcessor)",
+              "score": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "query": "relation(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring,c_org_springframework_context)",
+      "proof": {
+        "binding": {
+          "A_R2": "c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring",
+          "B_R2": "c_org_springframework_context",
+          "V2_R2": "c_org_springframework_context_ApplicationContext",
+          "V1_R2": "c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring_SpringRestToolKit"
+        },
+        "score": 1.0,
+        "trace": {
+          "kind": "derived_rule",
+          "goal": "relation(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring,c_org_springframework_context)",
+          "rule": "relation(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2) [0.930].",
+          "rule_f1": 1.0,
+          "score": 1.0,
+          "confidence_aggregation": "min",
+          "depth": 0,
+          "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/cross_project_zero_shot_final/learn_sliced/guava/package_dependency/s1/heuristic/summary.json",
+          "subproofs": [
+            {
+              "kind": "edb_fact",
+              "goal": "containsClass(c_org_springframework_context,c_org_springframework_context_ApplicationContext)",
+              "fact": "containsClass(c_org_springframework_context,c_org_springframework_context_ApplicationContext)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "containsClass(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring,c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring_SpringRestToolKit)",
+              "fact": "containsClass(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring,c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring_SpringRestToolKit)",
+              "score": 1.0
+            },
+            {
+              "kind": "edb_fact",
+              "goal": "importsClass(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring_SpringRestToolKit,c_org_springframework_context_ApplicationContext)",
+              "fact": "importsClass(c_org_apache_dubbo_rpc_protocol_tri_rest_support_spring_SpringRestToolKit,c_org_springframework_context_ApplicationContext)",
+              "score": 1.0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

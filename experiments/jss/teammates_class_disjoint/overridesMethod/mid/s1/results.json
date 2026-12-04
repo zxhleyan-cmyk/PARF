@@ -1,0 +1,621 @@
+{
+  "target": "overridesMethod",
+  "scope": "mid",
+  "split": "s1",
+  "admitted": true,
+  "rules": [
+    "overridesMethod(A,B) :- containsMethod(V1,A),containsClass(V2,V1),containsClass(V2,V3),containsMethod(V3,B),methodName(A,C2),methodName(B,C2) [0.793]."
+  ],
+  "test_positive": 40,
+  "test_negative": 80,
+  "tp": 31,
+  "fp": 15,
+  "fn": 9,
+  "tn": 65,
+  "supported_recall": 0.775,
+  "negative_non_support": 0.8125,
+  "accuracy": 0.8,
+  "source_overlap": 0,
+  "rows": [
+    {
+      "query": "overridesMethod(teammates_logic_api_LogicExtension_getFeedbackQuestion_String_String_int,teammates_logic_api_Logic_getFeedbackQuestion_String_String_int)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_LogicExtension_getFeedbackResponse_String_String_String,teammates_logic_api_Logic_getFeedbackResponse_String_String_String)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_LogicExtension_getFeedbackResponseComment_String_String_Instant,teammates_logic_api_Logic_getFeedbackResponseComment_String_String_Date)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_LogicExtension_getFeedbackResponsesForQuestion_String,teammates_logic_api_Logic_getFeedbackResponsesForQuestion_String)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_MockEmailSender_sendEmail_EmailWrapper,teammates_logic_api_EmailSender_sendEmail_EmailWrapper)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_MockLogsProcessor_createFeedbackSessionLog_String_UUID_UUID_String,teammates_logic_api_LogsProcessor_createFeedbackSessionLog_String_String_String_String)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_MockTaskQueuer_addDeferredTask_String_String_Map_Object_long,teammates_logic_api_TaskQueuer_addDeferredTask_String_String_Map_Object_long)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_FeedbackResponsesLogicTest_prepareTestData,teammates_logic_core_BaseLogicTest_prepareTestData)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_external_EmptyAuthService_generateLoginLink_String_String,teammates_logic_external_AuthService_generateLoginLink_String_String)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_external_FirebaseAuthService_generateLoginLink_String_String,teammates_logic_external_AuthService_generateLoginLink_String_String)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_CoursesDb_getEntity_CourseAttributes,teammates_storage_api_EntitiesDb_getEntity_A)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_CoursesDb_makeAttributes_Course,teammates_storage_api_EntitiesDb_makeAttributes_Collection)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackQuestionsDb_makeAttributes_FeedbackQuestion,teammates_storage_api_EntitiesDb_makeAttributes_Collection)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_load,teammates_storage_api_EntitiesDb_load)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_makeAttributes_FeedbackResponseComment,teammates_storage_api_EntitiesDb_makeAttributes_Collection)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_makeAttributes_FeedbackResponseComment,teammates_storage_api_EntitiesDb_makeAttributes_E)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_NotificationsDb_makeAttributes_Notification,teammates_storage_api_EntitiesDb_makeAttributes_Collection)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_deleteEntity_StudentProfileAttributes,teammates_storage_api_EntitiesDb_deleteEntity_A)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_deleteEntity_StudentProfileAttributes,teammates_storage_api_EntitiesDb_deleteEntity_Key)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_deleteEntity_StudentProfileAttributes,teammates_storage_api_EntitiesDb_deleteEntity_List_Key)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_getEntity_StudentProfileAttributes,teammates_storage_api_EntitiesDb_getEntity_A)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_getEntityQueryKeys_StudentProfileAttributes,teammates_storage_api_EntitiesDb_getEntityQueryKeys_A)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_load,teammates_storage_api_EntitiesDb_load)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_AccountRequestSearchDocument_getSearchableFields,teammates_storage_search_SearchDocument_getSearchableFields)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_InstructorSearchDocument_getSearchableFields,teammates_storage_search_SearchDocument_getSearchableFields)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_StudentSearchManager_createDocument_StudentAttributes,teammates_storage_search_SearchManager_createDocument_T)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_StudentSearchManager_sortResult_List,teammates_storage_search_SearchManager_sortResult_List)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Account_getInvalidityInfo,teammates_storage_sqlentity_BaseEntity_getInvalidityInfo)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_FeedbackResponseComment_getInvalidityInfo,teammates_storage_sqlentity_BaseEntity_getInvalidityInfo)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Instructor_getSection,teammates_storage_sqlentity_User_getSection)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Student_getTeamName,teammates_storage_sqlentity_User_getTeamName)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackContributionQuestion_getQuestionDetailsCopy,teammates_storage_sqlentity_FeedbackQuestion_getQuestionDetailsCopy)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankOptionsQuestion_getQuestionDetailsCopy,teammates_storage_sqlentity_FeedbackQuestion_getQuestionDetailsCopy)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankOptionsQuestion_setQuestionDetails_FeedbackQuestionDetails,teammates_storage_sqlentity_FeedbackQuestion_setQuestionDetails_FeedbackQuestionDetails)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankOptionsQuestion_toString,teammates_storage_sqlentity_FeedbackQuestion_toString)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankRecipientsQuestion_setQuestionDetails_FeedbackQuestionDetails,teammates_storage_sqlentity_FeedbackQuestion_setQuestionDetails_FeedbackQuestionDetails)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackMsqResponse_getFeedbackResponseDetailsCopy,teammates_storage_sqlentity_FeedbackResponse_getFeedbackResponseDetailsCopy)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackMsqResponse_toString,teammates_storage_sqlentity_FeedbackResponse_toString)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackRankOptionsResponse_getFeedbackResponseDetailsCopy,teammates_storage_sqlentity_FeedbackResponse_getFeedbackResponseDetailsCopy)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackRankOptionsResponse_toString,teammates_storage_sqlentity_FeedbackResponse_toString)",
+      "gold": true,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_logic_api_LogicExtension_getFeedbackResponse_String_String_String,teammates_logic_api_Logic_searchFeedbackResponseComments_String_List)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_DeadlineExtensionsLogicTest_prepareTestData,teammates_logic_core_FeedbackSessionsLogicTest_prepareTestData)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_FeedbackSessionsLogic_initLogicDependencies,teammates_logic_core_CoursesLogic_initLogicDependencies)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_ProfilesLogic_inst,teammates_storage_api_UsageStatisticsDb_inst)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_StudentsLogic_inst,teammates_logic_core_FeedbackSessionsLogic_inst)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_StudentsLogicTest_testVerifyAllStudentsExistInCourse,teammates_logic_core_BaseLogicTest_prepareTestData)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_logic_core_UsageStatisticsLogic_inst,teammates_storage_sqlapi_UsersDb_inst)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_CoursesDb_getCourse_String,teammates_storage_api_EntitiesDb_hasExistingEntities_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_CoursesDb_makeAttributes_Course,teammates_storage_api_EntitiesDb_deleteEntities_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackQuestionsDb_getEntityQueryKeys_FeedbackQuestionAttributes,teammates_storage_api_EntitiesDb_deleteEntities_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackQuestionsDb_getFeedbackQuestion_String,teammates_storage_api_EntitiesDb_deleteEntity_Key)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackQuestionsDb_inst,teammates_storage_api_EntitiesDb_deleteDocument_String_String)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackQuestionsDb_load,teammates_storage_api_EntitiesDb_makeKeyFromWebSafeString_String)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_getFeedbackResponseComment_long,teammates_storage_api_EntitiesDb_makeAttributes_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_getFeedbackResponseComment_long,teammates_storage_api_EntitiesDb_saveEntity_E_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_getFeedbackResponseCommentEntity_Long,teammates_storage_api_EntitiesDb_putDocument_String_SearchDocument)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_getFeedbackResponseCommentEntity_long,teammates_storage_api_EntitiesDb_flush)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_updateFeedbackResponseComment_FeedbackResponseCommentAttributes,teammates_storage_api_EntitiesDb_makeAttributes_E)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackResponseCommentsDb_updateGiverEmailOfFeedbackResponseComments_String_String_String,teammates_storage_api_EntitiesDb_getEntity_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackSessionsDb_deleteFeedbackSession_String_String,teammates_storage_api_EntitiesDb_hasExistingEntities_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackSessionsDb_deleteFeedbackSession_String_String,teammates_storage_api_EntitiesDb_saveEntity_E)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackSessionsDb_getFeedbackSessionEntitiesPossiblyNeedingOpenedEmail,teammates_storage_api_EntitiesDb_deleteEntities_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackSessionsDb_getFeedbackSessionsPossiblyNeedingClosingEmail,teammates_storage_api_EntitiesDb_putDocument_String_SearchDocument)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_FeedbackSessionsDb_updateFeedbackSession_FeedbackSessionAttributes,teammates_storage_api_EntitiesDb_saveEntity_E_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_getAllStudentProfiles,teammates_storage_api_EntitiesDb_createEntityWithoutExistenceCheck_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_getEntityQueryKeysForLegacyData_StudentProfileAttributes,teammates_storage_api_EntitiesDb_hasExistingEntities_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_getStudentProfileEntityFromDb_String,teammates_storage_api_EntitiesDb_saveEntitiesDeferred_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_ProfilesDb_hasNoNewChangesToProfile_StudentProfileAttributes_StudentProfile,teammates_storage_api_EntitiesDb_deleteEntityDirect_E_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_createStudent_StudentAttributes_boolean,teammates_storage_api_EntitiesDb_deleteEntity_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_createStudentWithoutDocument_StudentAttributes,teammates_storage_api_EntitiesDb_saveEntity_E_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getAllCourseStudents,teammates_storage_api_EntitiesDb_hasExistingEntities_A)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getCourseStudentEntities,teammates_storage_api_EntitiesDb_makeKeyOrNullFromWebSafeString_String)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getCourseStudentEntityForEmail_String_String,teammates_storage_api_EntitiesDb_putDocument_String_SearchDocument)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getCourseStudentForEmailQuery_String_String,teammates_storage_api_EntitiesDb_deletePicture_BlobKey)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getCourseStudentsForCourseQuery_String_int,teammates_storage_api_EntitiesDb_deleteEntity_List_Key)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getNumberOfStudentsForCourse_String,teammates_storage_api_EntitiesDb_flush)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getStudentForEmail_String_String,teammates_storage_api_EntitiesDb_makeAttributesOrNull_E)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_getStudentForGoogleId_String_String,teammates_storage_api_EntitiesDb_deleteEntity_List_Key)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_recreateStudentWithNewEmail_CourseStudent_String_CourseStudent_boolean_boolean_String_String,teammates_storage_api_EntitiesDb_createEntitiesDeferred_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_updateStudentWithoutSearchability_String_String_String_String_String_String_String_String,teammates_storage_api_EntitiesDb_makeAttributes_E)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_StudentsDb_verifyStudentExists_String_String,teammates_storage_api_EntitiesDb_saveEntitiesDeferred_Collection)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_api_UsageStatisticsDb_inst,teammates_storage_api_EntitiesDb_deleteEntity_List_Key)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_entity_CourseStudent_setCreatedAt_Instant,teammates_storage_entity_FeedbackResponse_setCreatedAt_Instant)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_entity_FeedbackResponse_setCreatedAt_Instant,teammates_storage_entity_Instructor_setCreatedAt_Instant)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_entity_Instructor_getUpdatedAt,teammates_storage_sqlentity_FeedbackQuestion_getUpdatedAt)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_entity_Notification_getStartTime,teammates_storage_entity_FeedbackSession_getStartTime)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_entity_Notification_setEndTime_Instant,teammates_storage_entity_DeadlineExtension_setEndTime_Instant)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_InstructorSearchTest_testSearchInstructor_noSearchService_shouldThrowException,teammates_storage_search_BaseSearchTest_prepareTestData)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_SearchQuery_toString,teammates_storage_sqlentity_FeedbackResponseComment_toString)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_StudentSearchManager_getAttributeFromDocument_SolrDocument,teammates_storage_search_SearchManager_convertDocumentToAttributes_List)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_search_StudentSearchManager_searchStudents_String_List,teammates_storage_search_SearchManager_searchDocuments_String_Query)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_AccountRequestsDb_inst,teammates_storage_sqlapi_FeedbackResponseCommentsDb_inst)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_DeadlineExtensionsDb_createDeadlineExtension_DeadlineExtension,teammates_storage_sqlapi_EntitiesDb_merge_T)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_DeadlineExtensionsDbTest_setUpMethod,teammates_storage_sqlapi_AccountRequestsDbTest_setUpMethod)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_FeedbackResponseCommentsDb_inst,teammates_logic_api_RecaptchaVerifier_inst)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_UsageStatisticsDbTest_setUpMethod,teammates_storage_sqlapi_FeedbackSessionsDbTest_setUpMethod)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_UsersDb_getAllUsersByGoogleId_String,teammates_storage_sqlapi_EntitiesDb_persist_BaseEntity)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlapi_UsersDbTest_setUp,teammates_storage_sqlsearch_InstructorSearchManagerTest_setUp)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Account_equals_Object,teammates_storage_sqlentity_FeedbackResponse_equals_Object)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_AccountRequest_setComments_String,teammates_storage_entity_CourseStudent_setComments_String)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Course_getInstitute,teammates_storage_sqlentity_BaseEntity_getInvalidityInfo)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_FeedbackResponseComment_getUpdatedAt,teammates_storage_sqlentity_Section_getUpdatedAt)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_FeedbackSessionLog_toString,teammates_storage_sqlentity_BaseEntity_isValid)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Instructor_getSectionsWithPrivilege_String,teammates_storage_sqlentity_User_setId_UUID)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Instructor_setDisplayName_String,teammates_storage_sqlentity_User_setUpdatedAt_Instant)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Student_toString,teammates_storage_sqlentity_ReadNotification_toString)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_Student_toString,teammates_storage_sqlentity_responses_FeedbackTextResponse_toString)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_UsageStatistics_getInvalidityInfo,teammates_storage_sqlentity_DeadlineExtension_getInvalidityInfo)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_UsageStatistics_hashCode,teammates_storage_sqlentity_Team_hashCode)",
+      "gold": false,
+      "supported": true
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_User_setCourse_Course,teammates_storage_sqlentity_BaseEntity_getCreatedAt)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackContributionQuestion_getFeedbackQuestionDetails,teammates_storage_sqlentity_FeedbackQuestion_getRecipientType)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackContributionQuestion_setQuestionDetails_FeedbackQuestionDetails,teammates_storage_sqlentity_FeedbackQuestion_getShowRecipientNameTo)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankOptionsQuestion_getFeedbackQuestionDetails,teammates_storage_sqlentity_FeedbackQuestion_getRecipientType)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankOptionsQuestion_toString,teammates_storage_sqlentity_FeedbackQuestion_getDescription)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankRecipientsQuestion_toString,teammates_storage_sqlentity_responses_FeedbackMsqResponse_toString)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackRankRecipientsQuestion_toString,teammates_storage_sqlentity_responses_FeedbackTextResponse_toString)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_questions_FeedbackTextQuestion_getFeedbackQuestionDetails,teammates_storage_sqlentity_FeedbackQuestion_getShowRecipientNameTo)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackConstantSumResponse_getFeedbackResponseDetailsCopy,teammates_storage_sqlentity_FeedbackResponse_getRecipientSectionName)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackConstantSumResponse_toString,teammates_storage_sqlentity_FeedbackQuestion_toString)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "overridesMethod(teammates_storage_sqlentity_responses_FeedbackMsqResponse_toString,teammates_storage_sqlentity_Course_toString)",
+      "gold": false,
+      "supported": false
+    }
+  ]
+}

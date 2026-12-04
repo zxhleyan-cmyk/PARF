@@ -1,0 +1,177 @@
+{
+  "type": "object",
+  "properties": {
+    "rationale": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "programs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "head_vars": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "start_var": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pred": {
+                  "type": "string"
+                },
+                "dir": {
+                  "type": "string",
+                  "enum": [
+                    "+",
+                    "-"
+                  ]
+                },
+                "next_var": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                }
+              },
+              "required": [
+                "pred",
+                "dir",
+                "next_var"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 5
+          },
+          "guards": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "unary"
+                      ]
+                    },
+                    "pred": {
+                      "type": "string"
+                    },
+                    "var": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "pred",
+                    "var"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "chord"
+                      ]
+                    },
+                    "pred": {
+                      "type": "string"
+                    },
+                    "vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "dir": {
+                      "type": "string",
+                      "enum": [
+                        "+",
+                        "-"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "pred",
+                    "vars",
+                    "dir"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "attr_eq"
+                      ]
+                    },
+                    "attr": {
+                      "type": "string",
+                      "enum": [
+                        "methodArity",
+                        "methodName"
+                      ]
+                    },
+                    "vars": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z_][A-Za-z_0-9]*$"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "attr",
+                    "vars"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "minItems": 0,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "head_vars",
+          "start_var",
+          "steps",
+          "guards"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 5
+    }
+  },
+  "required": [
+    "rationale",
+    "programs"
+  ],
+  "additionalProperties": false
+}

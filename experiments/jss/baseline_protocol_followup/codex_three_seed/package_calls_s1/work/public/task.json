@@ -1,0 +1,45 @@
+{
+  "id": "example_discovery",
+  "target": "learnedRelation",
+  "target_types": [
+    "package",
+    "package"
+  ],
+  "schema": {
+    "owns": [
+      "class",
+      "method"
+    ],
+    "calls": [
+      "method",
+      "method"
+    ],
+    "inPackage": [
+      "class",
+      "package"
+    ],
+    "depends": [
+      "class",
+      "class"
+    ],
+    "publicClass": [
+      "class"
+    ],
+    "interfaceClass": [
+      "class"
+    ]
+  },
+  "policy": "Infer learnedRelation from the labeled training examples using the declared typed predicates. The intended conjunction and intermediate joins are not supplied. A positive label means the target relation is present.",
+  "threshold": 1.0,
+  "max_body": 5,
+  "candidate_limit": 8,
+  "scope": "Static relation discovery from examples; no runtime-semantic or new-policy claim.",
+  "predicate_descriptions": {
+    "owns": "owns(class,method): extracted relation with arguments in the declared order.",
+    "calls": "calls(method,method): extracted relation with arguments in the declared order.",
+    "inPackage": "inPackage(class,package): extracted relation with arguments in the declared order.",
+    "depends": "depends(class,class): extracted relation with arguments in the declared order.",
+    "publicClass": "publicClass(class): extracted relation with arguments in the declared order.",
+    "interfaceClass": "interfaceClass(class): extracted relation with arguments in the declared order."
+  }
+}

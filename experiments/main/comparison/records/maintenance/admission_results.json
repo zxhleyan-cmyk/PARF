@@ -1,0 +1,142 @@
+[
+  {
+    "mode": "no_revalidation",
+    "training_examples": 132,
+    "selected": "archived_missing_scope",
+    "wrong_scope_update_accepted": true,
+    "trials": [],
+    "cost": {
+      "setup_seconds": 0.009008237975649536,
+      "native_process_seconds": 0.14394107996486127,
+      "engine_build_seconds": 0.004698441945947707,
+      "query_seconds": 0.015530730946920812
+    },
+    "metrics": {
+      "tp": 3,
+      "fp": 16,
+      "fn": 0,
+      "tn": 113,
+      "correct": 116,
+      "total": 132,
+      "precision": 0.15789473684210525,
+      "recall": 1.0,
+      "accuracy": 0.8787878787878788
+    },
+    "proofs": 19,
+    "checked_facts": 76
+  },
+  {
+    "mode": "native_gate_full_training",
+    "training_examples": 132,
+    "selected": "archived_complete_scope",
+    "wrong_scope_update_accepted": false,
+    "trials": [
+      {
+        "candidate": "archived_missing_scope",
+        "status": "candidate_rejected",
+        "train_metrics": {
+          "tp": 3,
+          "fp": 16,
+          "tn": 113,
+          "fn": 0,
+          "precision": 0.15789473684210525,
+          "recall": 1.0,
+          "accuracy": 0.8787878787878788,
+          "f1": 0.2727272727272727
+        },
+        "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1).",
+        "library_sha256": null,
+        "seconds": 0.32851518399547786,
+        "feedback": [
+          "too_general"
+        ]
+      },
+      {
+        "candidate": "archived_complete_scope",
+        "status": "admitted",
+        "train_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 129,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),apiClass(A),internalUtilityClass(B),notExempt(V1) [0.900].",
+        "library_sha256": "0beae1c67e4dd497bab844093575fc024b6859d3b92318ccafa78f83ba9d92e3",
+        "seconds": 0.5941618740325794,
+        "feedback": [
+          "consistent"
+        ]
+      }
+    ],
+    "cost": {
+      "setup_seconds": 0.0089103439822793,
+      "native_process_seconds": 0.13064894604030997,
+      "engine_build_seconds": 0.004740171949379146,
+      "query_seconds": 0.009433289524167776
+    },
+    "metrics": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 129,
+      "correct": 132,
+      "total": 132,
+      "precision": 1.0,
+      "recall": 1.0,
+      "accuracy": 1.0
+    },
+    "proofs": 3,
+    "checked_facts": 15
+  },
+  {
+    "mode": "native_gate_api_only_training",
+    "training_examples": 22,
+    "selected": "archived_missing_scope",
+    "wrong_scope_update_accepted": true,
+    "trials": [
+      {
+        "candidate": "archived_missing_scope",
+        "status": "admitted",
+        "train_metrics": {
+          "tp": 3,
+          "fp": 0,
+          "tn": 19,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "accuracy": 1.0,
+          "f1": 1.0
+        },
+        "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1) [0.900].",
+        "library_sha256": "528d6cc4cdedac158857b0e616d8a0db176b9c4ab76ea3c889e51bf3a33f2357",
+        "seconds": 0.593957397970371,
+        "feedback": [
+          "consistent"
+        ]
+      }
+    ],
+    "cost": {
+      "setup_seconds": 0.008921842905692756,
+      "native_process_seconds": 0.14595110109075904,
+      "engine_build_seconds": 0.004794150008819997,
+      "query_seconds": 0.015576846548356116
+    },
+    "metrics": {
+      "tp": 3,
+      "fp": 16,
+      "fn": 0,
+      "tn": 113,
+      "correct": 116,
+      "total": 132,
+      "precision": 0.15789473684210525,
+      "recall": 1.0,
+      "accuracy": 0.8787878787878788
+    },
+    "proofs": 19,
+    "checked_facts": 76
+  }
+]

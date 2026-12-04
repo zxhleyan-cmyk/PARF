@@ -1,0 +1,43 @@
+{
+  "id": "scope_stress_s0",
+  "target": "learnedRelation",
+  "target_types": [
+    "class",
+    "class"
+  ],
+  "schema": {
+    "apiClass": [
+      "class"
+    ],
+    "publicClass": [
+      "class"
+    ],
+    "internalUtilityClass": [
+      "class"
+    ],
+    "edgeFrom": [
+      "edge",
+      "class"
+    ],
+    "edgeTo": [
+      "edge",
+      "class"
+    ],
+    "notExempt": [
+      "edge"
+    ]
+  },
+  "policy": "Evaluate the previously learned API policy on changed scope facts. Do not train or repair using this test snapshot.",
+  "threshold": 1.0,
+  "max_body": 5,
+  "candidate_limit": 8,
+  "scope": "Static relation discovery from examples; no runtime-semantic or new-policy claim.",
+  "predicate_descriptions": {
+    "apiClass": "apiClass(class): extracted relation with arguments in the declared order.",
+    "publicClass": "publicClass(class): extracted relation with arguments in the declared order.",
+    "internalUtilityClass": "internalUtilityClass(class): extracted relation with arguments in the declared order.",
+    "edgeFrom": "edgeFrom(edge,class): extracted relation with arguments in the declared order.",
+    "edgeTo": "edgeTo(edge,class): extracted relation with arguments in the declared order.",
+    "notExempt": "notExempt(edge): extracted relation with arguments in the declared order."
+  }
+}

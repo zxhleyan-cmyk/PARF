@@ -1,0 +1,134 @@
+{
+  "schema_version": 2,
+  "library_kind": "ashrl_reasoning_rule_library",
+  "min_f1": 0.8,
+  "factor_path_helpers": false,
+  "rule_count": 1,
+  "dependency_graph": {
+    "idb_predicates": [
+      "overridesMethod/2"
+    ],
+    "edb_predicates": [
+      "containsMethod/2",
+      "inheritsClass/2",
+      "methodArity/2",
+      "methodName/2"
+    ],
+    "dependencies": {
+      "overridesMethod/2": [
+        {
+          "predicate": "containsMethod/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "inheritsClass/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "containsMethod/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "methodArity/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "methodArity/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "methodName/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "methodName/2",
+          "kind": "EDB"
+        }
+      ]
+    },
+    "recursive_predicates": []
+  },
+  "agent_role": {
+    "planner": "proposes executable path programs and rule-level subgoals",
+    "refiner": "uses proof or verifier failures to revise path programs",
+    "symbolic_engine": "executes bounded backward chaining and validates proof steps"
+  },
+  "rules": [
+    {
+      "target": "overridesMethod/2",
+      "target_types": [],
+      "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodArity(A,C1),methodArity(B,C1),methodName(A,C2),methodName(B,C2) [0.980].",
+      "path_programs": [
+        [
+          [
+            "containsMethod",
+            "rev"
+          ],
+          [
+            "inheritsClass",
+            "fwd"
+          ],
+          [
+            "containsMethod",
+            "fwd"
+          ]
+        ],
+        [
+          [
+            "containsMethod",
+            "rev"
+          ],
+          [
+            "implementsInterface",
+            "fwd"
+          ],
+          [
+            "containsMethod",
+            "fwd"
+          ]
+        ],
+        [
+          [
+            "callsMethod",
+            "rev"
+          ],
+          [
+            "callsMethod",
+            "fwd"
+          ]
+        ],
+        [
+          [
+            "containsMethod",
+            "rev"
+          ],
+          [
+            "containsMethod",
+            "fwd"
+          ]
+        ],
+        [
+          [
+            "callsMethod",
+            "fwd"
+          ],
+          [
+            "containsMethod",
+            "rev"
+          ],
+          [
+            "containsMethod",
+            "fwd"
+          ]
+        ]
+      ],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.8,
+      "source_summary": "<workspace>/Agent‑Symbolic_Hybrid_Rule_Learning/paper_reasoning/results/icse_revision_20260620/e2_portfolio_k/k5/learn/spring_overridesMethod_train50_100_seed0_agent_strict_qwen27b_k5/summary.json",
+      "source_method": "nshrl",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "date": "2026-09-26",
+  "cells": [
+    {
+      "cell": "policy_v1_s0",
+      "seconds": 18.952208059024997,
+      "selection": {
+        "status": "selected",
+        "selected_source": "typed_heuristic",
+        "train_f1": 1.0,
+        "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),apiClass(A),internalUtilityClass(B),notExempt(V1) [0.930].",
+        "library_sha256": "9a083ed2c0968494b5143849b2570e589e0941086d0d9570d4aa6cbc39ba3e85",
+        "failed_sources": [],
+        "selection_rule": "Only natively admitted sources; highest training F1; fixed priority; failed sources disclosed"
+      },
+      "metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 129,
+        "precision": 1.0,
+        "recall": 1.0,
+        "positive_abstention": 0.0,
+        "negative_non_support": 1.0,
+        "accuracy": 1.0
+      },
+      "checked_trees": 3,
+      "checked_facts": 15,
+      "inputs_unchanged": true,
+      "sources": [
+        {
+          "source": "graphrag",
+          "status": "candidate_rejected",
+          "train_metrics": {
+            "tp": 1,
+            "fp": 5,
+            "tn": 124,
+            "fn": 2,
+            "precision": 0.16666666666666666,
+            "recall": 0.3333333333333333,
+            "accuracy": 0.946969696969697,
+            "f1": 0.2222222222222222
+          },
+          "rule": "learnedRelation(A,B) :- edgeTo(V1,A),edgeFrom(V1,V2),edgeFrom(V3,V2),edgeTo(V3,B).",
+          "library_sha256": null,
+          "seconds": 0.2681014849804342
+        },
+        {
+          "source": "proof_strategy",
+          "status": "candidate_rejected",
+          "train_metrics": {
+            "tp": 3,
+            "fp": 92,
+            "tn": 37,
+            "fn": 0,
+            "precision": 0.031578947368421054,
+            "recall": 1.0,
+            "accuracy": 0.30303030303030304,
+            "f1": 0.061224489795918366
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),notExempt(V1).",
+          "library_sha256": null,
+          "seconds": 11.036287572933361
+        },
+        {
+          "source": "typed_heuristic",
+          "status": "admitted",
+          "train_metrics": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 129,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "accuracy": 1.0,
+            "f1": 1.0
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),apiClass(A),internalUtilityClass(B),notExempt(V1) [0.930].",
+          "library_sha256": "9a083ed2c0968494b5143849b2570e589e0941086d0d9570d4aa6cbc39ba3e85",
+          "seconds": 7.394809848046862
+        }
+      ],
+      "usage": {
+        "requests": 5,
+        "responses": 5,
+        "complete": true,
+        "records": [
+          {
+            "id": "01",
+            "status": {
+              "http_status": 200,
+              "seconds": 3.757596737006679
+            },
+            "usage": {
+              "prompt_tokens": 999,
+              "total_tokens": 1096,
+              "completion_tokens": 97,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "02",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.56213503703475
+            },
+            "usage": {
+              "prompt_tokens": 1351,
+              "total_tokens": 1421,
+              "completion_tokens": 70,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "03",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.888442690949887
+            },
+            "usage": {
+              "prompt_tokens": 1098,
+              "total_tokens": 1191,
+              "completion_tokens": 93,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "04",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.5824998889584094
+            },
+            "usage": {
+              "prompt_tokens": 1536,
+              "total_tokens": 1609,
+              "completion_tokens": 73,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "05",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.8398884679190814
+            },
+            "usage": {
+              "prompt_tokens": 1098,
+              "total_tokens": 1191,
+              "completion_tokens": 93,
+              "prompt_tokens_details": null
+            }
+          }
+        ],
+        "prompt_tokens": 6082,
+        "completion_tokens": 426,
+        "total_tokens": 6508,
+        "cached_prompt_tokens": null
+      }
+    },
+    {
+      "cell": "policy_v2_s0",
+      "seconds": 18.444243396050297,
+      "selection": {
+        "status": "selected",
+        "selected_source": "typed_heuristic",
+        "train_f1": 1.0,
+        "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+        "library_sha256": "c4711f8e1ff6e73f651bd80668ed390ac554aaeed60ce96a38f2ef04e0ba164d",
+        "failed_sources": [],
+        "selection_rule": "Only natively admitted sources; highest training F1; fixed priority; failed sources disclosed"
+      },
+      "metrics": {
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 114,
+        "precision": 1.0,
+        "recall": 1.0,
+        "positive_abstention": 0.0,
+        "negative_non_support": 1.0,
+        "accuracy": 1.0
+      },
+      "checked_trees": 18,
+      "checked_facts": 90,
+      "inputs_unchanged": true,
+      "sources": [
+        {
+          "source": "graphrag",
+          "status": "candidate_rejected",
+          "train_metrics": {
+            "tp": 12,
+            "fp": 18,
+            "tn": 95,
+            "fn": 7,
+            "precision": 0.4,
+            "recall": 0.631578947368421,
+            "accuracy": 0.8106060606060606,
+            "f1": 0.4897959183673469
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,V2),edgeFrom(V3,V2),edgeTo(V3,B).",
+          "library_sha256": null,
+          "seconds": 0.3160325300414115
+        },
+        {
+          "source": "proof_strategy",
+          "status": "candidate_rejected",
+          "train_metrics": {
+            "tp": 19,
+            "fp": 78,
+            "tn": 35,
+            "fn": 0,
+            "precision": 0.1958762886597938,
+            "recall": 1.0,
+            "accuracy": 0.4090909090909091,
+            "f1": 0.3275862068965517
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),notExempt(V1).",
+          "library_sha256": null,
+          "seconds": 9.482298388029449
+        },
+        {
+          "source": "typed_heuristic",
+          "status": "admitted",
+          "train_metrics": {
+            "tp": 19,
+            "fp": 0,
+            "tn": 113,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "accuracy": 1.0,
+            "f1": 1.0
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),internalUtilityClass(B),notExempt(V1),publicClass(A) [0.930].",
+          "library_sha256": "c4711f8e1ff6e73f651bd80668ed390ac554aaeed60ce96a38f2ef04e0ba164d",
+          "seconds": 8.34434156306088
+        }
+      ],
+      "usage": {
+        "requests": 5,
+        "responses": 5,
+        "complete": true,
+        "records": [
+          {
+            "id": "01",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.9548021769151092
+            },
+            "usage": {
+              "prompt_tokens": 999,
+              "total_tokens": 1096,
+              "completion_tokens": 97,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "02",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.4709500280441716
+            },
+            "usage": {
+              "prompt_tokens": 1349,
+              "total_tokens": 1419,
+              "completion_tokens": 70,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "03",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.8986061229370534
+            },
+            "usage": {
+              "prompt_tokens": 1098,
+              "total_tokens": 1191,
+              "completion_tokens": 93,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "04",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.9055255119455978
+            },
+            "usage": {
+              "prompt_tokens": 1527,
+              "total_tokens": 1614,
+              "completion_tokens": 87,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "05",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.8684217740083113
+            },
+            "usage": {
+              "prompt_tokens": 1098,
+              "total_tokens": 1191,
+              "completion_tokens": 93,
+              "prompt_tokens_details": null
+            }
+          }
+        ],
+        "prompt_tokens": 6071,
+        "completion_tokens": 440,
+        "total_tokens": 6511,
+        "cached_prompt_tokens": null
+      }
+    },
+    {
+      "cell": "cross_source_s0",
+      "seconds": 54.4060651169857,
+      "selection": {
+        "status": "selected",
+        "selected_source": "typed_heuristic",
+        "train_f1": 1.0,
+        "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),notExempt(V1),moduleMember(A,Branch1),restrictedModule(Branch1),moduleMember(B,Branch2),internalModule(Branch2) [0.930].",
+        "library_sha256": "7ad3f3e2813c1db22bbfbe6a1832e9b8fc2c02915356a18c84faac6bcc525d18",
+        "failed_sources": [],
+        "selection_rule": "Only natively admitted sources; highest training F1; fixed priority; failed sources disclosed"
+      },
+      "metrics": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 97,
+        "precision": 1.0,
+        "recall": 1.0,
+        "positive_abstention": 0.0,
+        "negative_non_support": 1.0,
+        "accuracy": 1.0
+      },
+      "checked_trees": 3,
+      "checked_facts": 21,
+      "inputs_unchanged": true,
+      "sources": [
+        {
+          "source": "graphrag",
+          "status": "candidate_rejected",
+          "train_metrics": {
+            "tp": 1,
+            "fp": 3,
+            "tn": 92,
+            "fn": 2,
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "accuracy": 0.9489795918367347,
+            "f1": 0.28571428571428575
+          },
+          "rule": "learnedRelation(A,B) :- edgeTo(V1,A),edgeFrom(V1,V2),edgeFrom(V3,V2),edgeTo(V3,B).",
+          "library_sha256": null,
+          "seconds": 0.4665692890994251
+        },
+        {
+          "source": "proof_strategy",
+          "status": "candidate_rejected",
+          "train_metrics": {
+            "tp": 3,
+            "fp": 92,
+            "tn": 3,
+            "fn": 0,
+            "precision": 0.031578947368421054,
+            "recall": 1.0,
+            "accuracy": 0.061224489795918366,
+            "f1": 0.061224489795918366
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),notExempt(V1).",
+          "library_sha256": null,
+          "seconds": 10.035921895992942
+        },
+        {
+          "source": "typed_heuristic",
+          "status": "admitted",
+          "train_metrics": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 95,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "accuracy": 1.0,
+            "f1": 1.0
+          },
+          "rule": "learnedRelation(A,B) :- edgeFrom(V1,A),edgeTo(V1,B),notExempt(V1),moduleMember(A,Branch1),restrictedModule(Branch1),moduleMember(B,Branch2),internalModule(Branch2) [0.930].",
+          "library_sha256": "7ad3f3e2813c1db22bbfbe6a1832e9b8fc2c02915356a18c84faac6bcc525d18",
+          "seconds": 43.60852052900009
+        }
+      ],
+      "usage": {
+        "requests": 5,
+        "responses": 5,
+        "complete": true,
+        "records": [
+          {
+            "id": "01",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.856884068925865
+            },
+            "usage": {
+              "prompt_tokens": 1000,
+              "total_tokens": 1091,
+              "completion_tokens": 91,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "02",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.4875562669476494
+            },
+            "usage": {
+              "prompt_tokens": 1354,
+              "total_tokens": 1424,
+              "completion_tokens": 70,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "03",
+            "status": {
+              "http_status": 200,
+              "seconds": 2.3625357559649274
+            },
+            "usage": {
+              "prompt_tokens": 1099,
+              "total_tokens": 1216,
+              "completion_tokens": 117,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "04",
+            "status": {
+              "http_status": 200,
+              "seconds": 1.5856129620224237
+            },
+            "usage": {
+              "prompt_tokens": 1538,
+              "total_tokens": 1611,
+              "completion_tokens": 73,
+              "prompt_tokens_details": null
+            }
+          },
+          {
+            "id": "05",
+            "status": {
+              "http_status": 200,
+              "seconds": 2.3490375539986417
+            },
+            "usage": {
+              "prompt_tokens": 1099,
+              "total_tokens": 1216,
+              "completion_tokens": 117,
+              "prompt_tokens_details": null
+            }
+          }
+        ],
+        "prompt_tokens": 6090,
+        "completion_tokens": 468,
+        "total_tokens": 6558,
+        "cached_prompt_tokens": null
+      }
+    }
+  ]
+}

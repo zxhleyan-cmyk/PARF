@@ -1,0 +1,8 @@
+{
+  "rule": "learnedRelation(X,Y) :- inPackage(C,X),owns(C,M),calls(M,N),owns(D,N),inPackage(D,Y).",
+  "hypotheses": [
+    "learnedRelation(X,Y) :- inPackage(C,X),depends(C,D),inPackage(D,Y).",
+    "learnedRelation(X,Y) :- inPackage(C,Y),owns(C,M),calls(M,N),owns(D,N),inPackage(D,X)."
+  ],
+  "role": "Capability test and reference only. Never mount this file or its parent in a model workspace."
+}

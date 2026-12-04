@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "library_kind": "ashrl_reasoning_rule_library",
+  "min_f1": 0.8,
+  "factor_path_helpers": false,
+  "rule_count": 1,
+  "dependency_graph": {
+    "idb_predicates": [
+      "overridesMethod/2"
+    ],
+    "edb_predicates": [
+      "containsMethod/2",
+      "inheritsClass/2",
+      "methodName/2"
+    ],
+    "dependencies": {
+      "overridesMethod/2": [
+        {
+          "predicate": "containsMethod/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "inheritsClass/2",
+          "kind": "EDB"
+        },
+        {
+          "predicate": "methodName/2",
+          "kind": "EDB"
+        }
+      ]
+    },
+    "recursive_predicates": []
+  },
+  "agent_role": {
+    "planner": "proposes executable path programs and rule-level subgoals",
+    "refiner": "uses proof or verifier failures to revise path programs",
+    "symbolic_engine": "executes bounded backward chaining and validates proof steps"
+  },
+  "rules": [
+    {
+      "target": "overridesMethod/2",
+      "target_types": [],
+      "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,C2),methodName(B,C2) [0.944].",
+      "path_programs": [],
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "threshold": 0.8,
+      "source_summary": "/workspace/IRL/PARF_JSS_supplementary_20261126/teammates_entity_disjoint/overridesMethod/xlarge/s0/learn/summary.json",
+      "source_method": "nshrl",
+      "status": "ok"
+    }
+  ]
+}

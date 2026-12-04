@@ -1,0 +1,476 @@
+{
+  "base_install": "<artifact-root>/paper_reasoning/applications/opencv_packaging_validation/results/para_minimal/opencv_install",
+  "generated_at": "2026-06-30T10:44:26.053762+00:00",
+  "overall_necessity_supported": true,
+  "rows": [
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/core_matrix/omit_core/src/core_matrix.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/core_matrix/omit_core/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/core_matrix/omit_core/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/core_matrix/omit_core/opencv_package/lib",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/core_matrix/omit_core/build/core_matrix"
+          ],
+          "ended_at": "2026-06-30T10:44:17.151578+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/core_matrix/omit_core/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:16.235848+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "core",
+      "remaining_modules": [],
+      "removed_files": [
+        "lib/libopencv_core.so",
+        "lib/libopencv_core.so.4.14.0",
+        "lib/libopencv_core.so.414",
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414",
+        "lib/libopencv_imgcodecs.so",
+        "lib/libopencv_imgcodecs.so.4.14.0",
+        "lib/libopencv_imgcodecs.so.414",
+        "lib/libopencv_imgproc.so",
+        "lib/libopencv_imgproc.so.4.14.0",
+        "lib/libopencv_imgproc.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "core_matrix"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_core/src/imgproc_edges.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_core/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_core/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_core/opencv_package/lib",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_core/build/imgproc_edges"
+          ],
+          "ended_at": "2026-06-30T10:44:18.116581+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_core/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:17.200936+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "core",
+      "remaining_modules": [
+        "imgproc"
+      ],
+      "removed_files": [
+        "lib/libopencv_core.so",
+        "lib/libopencv_core.so.4.14.0",
+        "lib/libopencv_core.so.414",
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414",
+        "lib/libopencv_imgcodecs.so",
+        "lib/libopencv_imgcodecs.so.4.14.0",
+        "lib/libopencv_imgcodecs.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "imgproc_edges"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_imgproc/src/imgproc_edges.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_imgproc/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_imgproc/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_imgproc/opencv_package/lib",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_imgproc/build/imgproc_edges"
+          ],
+          "ended_at": "2026-06-30T10:44:19.085753+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/imgproc_edges/omit_imgproc/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:18.170172+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "imgproc",
+      "remaining_modules": [
+        "core"
+      ],
+      "removed_files": [
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414",
+        "lib/libopencv_imgcodecs.so",
+        "lib/libopencv_imgcodecs.so.4.14.0",
+        "lib/libopencv_imgcodecs.so.414",
+        "lib/libopencv_imgproc.so",
+        "lib/libopencv_imgproc.so.4.14.0",
+        "lib/libopencv_imgproc.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "imgproc_edges"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_core/src/imgcodecs_read.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_core/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_core/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_core/opencv_package/lib",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_core/build/imgcodecs_read"
+          ],
+          "ended_at": "2026-06-30T10:44:20.053698+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_core/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:19.138127+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "core",
+      "remaining_modules": [
+        "imgcodecs",
+        "imgproc"
+      ],
+      "removed_files": [
+        "lib/libopencv_core.so",
+        "lib/libopencv_core.so.4.14.0",
+        "lib/libopencv_core.so.414",
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "imgcodecs_read"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgcodecs/src/imgcodecs_read.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgcodecs/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgcodecs/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgcodecs/opencv_package/lib",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgcodecs/build/imgcodecs_read"
+          ],
+          "ended_at": "2026-06-30T10:44:21.022643+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgcodecs/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:20.107101+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "imgcodecs",
+      "remaining_modules": [
+        "core",
+        "imgproc"
+      ],
+      "removed_files": [
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414",
+        "lib/libopencv_imgcodecs.so",
+        "lib/libopencv_imgcodecs.so.4.14.0",
+        "lib/libopencv_imgcodecs.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "imgcodecs_read"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgproc/src/imgcodecs_read.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgproc/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgproc/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgproc/opencv_package/lib",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgproc/build/imgcodecs_read"
+          ],
+          "ended_at": "2026-06-30T10:44:21.990563+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/imgcodecs_read/omit_imgproc/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:21.075022+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "imgproc",
+      "remaining_modules": [
+        "core",
+        "imgcodecs"
+      ],
+      "removed_files": [
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414",
+        "lib/libopencv_imgproc.so",
+        "lib/libopencv_imgproc.so.4.14.0",
+        "lib/libopencv_imgproc.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "imgcodecs_read"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_core/src/orb_feature_pipeline.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_core/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_core/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_core/opencv_package/lib",
+            "-lopencv_features2d",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_core/build/orb_feature_pipeline"
+          ],
+          "ended_at": "2026-06-30T10:44:23.003636+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_core/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:22.038083+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "core",
+      "remaining_modules": [
+        "features2d",
+        "imgcodecs",
+        "imgproc"
+      ],
+      "removed_files": [
+        "lib/libopencv_core.so",
+        "lib/libopencv_core.so.4.14.0",
+        "lib/libopencv_core.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "orb_feature_pipeline"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_features2d/src/orb_feature_pipeline.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_features2d/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_features2d/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_features2d/opencv_package/lib",
+            "-lopencv_features2d",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_features2d/build/orb_feature_pipeline"
+          ],
+          "ended_at": "2026-06-30T10:44:24.019704+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_features2d/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:23.054117+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "features2d",
+      "remaining_modules": [
+        "core",
+        "imgcodecs",
+        "imgproc"
+      ],
+      "removed_files": [
+        "lib/libopencv_features2d.so",
+        "lib/libopencv_features2d.so.4.14.0",
+        "lib/libopencv_features2d.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "orb_feature_pipeline"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgcodecs/src/orb_feature_pipeline.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgcodecs/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgcodecs/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgcodecs/opencv_package/lib",
+            "-lopencv_features2d",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgcodecs/build/orb_feature_pipeline"
+          ],
+          "ended_at": "2026-06-30T10:44:25.036244+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgcodecs/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:24.070649+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "imgcodecs",
+      "remaining_modules": [
+        "core",
+        "features2d",
+        "imgproc"
+      ],
+      "removed_files": [
+        "lib/libopencv_imgcodecs.so",
+        "lib/libopencv_imgcodecs.so.4.14.0",
+        "lib/libopencv_imgcodecs.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "orb_feature_pipeline"
+    },
+    {
+      "commands": {
+        "compile_link": {
+          "cmd": [
+            "g++",
+            "-std=c++17",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgproc/src/orb_feature_pipeline.cpp",
+            "-I",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgproc/opencv_package/include/opencv4",
+            "-L",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgproc/opencv_package/lib",
+            "-Wl,-rpath,<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgproc/opencv_package/lib",
+            "-lopencv_features2d",
+            "-lopencv_imgcodecs",
+            "-lopencv_imgproc",
+            "-lopencv_core",
+            "-o",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgproc/build/orb_feature_pipeline"
+          ],
+          "ended_at": "2026-06-30T10:44:26.053491+00:00",
+          "exit_code": 1,
+          "log": "results/opencv_workload_omission_matrix/cases/orb_feature_pipeline/omit_imgproc/logs/compile_link.log",
+          "started_at": "2026-06-30T10:44:25.087773+00:00"
+        },
+        "runtime": {
+          "exit_code": null,
+          "log": null
+        }
+      },
+      "compile_link_ok": false,
+      "first_failed_stage": "compile_or_link",
+      "necessity_supported": true,
+      "omitted_module": "imgproc",
+      "remaining_modules": [
+        "core",
+        "features2d",
+        "imgcodecs"
+      ],
+      "removed_files": [
+        "lib/libopencv_imgproc.so",
+        "lib/libopencv_imgproc.so.4.14.0",
+        "lib/libopencv_imgproc.so.414"
+      ],
+      "runtime_ok": false,
+      "workload": "orb_feature_pipeline"
+    }
+  ]
+}

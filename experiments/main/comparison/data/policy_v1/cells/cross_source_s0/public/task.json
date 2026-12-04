@@ -1,0 +1,44 @@
+{
+  "id": "cross_source_s0",
+  "target": "learnedRelation",
+  "target_types": [
+    "class",
+    "class"
+  ],
+  "schema": {
+    "edgeFrom": [
+      "edge",
+      "class"
+    ],
+    "edgeTo": [
+      "edge",
+      "class"
+    ],
+    "notExempt": [
+      "edge"
+    ],
+    "moduleMember": [
+      "class",
+      "module"
+    ],
+    "restrictedModule": [
+      "module"
+    ],
+    "internalModule": [
+      "module"
+    ]
+  },
+  "policy": "Discover dependency violations combining code dependencies and module configuration. A dependency from a restricted module to an internal module violates the policy unless exempt. Infer the joins from the examples and schema; no executable rule is supplied.",
+  "threshold": 1.0,
+  "max_body": 7,
+  "candidate_limit": 8,
+  "scope": "Static relation discovery from examples; no runtime-semantic or new-policy claim.",
+  "predicate_descriptions": {
+    "edgeFrom": "edgeFrom(edge,class): extracted relation with arguments in the declared order.",
+    "edgeTo": "edgeTo(edge,class): extracted relation with arguments in the declared order.",
+    "notExempt": "notExempt(edge): extracted relation with arguments in the declared order.",
+    "moduleMember": "moduleMember(class,module): extracted relation with arguments in the declared order.",
+    "restrictedModule": "restrictedModule(module): extracted relation with arguments in the declared order.",
+    "internalModule": "internalModule(module): extracted relation with arguments in the declared order."
+  }
+}

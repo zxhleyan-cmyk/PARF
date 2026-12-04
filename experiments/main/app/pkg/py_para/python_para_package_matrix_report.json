@@ -1,0 +1,421 @@
+{
+  "fact_counts": {
+    "module_import_edges": 72,
+    "modules": 23
+  },
+  "generated_at": "2026-06-30T10:58:03.686026+00:00",
+  "overall_ok": true,
+  "rows": [
+    {
+      "commands": {
+        "compileall": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "-m",
+            "compileall",
+            "-q",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/prolog_parse/package/para"
+          ],
+          "ended_at": "2026-06-30T10:58:01.332093+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/prolog_parse/logs/compileall.log",
+          "started_at": "2026-06-30T10:58:01.217543+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/prolog_parse/app/app.py"
+          ],
+          "ended_at": "2026-06-30T10:58:01.496762+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/prolog_parse/logs/runtime.log",
+          "started_at": "2026-06-30T10:58:01.332438+00:00"
+        }
+      },
+      "compile_ok": true,
+      "omissions": [
+        {
+          "commands": {
+            "compileall": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "-m",
+                "compileall",
+                "-q",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/prolog_parse/omit_para_prolog/package/para"
+              ],
+              "ended_at": "2026-06-30T10:58:01.613559+00:00",
+              "exit_code": 0,
+              "log": "results/python_para_package_matrix/omissions/prolog_parse/omit_para_prolog/logs/compileall.log",
+              "started_at": "2026-06-30T10:58:01.499269+00:00"
+            },
+            "runtime": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/prolog_parse/omit_para_prolog/app/app.py"
+              ],
+              "ended_at": "2026-06-30T10:58:01.678428+00:00",
+              "exit_code": 1,
+              "log": "results/python_para_package_matrix/omissions/prolog_parse/omit_para_prolog/logs/runtime.log",
+              "started_at": "2026-06-30T10:58:01.613883+00:00"
+            }
+          },
+          "compile_ok": true,
+          "first_failed_stage": "runtime",
+          "necessity_supported": true,
+          "omitted_module": "para.prolog",
+          "remaining_module_count": 10,
+          "runtime_ok": false
+        }
+      ],
+      "overall_ok": true,
+      "proof_summary": "workload uses Prolog parser APIs and their package initialization dependencies.",
+      "runtime_excerpt": "$ <user-home>/software/miniconda3/bin/python <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/prolog_parse/app/app.py\n\nOK prolog_parse a b\n",
+      "runtime_ok": true,
+      "seed_modules": [
+        "para.prolog"
+      ],
+      "selected_module_count": 11,
+      "selected_modules": [
+        "para.__init__",
+        "para.bias",
+        "para.display",
+        "para.evaluate",
+        "para.explain",
+        "para.graph_patterns",
+        "para.guidance",
+        "para.models",
+        "para.pipeline",
+        "para.popper_runner",
+        "para.prolog"
+      ],
+      "workload": "prolog_parse"
+    },
+    {
+      "commands": {
+        "compileall": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "-m",
+            "compileall",
+            "-q",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/evaluate_rule/package/para"
+          ],
+          "ended_at": "2026-06-30T10:58:01.795604+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/evaluate_rule/logs/compileall.log",
+          "started_at": "2026-06-30T10:58:01.681253+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/evaluate_rule/app/app.py"
+          ],
+          "ended_at": "2026-06-30T10:58:01.960791+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/evaluate_rule/logs/runtime.log",
+          "started_at": "2026-06-30T10:58:01.796035+00:00"
+        }
+      },
+      "compile_ok": true,
+      "omissions": [
+        {
+          "commands": {
+            "compileall": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "-m",
+                "compileall",
+                "-q",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/evaluate_rule/omit_para_evaluate/package/para"
+              ],
+              "ended_at": "2026-06-30T10:58:02.078227+00:00",
+              "exit_code": 0,
+              "log": "results/python_para_package_matrix/omissions/evaluate_rule/omit_para_evaluate/logs/compileall.log",
+              "started_at": "2026-06-30T10:58:01.963918+00:00"
+            },
+            "runtime": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/evaluate_rule/omit_para_evaluate/app/app.py"
+              ],
+              "ended_at": "2026-06-30T10:58:02.193138+00:00",
+              "exit_code": 1,
+              "log": "results/python_para_package_matrix/omissions/evaluate_rule/omit_para_evaluate/logs/runtime.log",
+              "started_at": "2026-06-30T10:58:02.078557+00:00"
+            }
+          },
+          "compile_ok": true,
+          "first_failed_stage": "runtime",
+          "necessity_supported": true,
+          "omitted_module": "para.evaluate",
+          "remaining_module_count": 10,
+          "runtime_ok": false
+        },
+        {
+          "commands": {
+            "compileall": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "-m",
+                "compileall",
+                "-q",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/evaluate_rule/omit_para_models/package/para"
+              ],
+              "ended_at": "2026-06-30T10:58:02.310451+00:00",
+              "exit_code": 0,
+              "log": "results/python_para_package_matrix/omissions/evaluate_rule/omit_para_models/logs/compileall.log",
+              "started_at": "2026-06-30T10:58:02.196185+00:00"
+            },
+            "runtime": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/evaluate_rule/omit_para_models/app/app.py"
+              ],
+              "ended_at": "2026-06-30T10:58:02.375252+00:00",
+              "exit_code": 1,
+              "log": "results/python_para_package_matrix/omissions/evaluate_rule/omit_para_models/logs/runtime.log",
+              "started_at": "2026-06-30T10:58:02.310734+00:00"
+            }
+          },
+          "compile_ok": true,
+          "first_failed_stage": "runtime",
+          "necessity_supported": true,
+          "omitted_module": "para.models",
+          "remaining_module_count": 10,
+          "runtime_ok": false
+        }
+      ],
+      "overall_ok": true,
+      "proof_summary": "workload exercises rule-evaluation data structures and evaluator closure.",
+      "runtime_excerpt": "$ <user-home>/software/miniconda3/bin/python <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/evaluate_rule/app/app.py\n\nOK evaluate_rule 1.0\n",
+      "runtime_ok": true,
+      "seed_modules": [
+        "para.evaluate",
+        "para.models"
+      ],
+      "selected_module_count": 11,
+      "selected_modules": [
+        "para.__init__",
+        "para.bias",
+        "para.display",
+        "para.evaluate",
+        "para.explain",
+        "para.graph_patterns",
+        "para.guidance",
+        "para.models",
+        "para.pipeline",
+        "para.popper_runner",
+        "para.prolog"
+      ],
+      "workload": "evaluate_rule"
+    },
+    {
+      "commands": {
+        "compileall": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "-m",
+            "compileall",
+            "-q",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/graph_rag_generator/package/para"
+          ],
+          "ended_at": "2026-06-30T10:58:02.492295+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/graph_rag_generator/logs/compileall.log",
+          "started_at": "2026-06-30T10:58:02.378017+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/graph_rag_generator/app/app.py"
+          ],
+          "ended_at": "2026-06-30T10:58:02.657227+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/graph_rag_generator/logs/runtime.log",
+          "started_at": "2026-06-30T10:58:02.492621+00:00"
+        }
+      },
+      "compile_ok": true,
+      "omissions": [
+        {
+          "commands": {
+            "compileall": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "-m",
+                "compileall",
+                "-q",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_graph_rag/package/para"
+              ],
+              "ended_at": "2026-06-30T10:58:02.773932+00:00",
+              "exit_code": 0,
+              "log": "results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_graph_rag/logs/compileall.log",
+              "started_at": "2026-06-30T10:58:02.659679+00:00"
+            },
+            "runtime": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_graph_rag/app/app.py"
+              ],
+              "ended_at": "2026-06-30T10:58:02.939155+00:00",
+              "exit_code": 1,
+              "log": "results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_graph_rag/logs/runtime.log",
+              "started_at": "2026-06-30T10:58:02.774422+00:00"
+            }
+          },
+          "compile_ok": true,
+          "first_failed_stage": "runtime",
+          "necessity_supported": true,
+          "omitted_module": "para.graph_rag",
+          "remaining_module_count": 11,
+          "runtime_ok": false
+        },
+        {
+          "commands": {
+            "compileall": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "-m",
+                "compileall",
+                "-q",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_models/package/para"
+              ],
+              "ended_at": "2026-06-30T10:58:03.056331+00:00",
+              "exit_code": 0,
+              "log": "results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_models/logs/compileall.log",
+              "started_at": "2026-06-30T10:58:02.941956+00:00"
+            },
+            "runtime": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_models/app/app.py"
+              ],
+              "ended_at": "2026-06-30T10:58:03.121143+00:00",
+              "exit_code": 1,
+              "log": "results/python_para_package_matrix/omissions/graph_rag_generator/omit_para_models/logs/runtime.log",
+              "started_at": "2026-06-30T10:58:03.056659+00:00"
+            }
+          },
+          "compile_ok": true,
+          "first_failed_stage": "runtime",
+          "necessity_supported": true,
+          "omitted_module": "para.models",
+          "remaining_module_count": 11,
+          "runtime_ok": false
+        }
+      ],
+      "overall_ok": true,
+      "proof_summary": "workload imports the GraphRAG candidate generator and supporting model/prolog modules.",
+      "runtime_excerpt": "$ <user-home>/software/miniconda3/bin/python <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/graph_rag_generator/app/app.py\n\nOK graph_rag_generator 3 7\n",
+      "runtime_ok": true,
+      "seed_modules": [
+        "para.graph_rag",
+        "para.models"
+      ],
+      "selected_module_count": 12,
+      "selected_modules": [
+        "para.__init__",
+        "para.bias",
+        "para.display",
+        "para.evaluate",
+        "para.explain",
+        "para.graph_patterns",
+        "para.graph_rag",
+        "para.guidance",
+        "para.models",
+        "para.pipeline",
+        "para.popper_runner",
+        "para.prolog"
+      ],
+      "workload": "graph_rag_generator"
+    },
+    {
+      "commands": {
+        "compileall": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "-m",
+            "compileall",
+            "-q",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/proof_strategy_agent/package/para"
+          ],
+          "ended_at": "2026-06-30T10:58:03.239094+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/proof_strategy_agent/logs/compileall.log",
+          "started_at": "2026-06-30T10:58:03.124760+00:00"
+        },
+        "runtime": {
+          "cmd": [
+            "<user-home>/software/miniconda3/bin/python",
+            "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/proof_strategy_agent/app/app.py"
+          ],
+          "ended_at": "2026-06-30T10:58:03.404299+00:00",
+          "exit_code": 0,
+          "log": "results/python_para_package_matrix/workloads/proof_strategy_agent/logs/runtime.log",
+          "started_at": "2026-06-30T10:58:03.239417+00:00"
+        }
+      },
+      "compile_ok": true,
+      "omissions": [
+        {
+          "commands": {
+            "compileall": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "-m",
+                "compileall",
+                "-q",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/proof_strategy_agent/omit_para_proof_strategy_agent/package/para"
+              ],
+              "ended_at": "2026-06-30T10:58:03.520839+00:00",
+              "exit_code": 0,
+              "log": "results/python_para_package_matrix/omissions/proof_strategy_agent/omit_para_proof_strategy_agent/logs/compileall.log",
+              "started_at": "2026-06-30T10:58:03.406618+00:00"
+            },
+            "runtime": {
+              "cmd": [
+                "<user-home>/software/miniconda3/bin/python",
+                "<artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/omissions/proof_strategy_agent/omit_para_proof_strategy_agent/app/app.py"
+              ],
+              "ended_at": "2026-06-30T10:58:03.685663+00:00",
+              "exit_code": 1,
+              "log": "results/python_para_package_matrix/omissions/proof_strategy_agent/omit_para_proof_strategy_agent/logs/runtime.log",
+              "started_at": "2026-06-30T10:58:03.521127+00:00"
+            }
+          },
+          "compile_ok": true,
+          "first_failed_stage": "runtime",
+          "necessity_supported": true,
+          "omitted_module": "para.proof_strategy_agent",
+          "remaining_module_count": 11,
+          "runtime_ok": false
+        }
+      ],
+      "overall_ok": true,
+      "proof_summary": "workload exercises the verifier-governed ProofStrategy agent planning API.",
+      "runtime_excerpt": "$ <user-home>/software/miniconda3/bin/python <artifact-root>/paper_reasoning/applications/dependency_packaging_suite/results/python_para_package_matrix/workloads/proof_strategy_agent/app/app.py\n\nOK proof_strategy_agent canCallClass_cold_proof_strategy\n",
+      "runtime_ok": true,
+      "seed_modules": [
+        "para.proof_strategy_agent"
+      ],
+      "selected_module_count": 12,
+      "selected_modules": [
+        "para.__init__",
+        "para.bias",
+        "para.display",
+        "para.evaluate",
+        "para.explain",
+        "para.graph_patterns",
+        "para.guidance",
+        "para.models",
+        "para.pipeline",
+        "para.popper_runner",
+        "para.prolog",
+        "para.proof_strategy_agent"
+      ],
+      "workload": "proof_strategy_agent"
+    }
+  ],
+  "source_root": "<artifact-root>/PARF/src/para"
+}

@@ -1,0 +1,621 @@
+{
+  "target": "canCallClass",
+  "scope": "mid",
+  "split": "s1",
+  "admitted": true,
+  "rules": [
+    "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2) [0.944]."
+  ],
+  "test_positive": 40,
+  "test_negative": 80,
+  "tp": 40,
+  "fp": 0,
+  "fn": 0,
+  "tn": 80,
+  "supported_recall": 1.0,
+  "negative_non_support": 1.0,
+  "accuracy": 1.0,
+  "source_overlap": 0,
+  "rows": [
+    {
+      "query": "canCallClass(teammates_logic_api_EmailGenerator,teammates_logic_core_FeedbackSessionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailGenerator,teammates_logic_core_InstructorsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailGenerator,teammates_logic_core_StudentsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_Logic,teammates_logic_core_AccountsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_Logic,teammates_logic_core_CoursesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_Logic,teammates_logic_core_DataBundleLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_Logic,teammates_logic_core_DeadlineExtensionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_Logic,teammates_logic_core_FeedbackResponsesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_UserProvision,teammates_logic_core_StudentsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AccountsLogic,teammates_logic_core_CoursesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AccountsLogic,teammates_logic_core_NotificationsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_CoursesLogic,teammates_logic_core_AccountsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_CoursesLogic,teammates_logic_core_FeedbackSessionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_CoursesLogic,teammates_logic_core_StudentsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DataBundleLogicTest,teammates_logic_core_DataBundleLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackResponseCommentsLogic,teammates_logic_core_InstructorsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackResponseCommentsLogicTest,teammates_logic_core_FeedbackQuestionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackResponseCommentsLogicTest,teammates_logic_core_FeedbackResponsesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_core_CoursesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_core_FeedbackResponseCommentsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_core_FeedbackSessionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_AccountRequestsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_AccountsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_FeedbackResponseCommentsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_FeedbackResponsesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_FeedbackSessionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_InstructorsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_NotificationsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_UsageStatisticsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_NotificationsLogicTest,teammates_logic_core_NotificationsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_core_CoursesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_core_DeadlineExtensionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_core_FeedbackResponsesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_core_FeedbackSessionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_core_ProfilesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogicTest,teammates_logic_core_AccountsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogicTest,teammates_logic_core_CoursesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogicTest,teammates_logic_core_FeedbackResponsesLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogicTest,teammates_logic_core_FeedbackSessionsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogicTest,teammates_logic_core_StudentsLogic)",
+      "gold": true,
+      "supported": true
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_AuthProxy,teammates_logic_api_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_AuthProxy,teammates_logic_backdoor_BackDoorLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_AuthProxy,teammates_logic_backdoor_BackDoorOperation)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_AuthProxy,teammates_logic_core_AdminEmailsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_AuthProxy,teammates_logic_core_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_AuthProxy,teammates_logic_core_DataBundleLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailGenerator,teammates_logic_api_MockTaskQueuer)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailGenerator,teammates_logic_core_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailGenerator,teammates_logic_core_DataBundleLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailSenderTest,teammates_logic_core_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailSenderTest,teammates_logic_core_EmailSenderService)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailSenderTest,teammates_logic_core_FeedbackQuestionsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_EmailSenderTest,teammates_logic_core_UsageStatisticsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_LogicExtension,teammates_logic_core_EmailSenderService)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_LogsProcessor,teammates_logic_core_AccountsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_LogsProcessor,teammates_logic_core_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_LogsProcessor,teammates_logic_core_UsageStatisticsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_MockRecaptchaVerifier,teammates_logic_core_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_MockRecaptchaVerifier,teammates_logic_core_DataBundleLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_MockTaskQueuer,teammates_logic_core_InstructorsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_MockTaskQueuer,teammates_logic_core_StudentsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_MockUserProvision,teammates_logic_core_AdminEmailsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_TaskQueuer,teammates_logic_core_CoursesLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_TaskQueuer,teammates_logic_core_FeedbackQuestionsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_TaskQueuer,teammates_logic_core_TaskQueuesLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_api_UserProvision,teammates_logic_api_EmailGenerator)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_backdoor_BackDoorOperation,teammates_logic_core_AccountsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_backdoor_BackDoorOperation,teammates_logic_core_DeadlineExtensionsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_backdoor_BackDoorOperation,teammates_logic_core_FeedbackSessionsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AccountsLogic,teammates_logic_api_GateKeeper)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AccountsLogic,teammates_logic_backdoor_BackDoorLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AdminEmailsLogic,teammates_logic_core_JavamailService)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AdminEmailsLogic,teammates_logic_core_StudentsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_AdminEmailsLogic,teammates_logic_core_UsageStatisticsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_BaseLogicTest,teammates_logic_core_CoursesLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_BaseLogicTest,teammates_logic_core_SendgridService)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_CoursesLogic,teammates_logic_api_MockLogsProcessor)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_CoursesLogic,teammates_logic_api_RecaptchaVerifier)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DataBundleLogicTest,teammates_logic_api_UserProvision)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DataBundleLogicTest,teammates_logic_core_DeadlineExtensionsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DeadlineExtensionsLogic,teammates_logic_backdoor_BackDoorOperation)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DeadlineExtensionsLogic,teammates_logic_core_JavamailService)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DeadlineExtensionsLogicTest,teammates_logic_api_GateKeeper)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DeadlineExtensionsLogicTest,teammates_logic_api_MockAuthProxy)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_DeadlineExtensionsLogicTest,teammates_logic_backdoor_BackDoorLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_EmailSenderService,teammates_logic_api_EmailSenderTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_EmailSenderService,teammates_logic_api_LogicExtension)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_EmailSenderService,teammates_logic_api_UserProvisionTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackResponseCommentsLogic,teammates_logic_api_AuthProxy)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackResponseCommentsLogic,teammates_logic_core_TaskQueuesLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackResponseCommentsLogicTest,teammates_logic_api_EmailGenerator)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_api_UserProvisionTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_core_AccountRequestsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_core_AccountRequestsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_FeedbackSessionsLogicTest,teammates_logic_core_LogicStarter)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_LogicStarter,teammates_logic_core_AccountRequestsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_MailjetService,teammates_logic_core_DeadlineExtensionsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_MailjetService,teammates_logic_core_DeadlineExtensionsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_MailjetService,teammates_logic_core_FeedbackResponseCommentsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_MailjetService,teammates_logic_core_FeedbackResponseCommentsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_NotificationsLogic,teammates_logic_api_EmailSenderTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_NotificationsLogic,teammates_logic_core_LogicStarter)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_NotificationsLogic,teammates_logic_core_MailgunService)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_NotificationsLogicTest,teammates_logic_core_FeedbackResponseCommentsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_api_MockEmailSender)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_core_AccountsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_core_CoursesLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_core_FeedbackQuestionsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_core_FeedbackResponseCommentsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_core_InstructorsLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_ProfilesLogic,teammates_logic_core_LogicStarter)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_SendgridService,teammates_logic_core_AccountsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_SendgridService,teammates_logic_core_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_SendgridService,teammates_logic_core_CoursesLogicTest)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_SendgridService,teammates_logic_core_InstructorsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_SendgridService,teammates_logic_core_UniqueResponsesSet)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_api_LogicExtension)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_api_LogsProcessor)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_StudentsLogic,teammates_logic_core_InstructorsLogic)",
+      "gold": false,
+      "supported": false
+    },
+    {
+      "query": "canCallClass(teammates_logic_core_UniqueResponsesSet,teammates_logic_api_BaseLogicTest)",
+      "gold": false,
+      "supported": false
+    }
+  ]
+}

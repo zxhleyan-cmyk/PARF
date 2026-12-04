@@ -1,0 +1,2497 @@
+[
+  {
+    "project": "spring",
+    "target": "packageCallDependency",
+    "arm": "typed",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 1.0,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {
+      "reference_conditions_present": 3
+    },
+    "mean_search_s": 537.4939142273361,
+    "search_range_s": [
+      532.4753593109926,
+      540.0034174560133
+    ],
+    "search_budget_hits": 2,
+    "scoring_timeout_events": 2,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.31887972800178,
+          "index_s": 3.4464484750060365,
+          "first_admitted_s": 60.540220811002655,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.028026098807458766,
+          "scoring_s": 539.771285971292,
+          "search_s": 540.0029659150023,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_zero": 948,
+          "f1_below_threshold": 1610,
+          "duplicate": 151,
+          "f1_admission_eligible": 7,
+          "invalid": 40,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.97032171099272,
+          "index_s": 3.4344734080077615,
+          "first_admitted_s": 64.06830206900486,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.031264256045687944,
+          "scoring_s": 532.181359173992,
+          "search_s": 532.4753593109926,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 2061,
+          "f1_zero": 1267,
+          "duplicate": 224,
+          "f1_admission_eligible": 7,
+          "invalid": 52
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.23713800199039,
+          "index_s": 3.416009614011273,
+          "first_admitted_s": 63.77338641100505,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.03190036401792895,
+          "scoring_s": 539.7405517038278,
+          "search_s": 540.0034174560133,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_zero": 1100,
+          "f1_below_threshold": 1811,
+          "duplicate": 196,
+          "f1_admission_eligible": 7,
+          "invalid": 14,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageCallDependency",
+    "arm": "graphrag",
+    "admitted": 1,
+    "planned": 3,
+    "mean_f1": 1.0,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {
+      "reference_conditions_present": 1
+    },
+    "mean_search_s": 29.97267321466643,
+    "search_range_s": [
+      27.91304703100468,
+      32.902983874999336
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 79.15634043999307,
+          "index_s": 3.4423199940065388,
+          "first_admitted_s": null,
+          "graph_build_s": 9.91372606898949,
+          "retrieval_s": 0.2725414830056252,
+          "candidate_generation_s": 0.026226763977319933,
+          "scoring_s": 22.65269200198236,
+          "retrieved_spines": 47,
+          "search_s": 32.902983874999336,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 160,
+          "invalid": 11,
+          "duplicate": 40
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.13077446700481,
+          "index_s": 3.5308689029916422,
+          "first_admitted_s": null,
+          "graph_build_s": 9.987083610001719,
+          "retrieval_s": 0.33337254299840424,
+          "candidate_generation_s": 0.02677698092884384,
+          "scoring_s": 17.530973661050666,
+          "retrieved_spines": 44,
+          "search_s": 27.91304703100468,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 169,
+          "invalid": 12,
+          "duplicate": 49
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.60121224199247,
+          "index_s": 3.414501228995505,
+          "first_admitted_s": 13.032315764998202,
+          "graph_build_s": 9.948321346993907,
+          "retrieval_s": 0.264902463008184,
+          "candidate_generation_s": 0.03228840098017827,
+          "scoring_s": 18.82229506204021,
+          "retrieved_spines": 34,
+          "search_s": 29.10198873799527,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 144,
+          "invalid": 10,
+          "duplicate": 52,
+          "f1_admission_eligible": 7
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageCallDependency",
+    "arm": "qwen8b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 28.636390237671247,
+    "search_range_s": [
+      27.83928983300575,
+      29.80542116900324
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.38533358099812,
+          "index_s": 3.4378061320021516,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 29.80542116900324,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.14457628199307,
+          "index_s": 3.382065618003253,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 27.83928983300575,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.2976445670065,
+          "index_s": 3.4388766269985354,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0014356449974002317,
+          "search_s": 28.264459711004747,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_zero": 1,
+          "invalid": 13,
+          "duplicate": 1
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageCallDependency",
+    "arm": "qwen32b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 67.25954481266672,
+    "search_range_s": [
+      52.58456613100134,
+      84.23112753599708
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 79.56654112199612,
+          "index_s": 3.417100456004846,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 64.96294077100174,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.11943622599938,
+          "index_s": 3.4315274260006845,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 52.58456613100134,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 82.24126597700524,
+          "index_s": 3.38360833999468,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.1656106849986827,
+          "search_s": 84.23112753599708,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 4,
+          "f1_below_threshold": 4,
+          "duplicate": 7
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageInheritanceCall",
+    "arm": "typed",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 1.0,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {
+      "reference_conditions_present": 3
+    },
+    "mean_search_s": 308.3455608170043,
+    "search_range_s": [
+      281.95677788500325,
+      336.83298398299667
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.85418978899543,
+          "index_s": 3.3828929890005384,
+          "first_admitted_s": 36.2828591580037,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.034578402948682196,
+          "scoring_s": 305.78883862395014,
+          "search_s": 306.246920583013,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_zero": 2548,
+          "f1_below_threshold": 2895,
+          "duplicate": 401,
+          "f1_admission_eligible": 15,
+          "invalid": 52
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageInheritanceCall(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),extendsClass(V1,V4).",
+          "tp": 30,
+          "fp": 0,
+          "tn": 60,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.26791714300634,
+          "index_s": 3.4265214659972116,
+          "first_admitted_s": 27.044443375998526,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.03557100131001789,
+          "scoring_s": 281.06492707284633,
+          "search_s": 281.95677788500325,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_zero": 2619,
+          "f1_below_threshold": 3241,
+          "duplicate": 438,
+          "f1_admission_eligible": 13,
+          "invalid": 47
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageInheritanceCall(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),extendsClass(V1,V4).",
+          "tp": 30,
+          "fp": 0,
+          "tn": 60,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.33553570999356,
+          "index_s": 3.445963489008136,
+          "first_admitted_s": 32.405671127999085,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.035790207242826,
+          "scoring_s": 336.30937020528654,
+          "search_s": 336.83298398299667,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_zero": 2808,
+          "f1_below_threshold": 3741,
+          "duplicate": 478,
+          "f1_admission_eligible": 15,
+          "invalid": 52
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageInheritanceCall(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),extendsClass(V1,V4).",
+          "tp": 30,
+          "fp": 0,
+          "tn": 60,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageInheritanceCall",
+    "arm": "graphrag",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 13.474906969669973,
+    "search_range_s": [
+      13.06500278400199,
+      14.070817842002725
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.3777837480011,
+          "index_s": 3.4489857500011567,
+          "first_admitted_s": null,
+          "graph_build_s": 9.841363651998108,
+          "retrieval_s": 0.14325221499893814,
+          "candidate_generation_s": 0.02079296702868305,
+          "scoring_s": 3.2516603598342044,
+          "retrieved_spines": 30,
+          "search_s": 13.288900283005205,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 145,
+          "invalid": 7,
+          "duplicate": 33
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.24043394299224,
+          "index_s": 3.47741854400374,
+          "first_admitted_s": null,
+          "graph_build_s": 9.984941335002077,
+          "retrieval_s": 0.056637992995092645,
+          "candidate_generation_s": 0.023082029045326635,
+          "scoring_s": 3.9729044340201654,
+          "retrieved_spines": 27,
+          "search_s": 14.070817842002725,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 176,
+          "invalid": 7,
+          "duplicate": 45
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.47006938401319,
+          "index_s": 3.385140144993784,
+          "first_admitted_s": null,
+          "graph_build_s": 9.905382113007363,
+          "retrieval_s": 0.06364181998651475,
+          "candidate_generation_s": 0.02236919102142565,
+          "scoring_s": 3.04061729508976,
+          "retrieved_spines": 22,
+          "search_s": 13.06500278400199,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 176,
+          "invalid": 6,
+          "duplicate": 37
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageInheritanceCall",
+    "arm": "qwen8b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 29.617296364008023,
+    "search_range_s": [
+      26.79255566300708,
+      34.822975237009814
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.0229758600035,
+          "index_s": 3.3950289339991286,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0012184090010123327,
+          "search_s": 27.236358192007174,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 11,
+          "f1_zero": 1,
+          "duplicate": 3
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.00966704299208,
+          "index_s": 3.4815309700061334,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0012260380026418716,
+          "search_s": 26.79255566300708,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 13,
+          "f1_zero": 1,
+          "duplicate": 1
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.87574840900197,
+          "index_s": 3.499903798001469,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 34.822975237009814,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "packageInheritanceCall",
+    "arm": "qwen32b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 68.84285742366531,
+    "search_range_s": [
+      63.14998427899263,
+      72.10602855999605
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.73646131799615,
+          "index_s": 3.360829413999454,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0023071820032782853,
+          "search_s": 63.14998427899263,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_zero": 1,
+          "invalid": 14
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.42079125600867,
+          "index_s": 3.470105810993118,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 71.27255943200726,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.33398881499306,
+          "index_s": 3.4201870079996297,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 72.10602855999605,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "guava",
+    "target": "packageCallDependency",
+    "arm": "typed",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 1.0,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {
+      "reference_conditions_present": 3
+    },
+    "mean_search_s": 540.0071884756666,
+    "search_range_s": [
+      540.0065593559993,
+      540.0082446199958
+    ],
+    "search_budget_hits": 3,
+    "scoring_timeout_events": 3,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 81.23033646900149,
+          "index_s": 4.222390984999947,
+          "first_admitted_s": 25.58997923899733,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.03878841985715553,
+          "scoring_s": 539.443865754627,
+          "search_s": 540.0082446199958,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_zero": 3354,
+          "f1_below_threshold": 3845,
+          "duplicate": 510,
+          "f1_admission_eligible": 48,
+          "invalid": 47,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 12,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 80.08757993701147,
+          "index_s": 4.313900975990691,
+          "first_admitted_s": 16.444304707998526,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.036627846959163435,
+          "scoring_s": 539.5258410253446,
+          "search_s": 540.0067614510044,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_zero": 2534,
+          "f1_below_threshold": 3522,
+          "f1_admission_eligible": 88,
+          "duplicate": 424,
+          "invalid": 59,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 12,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 79.84923303000687,
+          "index_s": 4.321880546995089,
+          "first_admitted_s": 26.65418310801033,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.03654287300014403,
+          "scoring_s": 539.5424324225023,
+          "search_s": 540.0065593559993,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_below_threshold": 2559,
+          "f1_zero": 3368,
+          "duplicate": 433,
+          "f1_admission_eligible": 31,
+          "invalid": 52,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "packageCallDependency(A,B) :- containsClass(A,V1),containsMethod(V1,V2),callsMethod(V2,V3),containsMethod(V4,V3),containsClass(B,V4),importsClass(V1,V4).",
+          "tp": 12,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0,
+          "condition_fidelity": {
+            "classification": "reference_conditions_present",
+            "reference_spine_present": true,
+            "chord_on_reference_spine": true,
+            "call_predicate_present": true,
+            "guard_predicate_present": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "guava",
+    "target": "packageCallDependency",
+    "arm": "graphrag",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 12.5547639773334,
+    "search_range_s": [
+      12.140303015999962,
+      13.323527104992536
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 79.945444373996,
+          "index_s": 4.235570596996695,
+          "first_admitted_s": null,
+          "graph_build_s": 9.840657305001514,
+          "retrieval_s": 0.038598482991801575,
+          "candidate_generation_s": 0.010797247974551283,
+          "scoring_s": 2.2308375670399982,
+          "retrieved_spines": 9,
+          "search_s": 12.140303015999962,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 62,
+          "invalid": 2,
+          "duplicate": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 79.99036188000173,
+          "index_s": 4.285851331005688,
+          "first_admitted_s": null,
+          "graph_build_s": 9.806254110008013,
+          "retrieval_s": 0.03925768101180438,
+          "candidate_generation_s": 0.006722563994117081,
+          "scoring_s": 2.3314386109705083,
+          "retrieved_spines": 10,
+          "search_s": 12.200461811007699,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 26,
+          "invalid": 3,
+          "duplicate": 7
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 80.03282138599025,
+          "index_s": 4.2776106240053196,
+          "first_admitted_s": null,
+          "graph_build_s": 9.888715676992433,
+          "retrieval_s": 0.0439549909933703,
+          "candidate_generation_s": 0.008287960954476148,
+          "scoring_s": 3.3628038979368284,
+          "retrieved_spines": 10,
+          "search_s": 13.323527104992536,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 55,
+          "invalid": 2,
+          "duplicate": 23
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "guava",
+    "target": "packageCallDependency",
+    "arm": "qwen8b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 35.70850709400353,
+    "search_range_s": [
+      25.962841708998894,
+      42.341384647006635
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 80.2778824900015,
+          "index_s": 4.353779734999989,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.002165468002203852,
+          "search_s": 25.962841708998894,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_zero": 1,
+          "invalid": 14
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 81.10769523600175,
+          "index_s": 4.289386054995703,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 42.341384647006635,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 80.20903441299743,
+          "index_s": 4.3296972820098745,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 38.821294926005066,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "guava",
+    "target": "packageCallDependency",
+    "arm": "qwen32b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 84.19256972199946,
+    "search_range_s": [
+      72.67500574800943,
+      96.44521832099417
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 81.6550829889893,
+          "index_s": 4.262116165002226,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 72.67500574800943,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 79.96664780500578,
+          "index_s": 4.288386767992051,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.45125393000489566,
+          "search_s": 96.44521832099417,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 11,
+          "f1_below_threshold": 2,
+          "duplicate": 2
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 81.2315189439978,
+          "index_s": 4.327185421003378,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 83.45748509699479,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule",
+          "condition_fidelity": {
+            "classification": "not_admitted"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "canCallClass",
+    "arm": "typed",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 1.0,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {},
+    "mean_search_s": 540.0214158026744,
+    "search_range_s": [
+      540.0211803920101,
+      540.0216489450104
+    ],
+    "search_budget_hits": 3,
+    "scoring_timeout_events": 7,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.04049244700582,
+          "index_s": 3.429972818994429,
+          "first_admitted_s": 0.2843382700084476,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.35261421695759054,
+          "scoring_s": 538.3064214818733,
+          "search_s": 540.0214180710027,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_zero": 15317,
+          "f1_below_threshold": 3505,
+          "f1_admission_eligible": 141,
+          "duplicate": 21,
+          "invalid": 66,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.63802003199817,
+          "index_s": 3.434049032002804,
+          "first_admitted_s": 0.2906095710059162,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.3552079146320466,
+          "scoring_s": 538.7472333182959,
+          "search_s": 540.0216489450104,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_below_threshold": 3863,
+          "f1_zero": 14999,
+          "f1_admission_eligible": 73,
+          "duplicate": 28,
+          "invalid": 88,
+          "timeout": 5
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.2211730160052,
+          "index_s": 3.413239290995989,
+          "first_admitted_s": 0.2110413129994413,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.3546671054791659,
+          "scoring_s": 538.741950992553,
+          "search_s": 540.0211803920101,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_below_threshold": 4698,
+          "f1_zero": 14121,
+          "f1_admission_eligible": 176,
+          "duplicate": 27,
+          "invalid": 94,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "canCallClass",
+    "arm": "graphrag",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 1.0,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {},
+    "mean_search_s": 24.651264189669746,
+    "search_range_s": [
+      18.410307682002895,
+      32.167665132001275
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.20891067000048,
+          "index_s": 3.459159908001311,
+          "first_admitted_s": 10.69582701100444,
+          "graph_build_s": 9.944954120990587,
+          "retrieval_s": 0.7190375680074794,
+          "candidate_generation_s": 0.009341134951682761,
+          "scoring_s": 12.666665518147056,
+          "retrieved_spines": 76,
+          "search_s": 23.375819755005068,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 133,
+          "invalid": 39,
+          "f1_admission_eligible": 33,
+          "duplicate": 52
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 80.60308236900892,
+          "index_s": 3.4534788220043993,
+          "first_admitted_s": 10.660985754002468,
+          "graph_build_s": 9.902578574998188,
+          "retrieval_s": 0.726279276990681,
+          "candidate_generation_s": 0.005700818976038136,
+          "scoring_s": 7.744148869998753,
+          "retrieved_spines": 83,
+          "search_s": 18.410307682002895,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 122,
+          "invalid": 37,
+          "f1_admission_eligible": 17,
+          "duplicate": 32
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.07291081099538,
+          "index_s": 3.4494113760010805,
+          "first_admitted_s": 10.54870921499969,
+          "graph_build_s": 9.919808153004851,
+          "retrieval_s": 0.6056729490082944,
+          "candidate_generation_s": 0.008103476953692734,
+          "scoring_s": 21.595113699135254,
+          "retrieved_spines": 74,
+          "search_s": 32.167665132001275,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_admission_eligible": 79,
+          "invalid": 33,
+          "f1_below_threshold": 135,
+          "duplicate": 47
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "canCallClass(A,B) :- containsMethod(A,V1),callsMethod(V1,V2),containsMethod(B,V2).",
+          "tp": 150,
+          "fp": 0,
+          "tn": 300,
+          "fn": 0,
+          "f1": 1.0,
+          "negative_non_support": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "canCallClass",
+    "arm": "qwen8b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 32.56787902200207,
+    "search_range_s": [
+      28.962597207006183,
+      38.433052788008354
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.24612333999539,
+          "index_s": 3.4184784020035295,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 28.962597207006183,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.6635087409959,
+          "index_s": 3.4350225100060925,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 38.433052788008354,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.40988239098806,
+          "index_s": 3.4764652820013,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.006581829991773702,
+          "search_s": 30.307987070991658,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 7,
+          "f1_zero": 2,
+          "duplicate": 5,
+          "f1_below_threshold": 1
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "canCallClass",
+    "arm": "qwen32b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 63.43669225200332,
+    "search_range_s": [
+      51.62726997000573,
+      76.95862733700778
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.03633611300029,
+          "index_s": 3.434986365988152,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.003613291002693586,
+          "search_s": 76.95862733700778,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 14,
+          "f1_zero": 1
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 76.70720020700537,
+          "index_s": 3.462822881003376,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.009005886997329071,
+          "search_s": 61.72417944899644,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 6,
+          "f1_zero": 2,
+          "f1_below_threshold": 2,
+          "duplicate": 5
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.44906785199419,
+          "index_s": 3.4210641880054027,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.009200722008245066,
+          "search_s": 51.62726997000573,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 7,
+          "f1_zero": 3,
+          "f1_below_threshold": 1,
+          "duplicate": 4
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "isAllowedToUse",
+    "arm": "typed",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 0.9076296358080039,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {},
+    "mean_search_s": 158.26229727667427,
+    "search_range_s": [
+      124.5517096810072,
+      220.4218660290062
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 76.59520920799696,
+          "index_s": 3.436009789991658,
+          "first_admitted_s": 0.07717865500308108,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.026438544227858074,
+          "scoring_s": 124.42630017694319,
+          "search_s": 124.5517096810072,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 1014,
+          "f1_zero": 440,
+          "f1_admission_eligible": 5,
+          "duplicate": 73
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+          "tp": 129,
+          "fp": 0,
+          "tn": 300,
+          "fn": 21,
+          "f1": 0.9247311827956989,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.21552311400592,
+          "index_s": 3.397544230989297,
+          "first_admitted_s": 0.08401604300888721,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.027648311021039262,
+          "scoring_s": 220.23966526715958,
+          "search_s": 220.4218660290062,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 1339,
+          "f1_zero": 774,
+          "f1_admission_eligible": 77,
+          "duplicate": 133,
+          "invalid": 14
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+          "tp": 122,
+          "fp": 0,
+          "tn": 300,
+          "fn": 28,
+          "f1": 0.8970588235294118,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 76.8692665349954,
+          "index_s": 3.4552133930119453,
+          "first_admitted_s": 0.08357181299652439,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.028048573833075352,
+          "scoring_s": 129.66514172873576,
+          "search_s": 129.8133161200094,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_below_threshold": 1099,
+          "f1_zero": 596,
+          "f1_admission_eligible": 55,
+          "duplicate": 103
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+          "tp": 123,
+          "fp": 0,
+          "tn": 300,
+          "fn": 27,
+          "f1": 0.9010989010989011,
+          "negative_non_support": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "isAllowedToUse",
+    "arm": "graphrag",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 0.9076296358080039,
+    "mean_negative_non_support": 1.0,
+    "fidelity": {},
+    "mean_search_s": 67.9949636656723,
+    "search_range_s": [
+      33.11900519300252,
+      117.33067343200673
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.12539183399349,
+          "index_s": 3.643300723997527,
+          "first_admitted_s": 10.3821833050024,
+          "graph_build_s": 9.84815915299987,
+          "retrieval_s": 0.4889272229920607,
+          "candidate_generation_s": 0.010194288013735786,
+          "scoring_s": 43.157524072928936,
+          "retrieved_spines": 69,
+          "search_s": 53.53521237200766,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_admission_eligible": 5,
+          "f1_below_threshold": 91,
+          "invalid": 22,
+          "duplicate": 23
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+          "tp": 129,
+          "fp": 0,
+          "tn": 300,
+          "fn": 21,
+          "f1": 0.9247311827956989,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.23730353600695,
+          "index_s": 3.5128371869941475,
+          "first_admitted_s": 10.503898869006662,
+          "graph_build_s": 9.986647379002534,
+          "retrieval_s": 0.4687804929999402,
+          "candidate_generation_s": 0.017383716098265722,
+          "scoring_s": 106.81065275595756,
+          "retrieved_spines": 62,
+          "search_s": 117.33067343200673,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_admission_eligible": 17,
+          "f1_below_threshold": 202,
+          "invalid": 29,
+          "duplicate": 53
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+          "tp": 122,
+          "fp": 0,
+          "tn": 300,
+          "fn": 28,
+          "f1": 0.8970588235294118,
+          "negative_non_support": 1.0
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.07183123100549,
+          "index_s": 3.4194233259913744,
+          "first_admitted_s": 10.452137013999163,
+          "graph_build_s": 10.003952718005166,
+          "retrieval_s": 0.40176295900892,
+          "candidate_generation_s": 0.015023454994661734,
+          "scoring_s": 22.662016206071712,
+          "retrieved_spines": 53,
+          "search_s": 33.11900519300252,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "f1_admission_eligible": 43,
+          "invalid": 16,
+          "f1_below_threshold": 124,
+          "duplicate": 48
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "isAllowedToUse(A,B) :- containsClass(A,V1),importsClass(V1,V2),containsClass(B,V2).",
+          "tp": 123,
+          "fp": 0,
+          "tn": 300,
+          "fn": 27,
+          "f1": 0.9010989010989011,
+          "negative_non_support": 1.0
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "isAllowedToUse",
+    "arm": "qwen8b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 34.838059282672475,
+    "search_range_s": [
+      28.2570355390053,
+      38.825247280008625
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.36386882800434,
+          "index_s": 3.4266167859896086,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0033196939912158996,
+          "search_s": 37.4318950290035,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 13,
+          "f1_zero": 1,
+          "duplicate": 1
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.42176002199994,
+          "index_s": 3.53246408799896,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.001970118988538161,
+          "search_s": 28.2570355390053,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 14,
+          "f1_zero": 1
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.23011263899389,
+          "index_s": 3.4552799480006797,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.002506210992578417,
+          "search_s": 38.825247280008625,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 10,
+          "f1_zero": 1,
+          "duplicate": 4
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "isAllowedToUse",
+    "arm": "qwen32b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 65.32855413767295,
+    "search_range_s": [
+      60.40463346800243,
+      70.18994860201201
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.20424594401265,
+          "index_s": 3.44381384299777,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 65.39108034300443,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.19581458100583,
+          "index_s": 3.440275600994937,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 60.40463346800243,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 11
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.57762781799829,
+          "index_s": 3.3637487670057453,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 70.18994860201201,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "overridesMethod",
+    "arm": "typed",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 0.9966777408637874,
+    "mean_negative_non_support": 0.9966666666666667,
+    "fidelity": {},
+    "mean_search_s": 540.0060189646659,
+    "search_range_s": [
+      540.0057692339906,
+      540.0063143709995
+    ],
+    "search_budget_hits": 3,
+    "scoring_timeout_events": 4,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.94258565700147,
+          "index_s": 3.381579048000276,
+          "first_admitted_s": 0.463927036995301,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.10520561055454891,
+          "scoring_s": 539.6206813054741,
+          "search_s": 540.0063143709995,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_below_threshold": 2551,
+          "f1_zero": 797,
+          "f1_admission_eligible": 373,
+          "duplicate": 71,
+          "invalid": 234,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,G0),methodName(B,G0).",
+          "tp": 150,
+          "fp": 1,
+          "tn": 299,
+          "fn": 0,
+          "f1": 0.9966777408637874,
+          "negative_non_support": 0.9966666666666667
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 76.78915556900029,
+          "index_s": 3.4757951890060212,
+          "first_admitted_s": 0.4521419969969429,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.10451199213275686,
+          "scoring_s": 539.6684861459798,
+          "search_s": 540.0057692339906,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_below_threshold": 2445,
+          "f1_zero": 692,
+          "f1_admission_eligible": 107,
+          "duplicate": 47,
+          "invalid": 144,
+          "timeout": 1
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,G0),methodName(B,G0).",
+          "tp": 150,
+          "fp": 1,
+          "tn": 299,
+          "fn": 0,
+          "f1": 0.9966777408637874,
+          "negative_non_support": 0.9966666666666667
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 76.84589233899896,
+          "index_s": 3.4381463629979407,
+          "first_admitted_s": 271.57259748700017,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.1049726809724234,
+          "scoring_s": 539.6390703963261,
+          "search_s": 540.0059732890077,
+          "hit_search_budget": true
+        },
+        "candidates": {
+          "f1_below_threshold": 3037,
+          "f1_zero": 881,
+          "duplicate": 57,
+          "f1_admission_eligible": 33,
+          "timeout": 2
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,G0),methodName(B,G0).",
+          "tp": 150,
+          "fp": 1,
+          "tn": 299,
+          "fn": 0,
+          "f1": 0.9966777408637874,
+          "negative_non_support": 0.9966666666666667
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "overridesMethod",
+    "arm": "graphrag",
+    "admitted": 3,
+    "planned": 3,
+    "mean_f1": 0.9966777408637874,
+    "mean_negative_non_support": 0.9966666666666667,
+    "fidelity": {},
+    "mean_search_s": 28.691320330666105,
+    "search_range_s": [
+      27.03614656199352,
+      30.757630762003828
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.67370710600517,
+          "index_s": 3.398485197001719,
+          "first_admitted_s": 19.055922992003616,
+          "graph_build_s": 9.929858200994204,
+          "retrieval_s": 8.966826527990634,
+          "candidate_generation_s": 0.05040970000845846,
+          "scoring_s": 9.280830352843623,
+          "retrieved_spines": 45,
+          "search_s": 28.280183668000973,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 17,
+          "f1_below_threshold": 474,
+          "f1_admission_eligible": 44,
+          "duplicate": 24
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,G0),methodName(B,G0).",
+          "tp": 150,
+          "fp": 1,
+          "tn": 299,
+          "fn": 0,
+          "f1": 0.9966777408637874,
+          "negative_non_support": 0.9966666666666667
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.10981471500418,
+          "index_s": 3.410907509998651,
+          "first_admitted_s": 20.57097071300086,
+          "graph_build_s": 9.930287023002165,
+          "retrieval_s": 10.446876362999319,
+          "candidate_generation_s": 0.041795237979386,
+          "scoring_s": 10.287242878010147,
+          "retrieved_spines": 50,
+          "search_s": 30.757630762003828,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 24,
+          "f1_below_threshold": 480,
+          "f1_admission_eligible": 39,
+          "duplicate": 24
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,G0),methodName(B,G0).",
+          "tp": 150,
+          "fp": 1,
+          "tn": 299,
+          "fn": 0,
+          "f1": 0.9966777408637874,
+          "negative_non_support": 0.9966666666666667
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.25307970300491,
+          "index_s": 3.4748334449977847,
+          "first_admitted_s": 18.459016911991057,
+          "graph_build_s": 9.934311884993804,
+          "retrieval_s": 8.265820764005184,
+          "candidate_generation_s": 0.04354300501290709,
+          "scoring_s": 8.74471130798338,
+          "retrieved_spines": 39,
+          "search_s": 27.03614656199352,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 14,
+          "f1_below_threshold": 402,
+          "f1_admission_eligible": 33,
+          "duplicate": 20
+        },
+        "final": {
+          "status": "evaluated",
+          "rule": "overridesMethod(A,B) :- containsMethod(V1,A),inheritsClass(V1,V2),containsMethod(V2,B),methodName(A,G0),methodName(B,G0).",
+          "tp": 150,
+          "fp": 1,
+          "tn": 299,
+          "fn": 0,
+          "f1": 0.9966777408637874,
+          "negative_non_support": 0.9966666666666667
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "overridesMethod",
+    "arm": "qwen8b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 34.83005933366561,
+    "search_range_s": [
+      29.62600657501025,
+      39.22109552199254
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.56213852101064,
+          "index_s": 3.3954314930015244,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 39.22109552199254,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 78.59995403401263,
+          "index_s": 3.417215358989779,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.01602259700302966,
+          "search_s": 29.62600657501025,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 12,
+          "f1_below_threshold": 2,
+          "duplicate": 1
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.02461775300617,
+          "index_s": 3.4682563599926652,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 35.64307590399403,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      }
+    ]
+  },
+  {
+    "project": "spring",
+    "target": "overridesMethod",
+    "arm": "qwen32b",
+    "admitted": 0,
+    "planned": 3,
+    "mean_f1": null,
+    "mean_negative_non_support": null,
+    "fidelity": {},
+    "mean_search_s": 104.26396946133173,
+    "search_range_s": [
+      99.34305294499791,
+      111.0101756399963
+    ],
+    "search_budget_hits": 0,
+    "scoring_timeout_events": 0,
+    "seeds": [
+      {
+        "seed": 0,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.25660902500385,
+          "index_s": 3.433471038006246,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.004400700010592118,
+          "search_s": 99.34305294499791,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 10,
+          "f1_below_threshold": 1,
+          "duplicate": 4
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 1,
+        "operational": "completed",
+        "timing": {
+          "load_s": 77.6830304729956,
+          "index_s": 3.4067234780086437,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 111.0101756399963,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      },
+      {
+        "seed": 2,
+        "operational": "completed",
+        "timing": {
+          "load_s": 81.73984871899302,
+          "index_s": 3.443636734999018,
+          "first_admitted_s": null,
+          "graph_build_s": 0.0,
+          "retrieval_s": 0.0,
+          "candidate_generation_s": 0.0,
+          "scoring_s": 0.0,
+          "search_s": 102.43867979900097,
+          "hit_search_budget": false
+        },
+        "candidates": {
+          "invalid": 15
+        },
+        "final": {
+          "status": "no_admitted_rule"
+        }
+      }
+    ]
+  }
+]

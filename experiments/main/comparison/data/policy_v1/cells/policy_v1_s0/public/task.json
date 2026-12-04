@@ -1,0 +1,43 @@
+{
+  "id": "policy_v1_s0",
+  "target": "learnedRelation",
+  "target_types": [
+    "class",
+    "class"
+  ],
+  "schema": {
+    "apiClass": [
+      "class"
+    ],
+    "publicClass": [
+      "class"
+    ],
+    "internalUtilityClass": [
+      "class"
+    ],
+    "edgeFrom": [
+      "edge",
+      "class"
+    ],
+    "edgeTo": [
+      "edge",
+      "class"
+    ],
+    "notExempt": [
+      "edge"
+    ]
+  },
+  "policy": "Discover project dependency violations from the training examples. API classes must not depend on internal utility classes unless the dependency is exempt. Learn and implement the relation; no executable rule is provided.",
+  "threshold": 1.0,
+  "max_body": 5,
+  "candidate_limit": 8,
+  "scope": "Static relation discovery from examples; no runtime-semantic or new-policy claim.",
+  "predicate_descriptions": {
+    "apiClass": "apiClass(class): extracted relation with arguments in the declared order.",
+    "publicClass": "publicClass(class): extracted relation with arguments in the declared order.",
+    "internalUtilityClass": "internalUtilityClass(class): extracted relation with arguments in the declared order.",
+    "edgeFrom": "edgeFrom(edge,class): extracted relation with arguments in the declared order.",
+    "edgeTo": "edgeTo(edge,class): extracted relation with arguments in the declared order.",
+    "notExempt": "notExempt(edge): extracted relation with arguments in the declared order."
+  }
+}

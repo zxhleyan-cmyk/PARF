@@ -1,0 +1,11 @@
+workload,omitted_module,remaining_modules,compile_link_ok,runtime_ok,first_failed_stage,necessity_supported
+core_matrix,core,,False,False,compile_or_link,True
+imgproc_edges,core,imgproc,False,False,compile_or_link,True
+imgproc_edges,imgproc,core,False,False,compile_or_link,True
+imgcodecs_read,core,imgcodecs;imgproc,False,False,compile_or_link,True
+imgcodecs_read,imgcodecs,core;imgproc,False,False,compile_or_link,True
+imgcodecs_read,imgproc,core;imgcodecs,False,False,compile_or_link,True
+orb_feature_pipeline,core,features2d;imgcodecs;imgproc,False,False,compile_or_link,True
+orb_feature_pipeline,features2d,core;imgcodecs;imgproc,False,False,compile_or_link,True
+orb_feature_pipeline,imgcodecs,core;features2d;imgproc,False,False,compile_or_link,True
+orb_feature_pipeline,imgproc,core;features2d;imgcodecs,False,False,compile_or_link,True
