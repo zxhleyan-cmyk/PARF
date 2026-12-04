@@ -35,6 +35,39 @@ python3 experiments/main/verify_artifact.py
 python3 tools/audit_candidates.py --output /tmp/parf-candidates.json
 ```
 
+## Reproduce paper figures and tables
+
+Export the numerical contents of Tables 7 and 8 from the frozen cell index
+and audits using the Python standard library.
+
+```bash
+python3 tools/reproduce_paper.py --output /tmp/parf-paper-tables
+```
+
+To regenerate Figures 1, 4, 6 and 7 alongside both table CSV files, install
+the optional plotting dependencies and select a new output directory.
+
+```bash
+python3 -m pip install -r requirements-figures.txt
+python3 tools/reproduce_paper.py --output /tmp/parf-paper --figures
+```
+
+| Paper item | Generated file | Figure script or numerical inputs |
+| --- | --- | --- |
+| Table 7 | `table7.csv` | `audit/formal_cells.csv`, run02 matrix and run03 formal traces |
+| Table 8 | `table8.csv` | run02 behavior audit, run03 candidate/timing audit and failure CSV |
+| Figure 1 | `fig_intro_evidence.pdf` | `paper/figures/gen_fig_intro_evidence.py` |
+| Figure 4 | `fig_evaluation_design_map.pdf` | `paper/figures/gen_fig_evaluation_design_map.py` |
+| Figure 6 | `fig_unified_matrix.pdf` | `paper/figures/gen_fig_unified_matrix.py` |
+| Figure 7 | `fig_agent_strategy.pdf` | `paper/figures/gen_fig_agent_strategy.py` |
+
+The table exports retain full numerical precision, use empty fields for
+unevaluated entries and preserve the distinction between complete traces
+and early exits. The manuscript applies its displayed rounding and LaTeX
+formatting to these values. Figure 4 summarizes study links from its
+explicit layout specification. Generated files go into the requested output
+directory, preserving all bundled evidence.
+
 ## Replay all supported test proofs
 
 No GPU, model download or API key is required. Allow several GB of RAM and
@@ -86,24 +119,31 @@ Proof/result content used in joint replay is checked against the archived
 joint digest. Original experimental results are retained in the research
 workspace. Use the root verification tool for the public release.
 
-## License
-
-PARF-authored software and original experiment records are licensed under Apache-2.0. Upstream materials retain
-their own terms and attribution. See LICENSE, NOTICE and third_party/README.md.
+## Optional rebuilds and re-extraction
 
 Four host-specific OpenCV ELF outputs with absolute RUNPATHs are excluded.
 Their C++ sources, recorded build results and dependency/omission evidence are
-retained. Rebuild the C++ workload executables against a local OpenCV
-installation with `python3 tools/build_opencv.py --output /tmp/parf-opencv`.
-This builds workload executables and does not rerun dependency pruning.
+retained. Rebuild the C++ workload executables against a local OpenCV installation.
+
+```bash
+python3 tools/build_opencv.py --output /tmp/parf-opencv
+```
+
+This command compiles workload executables. Dependency pruning is covered by
+the archived experiment records and requires the upstream build environment.
 
 Java extraction additionally requires `requirements-extraction.txt` and,
 for the Neo4j parser, a Neo4j service configured through `NEO4J_URI`,
-`NEO4J_USER`, `NEO4J_PASSWORD` and `PARSING_SOURCE_ROOT`.
-These optional dependency names are installation guidance; they are not a
-claim of the exact historical extractor environment. Frozen facts are
-included for byte-identical evaluation without re-extraction.
+`NEO4J_USER`, `NEO4J_PASSWORD` and `PARSING_SOURCE_ROOT`. These optional
+dependencies provide installation guidance. The retained records document
+the historical extractor environment where available. Frozen facts support
+byte-identical evaluation independently of re-extraction.
 
-The submission manuscript remains in the author workspace while CRediT
-roles and the future public repository URL await confirmation. Public
-figure generation reads only the frozen audits bundled in this checkout.
+Public figure generation under `paper/` reads only the frozen audits bundled
+in this repository.
+
+## License
+
+PARF-authored software and original experiment records are licensed under
+Apache-2.0. Upstream materials retain their own terms and attribution.
+See `LICENSE`, `NOTICE` and `third_party/README.md`.

@@ -32,6 +32,12 @@ def main():
     assert len(keys) == 216
     arms = {r['arm'] for r in cells}
     assert len(arms) == 12
+    targets = [('spring','canCallClass'), ('spring','isAllowedToUse'),
+               ('spring','overridesMethod'), ('spring','packageCallDependency'),
+               ('spring','packageInheritanceCall'), ('guava','packageCallDependency')]
+    expected_keys = {(arm,project,target,str(seed)) for arm in arms
+                     for project,target in targets for seed in range(3)}
+    assert keys == expected_keys
     assert all(sum(r['arm']==arm for r in cells)==18 for arm in arms)
     assert sum(r['batch']=='run02' for r in cells)==72
     assert sum(r['batch']=='run03' for r in cells)==144

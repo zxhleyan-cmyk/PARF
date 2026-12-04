@@ -11,7 +11,7 @@ from matplotlib.path import Path as DrawPath
 from matplotlib.patches import PathPatch, Rectangle
 
 OUT = Path(__file__).resolve().parent
-AUDIT = OUT.parents[1] / "_internal/experiments/path_a"
+AUDIT = OUT.parents[1] / "experiments"
 BLUE, TEAL, AMBER, PURPLE = "#4A83B6", "#42A38F", "#D39B4C", "#8B75B2"
 NEUTRAL = "#8A9AA5"
 INK = "#253441"
@@ -49,7 +49,7 @@ def connect(ax, left, right, pairs, color_from_right):
 
 def main():
     final = AUDIT/"run03/final_audit"
-    run02 = json.loads((AUDIT/"run02_audit/reconciled/01_matrix.json").read_text())
+    run02 = json.loads((AUDIT/"run02/audit/01_matrix.json").read_text())
     extra = json.loads((final/"candidate_timing_audit.json").read_text())
     replay = json.loads((final/"replay-verdict.json").read_text())
     assert replay["original_sha256"] == replay["replay_sha256"]
